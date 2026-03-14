@@ -1,93 +1,171 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* ─────────────────────────────────────────────
+   Services Accordion — Pure CSS, zero JS lag
+   GPU-accelerated via composited properties
+───────────────────────────────────────────── */
+
+/* Default: all cards get flex 1 */
+.srv-track .srv-card {
+  flex: 1 1 0%;
+  opacity: 0.55;
+  transition:
+    flex 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease-in-out,
+    box-shadow 0.45s ease-in-out;
+}
+
+/* When the track itself is hovered, the CSS :hover on each card overrides */
+.srv-track .srv-card:hover {
+  flex: 4 1 0%;
+  opacity: 1;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 60px rgba(255, 255, 255, 0.07),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* Background image: parallax zoom + grayscale → color */
+.srv-card .srv-bg {
+  transform: scale(1.0);
+  filter: grayscale(1) brightness(0.4);
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s ease-in-out;
+  will-change: transform, filter;
+}
+.srv-card:hover .srv-bg {
+  transform: scale(1.1);
+  filter: grayscale(0) brightness(1.0);
+}
+
+/* Gradient overlay opacity */
+.srv-card .srv-overlay {
+  opacity: 0.5;
+  transition: opacity 0.5s ease-in-out;
+}
+.srv-card:hover .srv-overlay {
+  opacity: 0.88;
+}
+
+/* Icon badge */
+.srv-card .srv-icon {
+  transform: scale(0.85);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 1);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.4s ease,
+    color 0.4s ease;
+  will-change: transform;
+}
+.srv-card:hover .srv-icon {
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 1);
+  color: rgba(0, 0, 0, 1);
+}
+
+/* ── Collapsed rotated title ── */
+.srv-card .srv-title-collapsed {
+  opacity: 0.65;
+  transform: rotate(-90deg) translateX(-100%);
+  transition: opacity 0.35s ease-in-out;
+  will-change: opacity;
+}
+.srv-card:hover .srv-title-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Active title ── */
+.srv-card .srv-title-active {
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 0.4s ease-in-out,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.08s;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.srv-card:hover .srv-title-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ── Description ── */
+.srv-card .srv-desc {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s ease-in-out,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.16s;
+  will-change: transform, opacity;
+}
+.srv-card:hover .srv-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CTA Button ── */
+.srv-card .srv-cta {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.38s ease-in-out,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.24s;
+  will-change: transform, opacity;
+}
+.srv-card:hover .srv-cta {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @layer base {
   :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 9%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+
+    --radius: 0.5rem;
   }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
-  .theme {
-    --font-sans: var(--font-sans);
-  }
+}
+
+@layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
