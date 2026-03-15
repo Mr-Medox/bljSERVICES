@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, Sparkles, ArrowRight } from "lucide-react";
 import MeetingModal from "./MeetingModal";
 import { useLanguage } from "@/context/LanguageContext";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { name: "Services", href: "#services" },
@@ -19,6 +20,7 @@ export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isBannerVisible, setIsBannerVisible] = useState(true);
 
   const navLinks = [
     { name: t('nav.services'), href: "#services" },
@@ -37,13 +39,70 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
-        isScrolled 
-          ? "bg-black/95 backdrop-blur-xl border-b border-white/5 py-3 shadow-2xl" 
-          : "bg-transparent py-4"
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-[100] flex flex-col">
+      {/* Top Professional Promo Banner */}
+      <AnimatePresence>
+        {isBannerVisible && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0, transition: { duration: 0.4, ease: "easeInOut" } }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full bg-neutral-950 border-b border-white/5 relative z-[101] overflow-hidden"
+          >
+            <motion.div 
+              initial={{ y: -20, opacity: 0, filter: "blur(4px)" }}
+              animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+              exit={{ y: -10, opacity: 0, filter: "blur(2px)", transition: { duration: 0.2, ease: "easeInOut" } }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="container mx-auto px-4 py-2.5 flex items-center justify-center relative"
+            >
+              <div className="flex items-center gap-3 text-center">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse hidden md:block" />
+                <span className="text-gray-400 text-[10px] md:text-[11px] font-medium tracking-[0.15em] uppercase flex items-center flex-wrap justify-center">
+                  <span 
+                    className="glitch-pro inline-block"
+                    data-text={language === 'fr' 
+                      ? "Offre Limitée : Jusqu'à -40% sur nos Packs Normal avant le " 
+                      : "Limited Offer : Up to -40% on our Normal Packs before "
+                    }
+                  >
+                    {language === 'fr' 
+                      ? "Offre Limitée : Jusqu'à -40% sur nos Packs Normal avant le " 
+                      : "Limited Offer : Up to -40% on our Normal Packs before "
+                    }
+                  </span>
+                  <strong className="text-white font-bold ml-1">15/04/2026</strong>
+                </span>
+                <Link 
+                  href="#pricing"
+                  onClick={() => setIsBannerVisible(false)}
+                  className="hidden md:flex items-center gap-1.5 ml-2 text-amber-500 hover:text-amber-400 text-[10px] font-bold tracking-[0.15em] uppercase transition-all group"
+                >
+                  {language === 'fr' ? "En savoir plus" : "Learn more"}
+                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              <button 
+                onClick={() => setIsBannerVisible(false)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
+                aria-label="Close banner"
+              >
+                <X size={14} />
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <nav
+        className={`w-full transition-all duration-500 ${
+          isScrolled 
+            ? "bg-black/95 backdrop-blur-xl border-b border-white/5 py-3 shadow-2xl" 
+            : "bg-transparent py-4"
+        }`}
+      >
       <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
         <Link href="/" className="relative z-50">
           <Image src="/logo.png" alt="BLJ Services Logo" width={350} height={80} className="object-contain h-14 md:h-20 w-auto pl-2" priority />
@@ -143,5 +202,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    </header>
   );
 }

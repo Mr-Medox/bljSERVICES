@@ -12,119 +12,90 @@ type Question = {
   text: string;
   options: {
     label: string;
-    points: { starter: number; growth: number; premium: number };
+    points: { normal: number; plus: number };
   }[];
 };
 
-const questions: Question[] = [
-  {
-    id: 1,
-    text: "Quel est votre objectif principal actuellement ?",
-    options: [
-      { label: "Créer une présence digitale de base", points: { starter: 5, growth: 2, premium: 0 } },
-      { label: "Accélérer ma croissance et mes ventes", points: { starter: 0, growth: 5, premium: 2 } },
-      { label: "Dominer mon marché avec une stratégie premium", points: { starter: 0, growth: 0, premium: 5 } },
-    ],
-  },
-  {
-    id: 2,
-    text: "Quel type de site web vous intéresse ?",
-    options: [
-      { label: "Site vitrine simple (présentation)", points: { starter: 5, growth: 2, premium: 0 } },
-      { label: "Site web complet avec blog et SEO", points: { starter: 0, growth: 5, premium: 2 } },
-      { label: "Boutique E-commerce (Vente en ligne)", points: { starter: 0, growth: 0, premium: 10 } },
-    ],
-  },
-  {
-    id: 3,
-    text: "Quelle fréquence de publication souhaitez-vous sur les réseaux sociaux ?",
-    options: [
-      { label: "2 à 3 fois par semaine", points: { starter: 5, growth: 0, premium: 0 } },
-      { label: "Quotidienne (5 posts/semaine)", points: { starter: 0, growth: 5, premium: 2 } },
-      { label: "Intensive (Story + Reels + Feed illimité)", points: { starter: 0, growth: 0, premium: 5 } },
-    ],
-  },
-  {
-    id: 4,
-    text: "Avez-vous prévu un budget pour de la publicité payante (Ads) ?",
-    options: [
-      { label: "Non, je privilégie le naturel", points: { starter: 5, growth: 0, premium: 0 } },
-      { label: "Oui, un budget modéré (Meta / TikTok)", points: { starter: 0, growth: 5, premium: 2 } },
-      { label: "Oui, un investissement stratégique important", points: { starter: 0, growth: 0, premium: 5 } },
-    ],
-  },
-  {
-    id: 5,
-    text: "De quel type de contenu avez-vous le plus besoin ?",
-    options: [
-      { label: "Design graphique de base", points: { starter: 5, growth: 2, premium: 0 } },
-      { label: "Montage Reels et vidéos dynamiques", points: { starter: 0, growth: 5, premium: 2 } },
-      { label: "Shooting professionnel (Photo/Vidéo)", points: { starter: 0, growth: 0, premium: 10 } },
-    ],
-  },
-];
-
 export default function PlanRecommender() {
   const { t } = useLanguage();
+  const lang = t('language');
   const [step, setStep] = useState(0); // 0: start, 1-5: questions, 6: results
-  const [scores, setScores] = useState({ starter: 0, growth: 0, premium: 0 });
+  const [scores, setScores] = useState({ normal: 0, plus: 0 });
+
+  const questions: Question[] = [
+    {
+      id: 1,
+      text: lang === 'fr' ? "Quel est votre objectif principal actuellement ?" : "What is your main goal right now?",
+      options: [
+        { label: lang === 'fr' ? "Lancer une présence digitale propre et efficace" : "Launch a clean and effective digital presence", points: { normal: 5, plus: 0 } },
+        { label: lang === 'fr' ? "Maximiser ma croissance avec des stratégies avancées" : "Maximize my growth with advanced strategies", points: { normal: 0, plus: 5 } },
+      ],
+    },
+    {
+      id: 2,
+      text: lang === 'fr' ? "Quel type d'investissement envisagez-vous ?" : "What kind of investment are you considering?",
+      options: [
+        { label: lang === 'fr' ? "Une prestation de base à coût maîtrisé" : "A basic service with controlled costs", points: { normal: 5, plus: 0 } },
+        { label: lang === 'fr' ? "Investir pour des résultats et du sur-mesure" : "Invest for results and custom work", points: { normal: 0, plus: 5 } },
+      ],
+    },
+    {
+      id: 3,
+      text: lang === 'fr' ? "Avez-vous besoin de fonctionnalités très spécifiques ?" : "Do you need very specific features?",
+      options: [
+        { label: lang === 'fr' ? "Non, les standards me suffisent amplement" : "No, standard solutions are enough for me", points: { normal: 5, plus: 0 } },
+        { label: lang === 'fr' ? "Oui, mon activité requiert du sur-mesure" : "Yes, my business requires custom features", points: { normal: 0, plus: 5 } },
+      ],
+    },
+    {
+      id: 4,
+      text: lang === 'fr' ? "À quelle vitesse souhaitez-vous évoluer ?" : "How fast do you want to grow?",
+      options: [
+        { label: lang === 'fr' ? "Évolution progressive, je teste le marché" : "Progressive evolution, I'm testing the market", points: { normal: 5, plus: 0 } },
+        { label: lang === 'fr' ? "Développement agressif et résultats rapides" : "Aggressive development and fast results", points: { normal: 0, plus: 5 } },
+      ],
+    },
+    {
+      id: 5,
+      text: lang === 'fr' ? "Quelle est l'envergure de votre projet actuel ?" : "What is the scope of your current project?",
+      options: [
+        { label: lang === 'fr' ? "Projet de petite ou moyenne envergure" : "Small to medium scale project", points: { normal: 5, plus: 0 } },
+        { label: lang === 'fr' ? "Projet ambitieux avec de forts enjeux" : "Ambitious project with high stakes", points: { normal: 0, plus: 5 } },
+      ],
+    },
+  ];
 
   const plans = {
-    starter: {
-      name: "Starter",
-      price: "1 500",
-      description: t('language') === 'fr' ? "Parfait pour lancer votre activité avec professionnalisme." : "Perfect for launching your activity professionally.",
-      color: "text-blue-400",
-      bg: "bg-blue-500/10",
-    },
-    growth: {
-      name: "Growth",
-      price: "3 500",
-      description: t('language') === 'fr' ? "Le meilleur rapport qualité-prix pour booster votre visibilité." : "The best value for money to boost your visibility.",
-      color: "text-white",
-      bg: "bg-white/10",
-    },
-    premium: {
-      name: "Premium",
-      price: "6 500",
-      description: t('language') === 'fr' ? "L'arsenal complet pour une performance digitale hors pair." : "The complete arsenal for unparalleled digital performance.",
+    normal: {
+      name: "Pack Normal",
+      description: lang === 'fr' ? "Parfait pour lancer votre activité avec professionnalisme à un coût maîtrisé." : "Perfect for launching your activity professionally at a controlled cost.",
       color: "text-amber-400",
       bg: "bg-amber-500/10",
     },
+    plus: {
+      name: "Pack Plus",
+      description: lang === 'fr' ? "Le meilleur choix pour accélérer votre croissance et vous démarquer." : "The best choice to accelerate your growth and stand out.",
+      color: "text-blue-400",
+      bg: "bg-blue-500/10",
+    },
   };
 
-  const getTranslatedQuestions = () => {
-    return questions.map((q, idx) => ({
-      ...q,
-      text: t(`recommender.questions.${idx}.text`),
-      options: q.options.map((opt, oIdx) => ({
-        ...opt,
-        label: t(`recommender.questions.${idx}.options.${oIdx}`)
-      }))
-    }));
-  };
-
-  const translatedQuestions = getTranslatedQuestions();
-
-
-  const handleAnswer = (points: { starter: number; growth: number; premium: number }) => {
+  const handleAnswer = (points: { normal: number; plus: number }) => {
     setScores((prev) => ({
-      starter: prev.starter + points.starter,
-      growth: prev.growth + points.growth,
-      premium: prev.premium + points.premium,
+      normal: prev.normal + points.normal,
+      plus: prev.plus + points.plus,
     }));
     setStep(step + 1);
   };
 
   const getRecommendedPlan = () => {
-    if (scores.premium >= scores.growth && scores.premium >= scores.starter) return plans.premium;
-    if (scores.growth >= scores.starter) return plans.growth;
-    return plans.starter;
+    if (scores.plus > scores.normal) return plans.plus;
+    return plans.normal;
   };
 
   const reset = () => {
     setStep(0);
-    setScores({ starter: 0, growth: 0, premium: 0 });
+    setScores({ normal: 0, plus: 0 });
   };
 
   const recommended = getRecommendedPlan();
@@ -229,18 +200,19 @@ export default function PlanRecommender() {
                       </div>
                     </div>
                     <h3 className="text-xl font-black text-white leading-tight min-h-[3rem]">
-                      {translatedQuestions[step - 1].text}
+                      {questions[step - 1].text}
                     </h3>
                   </div>
 
                   <div className="flex flex-col gap-3">
-                    {translatedQuestions[step - 1].options.map((opt, i) => (
+                    {questions[step - 1].options.map((opt, i) => (
                       <button
                         key={i}
                         onClick={() => handleAnswer(opt.points)}
-                        className="w-full p-4 rounded-2xl bg-white/5 border border-white/10 text-left text-sm font-bold text-gray-300 hover:bg-white hover:text-black hover:border-white transition-all duration-300"
+                        className="w-full p-6 h-auto min-h-[72px] rounded-2xl bg-white/5 border border-white/10 text-left text-sm font-bold text-gray-300 hover:bg-white hover:text-black hover:border-white transition-all duration-300 flex items-center justify-between group/opt"
                       >
-                        {opt.label}
+                        <span className="flex-1 pr-4">{opt.label}</span>
+                        <ChevronRight size={16} className="opacity-0 group-hover/opt:opacity-100 group-hover/opt:translate-x-1 transition-all" />
                       </button>
                     ))}
                   </div>
@@ -274,9 +246,9 @@ export default function PlanRecommender() {
                     />
                     <button
                       onClick={reset}
-                      className="w-full flex items-center justify-center gap-2 text-gray-500 hover:text-white text-xs font-bold transition-colors"
+                      className="w-full h-12 flex items-center justify-center gap-2 text-gray-500 hover:text-white text-xs font-bold transition-all hover:bg-white/5 rounded-xl"
                     >
-                      <RefreshCcw size={14} />
+                      <RefreshCcw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
                       {t('recommender.results.restart')}
                     </button>
                   </div>

@@ -23,26 +23,26 @@ export default function Hero() {
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] mix-blend-screen mix-blend-screen" />
       </div>
 
-      <div className="container relative z-10 px-6 max-w-7xl">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-8">
+      <div className="container relative z-10 px-4 sm:px-6 max-w-7xl">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 mt-8 lg:mt-0">
           
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[55%] space-y-8"
+            className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left"
           >
-            <h1 className="text-5xl sm:text-6xl lg:text-[5.5rem] leading-[1.1] font-black tracking-tighter text-white">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 pb-2">
+            <h1 className="text-[2.75rem] leading-[1.1] sm:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 pb-1 lg:pb-2">
                 {t('hero.title').split(',')[0]}
               </span>
               <span>{t('hero.title').split(',')[1]}</span>
               <br />
-              <span className="block italic font-light text-gray-400 mt-2">{t('hero.titleAccent')}</span>
+              <span className="block italic font-light text-gray-400 mt-1 lg:mt-2 text-3xl sm:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
             </h1>
 
-            <p className="text-gray-400 max-w-xl font-light leading-relaxed border-l-[3px] border-white/20 pl-6 text-xl">
+            <p className="text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-base sm:text-lg lg:text-xl">
               {t('hero.description')}
             </p>
 
@@ -50,15 +50,15 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.4 }}
-              className="flex flex-col sm:flex-row items-center gap-4 pt-6"
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 lg:pt-6"
             >
               <a
                 href="#services"
-                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-12 px-10 text-sm font-bold bg-white text-black hover:bg-gray-200 transition-all hover:scale-105"
+                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-12 px-8 sm:px-10 text-sm font-bold bg-white text-black hover:bg-gray-200 transition-all hover:scale-105"
               >
                 {t('hero.cta_explorer')}
               </a>
-              <div className="w-full sm:w-auto scale-110 sm:scale-100 sm:ml-4">
+              <div className="w-full sm:w-auto scale-100 sm:scale-100 relative z-50">
                 <MeetingModal buttonText={t('hero.cta_talk')} variant="outline" />
               </div>
             </motion.div>
@@ -69,10 +69,10 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[40%] relative flex justify-center items-center h-[500px]"
+            className="w-full lg:w-[40%] relative flex justify-center items-center min-h-[420px] md:h-[500px]"
           >
             <div 
-              className="relative w-full max-w-md aspect-[4/5] cursor-pointer group"
+              className="relative w-full max-w-[340px] sm:max-w-md aspect-[4/5] cursor-pointer group"
               style={{ perspective: 1200 }}
               onMouseEnter={() => setIsFlipped(true)}
               onMouseLeave={() => setIsFlipped(false)}
@@ -86,7 +86,7 @@ export default function Hero() {
               >
                 {/* Front Side */}
                 <div 
-                  className="absolute inset-0 bg-black backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex items-center justify-center overflow-hidden shadow-2xl"
+                  className="absolute inset-0 bg-black backdrop-blur-3xl border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden shadow-2xl"
                   style={{ backfaceVisibility: "hidden" }}
                 >
                   {/* Creative Battery/Energy Image Background */}
@@ -96,88 +96,90 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 pointer-events-none" />
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay pointer-events-none" />
                   
-                  {/* Hover indicator */}
-                  <div className="absolute top-6 right-6 z-10">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold bg-white/5 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">{t('hero.hover_reveal')}</span>
+                  {/* Hover/Tap indicator */}
+                  <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold bg-white/5 border border-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full backdrop-blur-md">
+                      {t('hero.hover_reveal')}
+                    </span>
                   </div>
                   
-                  <div className="relative z-10 flex flex-col items-center justify-center text-center p-8 -translate-y-16">
-                    <h3 className="text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-6 tracking-tight uppercase drop-shadow-2xl whitespace-pre-line">
+                  <div className="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 -translate-y-12 sm:-translate-y-16">
+                    <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-4 sm:mb-6 tracking-tight uppercase drop-shadow-2xl whitespace-pre-line">
                       {t('hero.core_principle')}
                     </h3>
-                    <div className="w-16 h-1.5 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.8)]" />
+                    <div className="w-12 sm:w-16 h-1 sm:h-1.5 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.8)]" />
                   </div>
                 </div>
 
                 {/* Back Side (Enriched with User Content) */}
                 <div 
-                  className="absolute inset-0 bg-neutral-950 text-white border border-white/10 rounded-[2.5rem] p-6 lg:p-8 flex flex-col justify-center overflow-hidden shadow-2xl"
+                  className="absolute inset-0 bg-neutral-950 text-white border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-6 lg:p-8 flex flex-col justify-center overflow-hidden shadow-2xl"
                   style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
                 >
-                  <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 blur-3xl rounded-full pointer-events-none" />
+                  <div className="absolute -top-20 -right-20 w-48 sm:w-64 h-48 sm:h-64 bg-white/5 blur-3xl rounded-full pointer-events-none" />
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay pointer-events-none" />
                   
-                  <div className="relative z-10 flex flex-col gap-4">
+                  <div className="relative z-10 flex flex-col gap-3 sm:gap-4">
                     {/* Créativité */}
-                    <div className="flex items-start gap-4 group/item cursor-default">
-                      <div className="mt-0.5 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
-                        <Sparkles size={18} className="text-white" />
+                    <div className="flex items-start gap-3 sm:gap-4 group/item cursor-default">
+                      <div className="mt-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
+                        <Sparkles size={16} className="text-white sm:w-[18px] sm:h-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.creativity.title')}</h4>
-                        <p className="text-gray-400 text-[13px] leading-snug font-medium">
+                        <h4 className="text-[13px] sm:text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.creativity.title')}</h4>
+                        <p className="text-gray-400 text-[11px] sm:text-[13px] leading-snug font-medium line-clamp-2 sm:line-clamp-none">
                           {t('hero.principles.creativity.desc')}
                         </p>
                       </div>
                     </div>
                     
                     {/* Résultats */}
-                    <div className="flex items-start gap-4 group/item cursor-default">
-                      <div className="mt-0.5 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
-                        <Target size={18} className="text-white" />
+                    <div className="flex items-start gap-3 sm:gap-4 group/item cursor-default">
+                      <div className="mt-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
+                        <Target size={16} className="text-white sm:w-[18px] sm:h-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.results.title')}</h4>
-                        <p className="text-gray-400 text-[13px] leading-snug font-medium">
+                        <h4 className="text-[13px] sm:text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.results.title')}</h4>
+                        <p className="text-gray-400 text-[11px] sm:text-[13px] leading-snug font-medium line-clamp-2 sm:line-clamp-none">
                           {t('hero.principles.results.desc')}
                         </p>
                       </div>
                     </div>
 
                     {/* Confiance */}
-                    <div className="flex items-start gap-4 group/item cursor-default">
-                      <div className="mt-0.5 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
-                        <ShieldCheck size={18} className="text-white" />
+                    <div className="flex items-start gap-3 sm:gap-4 group/item cursor-default">
+                      <div className="mt-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
+                        <ShieldCheck size={16} className="text-white sm:w-[18px] sm:h-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.trust.title')}</h4>
-                        <p className="text-gray-400 text-[13px] leading-snug font-medium">
+                        <h4 className="text-[13px] sm:text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.trust.title')}</h4>
+                        <p className="text-gray-400 text-[11px] sm:text-[13px] leading-snug font-medium line-clamp-2 sm:line-clamp-none">
                           {t('hero.principles.trust.desc')}
                         </p>
                       </div>
                     </div>
 
                     {/* Innovation */}
-                    <div className="flex items-start gap-4 group/item cursor-default">
-                      <div className="mt-0.5 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
-                        <Rocket size={18} className="text-white" />
+                    <div className="flex items-start gap-3 sm:gap-4 group/item cursor-default">
+                      <div className="mt-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
+                        <Rocket size={16} className="text-white sm:w-[18px] sm:h-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.innovation.title')}</h4>
-                        <p className="text-gray-400 text-[13px] leading-snug font-medium">
+                        <h4 className="text-[13px] sm:text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.innovation.title')}</h4>
+                        <p className="text-gray-400 text-[11px] sm:text-[13px] leading-snug font-medium line-clamp-2 sm:line-clamp-none">
                           {t('hero.principles.innovation.desc')}
                         </p>
                       </div>
                     </div>
 
                     {/* Simplicité */}
-                    <div className="flex items-start gap-4 group/item cursor-default">
-                      <div className="mt-0.5 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
-                        <CheckCircle size={18} className="text-white" />
+                    <div className="flex items-start gap-3 sm:gap-4 group/item cursor-default">
+                      <div className="mt-0.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover/item:scale-110 group-hover/item:bg-white/10 transition-all duration-300">
+                        <CheckCircle size={16} className="text-white sm:w-[18px] sm:h-[18px]" />
                       </div>
                       <div>
-                        <h4 className="text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.simplicity.title')}</h4>
-                        <p className="text-gray-400 text-[13px] leading-snug font-medium">
+                        <h4 className="text-[13px] sm:text-[15px] font-black uppercase tracking-tight mb-0.5 text-white/90">{t('hero.principles.simplicity.title')}</h4>
+                        <p className="text-gray-400 text-[11px] sm:text-[13px] leading-snug font-medium line-clamp-2 sm:line-clamp-none">
                           {t('hero.principles.simplicity.desc')}
                         </p>
                       </div>
