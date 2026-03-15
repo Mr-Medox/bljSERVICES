@@ -81,7 +81,7 @@ export default function WhyChooseUs() {
                  <div className="w-12 h-1 bg-black/20 mb-8 rounded-full" />
                  <div>
                    <span className="block font-black text-xl">Client Satisfait</span>
-                   <span className="block text-gray-500 font-bold tracking-widest uppercase text-xs">Directeur de Marque</span>
+                   <span className="block text-gray-500 font-bold tracking-widest uppercase text-xs">Directrice de MISSPO</span>
                  </div>
                </div>
 

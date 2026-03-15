@@ -2,13 +2,15 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section id="about" className="py-32 sm:py-48 bg-black text-white relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.05] select-none mix-blend-overlay overflow-hidden">
         <h2 className="text-[10rem] md:text-[16rem] lg:text-[22rem] font-black leading-[0.8] tracking-tighter whitespace-nowrap">
-          VISION
+          {t('language') === 'fr' ? 'VISION' : 'VISION'}
         </h2>
       </div>
 
@@ -24,34 +26,44 @@ export default function About() {
             className="w-full lg:w-[45%] space-y-8"
           >
             <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-4">
-              Our Mission
+              {t('language') === 'fr' ? 'Notre Mission' : 'Our Mission'}
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-              Redefining <br className="hidden md:block"/>
+              {t('about.title')} <br className="hidden md:block"/>
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-600">
-                Digital Standards.
+                {t('about.titleAccent')}
               </span>
             </h2>
             <div className="space-y-6 text-gray-400 text-lg md:text-xl leading-relaxed font-light">
               <p>
-                Founded on the belief that digital experiences should be as impactful as they are beautiful, BLJ Services emerged to redefine the standard of creative agencies.
+                {t('language') === 'fr' 
+                  ? "Fondée sur la conviction que les expériences digitales doivent être aussi marquantes que belles, BLJ Services a vu le jour pour redéfinir les standards des agences créatives." 
+                  : "Founded on the belief that digital experiences should be as impactful as they are beautiful, BLJ Services emerged to redefine the standard of creative agencies."}
               </p>
               <p className="border-l-2 border-white/20 pl-6 italic">
-                "We don't build websites, we build digital headquarters that convert attention into revenue."
+                {t('language') === 'fr'
+                  ? '"Nous ne créons pas seulement des sites web, nous bâtissons des quartiers généraux digitaux qui convertissent l\'attention en revenus."'
+                  : '"We don\'t build websites, we build digital headquarters that convert attention into revenue."'}
               </p>
               <p>
-                Whether it's crafting a seamless e-commerce platform, launching a viral TikTok campaign, or rebranding a corporate giant, we bring precision to every pixel.
+                {t('language') === 'fr'
+                  ? "Qu'il s'agisse de concevoir une plateforme e-commerce fluide, de lancer une campagne TikTok virale ou de repositionner l'image d'un leader du marché, nous apportons de la précision à chaque pixel."
+                  : "Whether it's crafting a seamless e-commerce platform, launching a viral TikTok campaign, or rebranding a corporate giant, we bring precision to every pixel."}
               </p>
             </div>
             
-            <div className="pt-8 border-t border-white/10 flex gap-12 mt-12">
+            <div className="pt-8 border-t border-white/10 flex flex-wrap gap-10 mt-12">
               <div className="flex flex-col gap-2">
-                <span className="text-5xl md:text-6xl font-black text-white">50+</span>
-                <span className="text-sm font-medium text-gray-400 tracking-widest uppercase">Projects</span>
+                <span className="text-5xl md:text-6xl font-black text-white">12+</span>
+                <span className="text-sm font-medium text-gray-400 tracking-widest uppercase">{t('about.stats.projects')}</span>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="text-5xl md:text-6xl font-black text-white">99%</span>
-                <span className="text-sm font-medium text-gray-400 tracking-widest uppercase">Satisfaction</span>
+                <span className="text-5xl md:text-6xl font-black text-white">87%</span>
+                <span className="text-sm font-medium text-gray-400 tracking-widest uppercase">{t('about.stats.satisfaction')}</span>
+              </div>
+              <div className="flex flex-col gap-2">
+                <span className="text-5xl md:text-6xl font-black text-white">#1</span>
+                <span className="text-sm font-medium text-gray-400 tracking-widest uppercase">{t('about.stats.location')}</span>
               </div>
             </div>
           </motion.div>
@@ -70,10 +82,10 @@ export default function About() {
               {/* This replaces portfolio1.png with an abstract design purely via CSS to look modern */}
               <div className="absolute inset-0 bg-neutral-900 overflow-hidden">
                 <Image 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1200" 
+                  src="https://images.unsplash.com/photo-1715635846028-f162249377c8?auto=format&fit=crop&q=80&w=1200" 
                   alt="Satisfied Client" 
                   fill 
-                  className="object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-1000"
+                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" style={{ objectPosition: 'center 40%' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
               </div>

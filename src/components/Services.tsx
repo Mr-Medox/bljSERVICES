@@ -2,72 +2,61 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import {
-  MonitorPlay,
-  TrendingUp,
-  Search,
-  Film,
-  Palette,
-  ArrowUpRight,
-} from "lucide-react";
-
-const services = [
-  {
-    title: "Website Development",
-    description:
-      "Conception de sièges sociaux digitaux de haute performance avec des technologies de pointe.",
-    icon: MonitorPlay,
-    image:
-      "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=1200",
-    gradient: "from-blue-950/60 via-black/30",
-  },
-  {
-    title: "Meta & TikTok Ads",
-    description:
-      "Stratégies d'acquisition virales conçues pour une conversion immédiate et un ROI mesurable.",
-    icon: TrendingUp,
-    image:
-      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=1200",
-    gradient: "from-rose-950/60 via-black/30",
-  },
-  {
-    title: "SEO Optimization",
-    description:
-      "Visibilité organique pérenne pour transformer votre site en un canal d'acquisition automatique.",
-    icon: Search,
-    image:
-      "https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?auto=format&fit=crop&q=80&w=1200",
-    gradient: "from-emerald-950/60 via-black/30",
-  },
-  {
-    title: "Reels Video Editing",
-    description:
-      "Storytelling dynamique format court pour captiver l'attention en moins de 3 secondes.",
-    icon: Film,
-    image:
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200",
-    gradient: "from-amber-950/60 via-black/30",
-  },
-  {
-    title: "Brand Identity",
-    description:
-      "Création d'univers graphiques exclusifs qui imposent le respect et la préférence de marque.",
-    icon: Palette,
-    image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1200",
-    gradient: "from-purple-950/60 via-black/30",
-  },
-];
+import { ArrowUpRight, MonitorPlay, TrendingUp, Share2, Palette, Film } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Services() {
+  const { t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
+  const services = [
+    {
+      title: t('services.web.title'),
+      description: t('services.web.desc'),
+      icon: MonitorPlay,
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200",
+      gradient: "from-blue-950/80 via-black/40",
+    },
+    {
+      title: t('services.marketing.title'),
+      description: t('services.marketing.desc'),
+      icon: TrendingUp,
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+      gradient: "from-rose-950/80 via-black/40",
+    },
+    {
+      title: t('services.social.title'),
+      description: t('services.social.desc'),
+      icon: Share2,
+      image: "https://images.unsplash.com/photo-1683721003111-070bcc053d8b?auto=format&fit=crop&q=80&w=1200",
+      gradient: "from-emerald-950/80 via-black/40",
+    },
+    {
+      title: t('services.design.title'),
+      description: t('services.design.desc'),
+      icon: Palette,
+      image: "https://images.unsplash.com/photo-1602576666092-bf6447a729fc?auto=format&fit=crop&q=80&w=1200",
+      gradient: "from-amber-950/80 via-black/40",
+    },
+    {
+      title: t('services.content.title'),
+      description: t('services.content.desc'),
+      icon: Film,
+      image: "https://images.unsplash.com/photo-1678798694643-2b8fddcf900f?auto=format&fit=crop&q=80&w=1200",
+      gradient: "from-purple-950/80 via-black/40",
+    },
+  ];
+
   useEffect(() => {
+    setMounted(true);
     const check = () => setIsMobile(window.innerWidth < 768);
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, []);
+
+  if (!mounted) return null;
 
   return (
     <section
@@ -94,15 +83,15 @@ export default function Services() {
               Expertises
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight">
-              Nos Services <br className="hidden md:block" />
-              Premium.
+              {t('services.title')} <br className="hidden md:block" />
+              {t('services.titleAccent')}
             </h2>
           </div>
         </motion.div>
 
-        {/* ──────────────────────────────────────────────────
-            DESKTOP — Pure CSS accordion, ZERO JS on hover
-        ────────────────────────────────────────────────── */}
+        {/* --------------------------------------------------
+            DESKTOP - Pure CSS accordion, ZERO JS on hover
+        -------------------------------------------------- */}
         {!isMobile && (
           <div className="srv-track w-full flex flex-row gap-4 h-[650px] rounded-[3.5rem] overflow-hidden bg-black border border-white/10 p-4 shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
             {services.map((service, idx) => (
@@ -138,14 +127,14 @@ export default function Services() {
                   </div>
 
                   {/* Title — collapsed (rotated sideways) */}
-                  <div className="srv-title-collapsed absolute bottom-36 left-10 whitespace-nowrap origin-bottom-left">
-                    <span className="font-black tracking-tighter text-white text-xl md:text-2xl">
+                  <div className="srv-title-collapsed absolute bottom-96 left-10 whitespace-nowrap origin-bottom-left">
+                    <span className="font-black tracking-tighter text-white text-xl md:text-2xl drop-shadow-[0_4px_24px_rgba(0,0,0,1)]">
                       {service.title}
                     </span>
                   </div>
 
                   {/* Title — active (normal) */}
-                  <div className="srv-title-active">
+                  <div className="srv-title-active w-[350px] lg:w-[450px]">
                     <h3 className="font-black tracking-tighter text-white text-4xl md:text-5xl lg:text-6xl mb-5 leading-none">
                       {service.title}
                     </h3>
@@ -157,16 +146,6 @@ export default function Services() {
                       </p>
                     </div>
 
-                    {/* CTA */}
-                    <div className="srv-cta inline-block">
-                      <button className="inline-flex items-center gap-3 text-black bg-white rounded-full px-8 py-4 font-black text-sm uppercase tracking-widest shadow-2xl hover:bg-gray-100 active:scale-95 transition-all duration-200 group">
-                        <span>En savoir plus</span>
-                        <ArrowUpRight
-                          size={20}
-                          className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                        />
-                      </button>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -174,9 +153,9 @@ export default function Services() {
           </div>
         )}
 
-        {/* ──────────────────────────────────────────────────
-            MOBILE — Stacked cards, fade+slide-in on scroll
-        ────────────────────────────────────────────────── */}
+        {/* --------------------------------------------------
+            MOBILE - Stacked cards, fade+slide-in on scroll
+        -------------------------------------------------- */}
         {isMobile && (
           <div className="flex flex-col gap-4">
             {services.map((service, idx) => (

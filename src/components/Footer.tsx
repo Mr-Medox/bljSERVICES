@@ -18,11 +18,11 @@ export default function Footer() {
           <div className="space-y-6">
             <h4 className="text-lg font-bold">Services</h4>
             <ul className="space-y-4">
-              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Website Development</Link></li>
-              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Meta & TikTok Advertising</Link></li>
-              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">SEO Optimization</Link></li>
-              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Reels Video Editing</Link></li>
-              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Branding</Link></li>
+              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Développement Web</Link></li>
+              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Marketing Digital</Link></li>
+              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Gestion de Réseaux Sociaux</Link></li>
+              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Design Graphique</Link></li>
+              <li><Link href="#services" className="text-gray-400 hover:text-white transition-colors">Création de Contenu</Link></li>
             </ul>
           </div>
           
@@ -30,19 +30,14 @@ export default function Footer() {
             <h4 className="text-lg font-bold">Connect</h4>
             <ul className="space-y-4">
               <li><a href="#" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">Instagram <ArrowUpRight size={16} /></a></li>
+              <li><a href="#" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">Facebook <ArrowUpRight size={16} /></a></li>
               <li><a href="#" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">LinkedIn <ArrowUpRight size={16} /></a></li>
-              <li><a href="#" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">Twitter <ArrowUpRight size={16} /></a></li>
-              <li><a href="#" className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">Behance <ArrowUpRight size={16} /></a></li>
             </ul>
           </div>
         </div>
         
         <div className="w-full flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-white/10 text-gray-500 text-sm">
           <p>&copy; {new Date().getFullYear()} BLJ Services. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 sm:mt-0">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
-          </div>
         </div>
       </div>
     </footer>

@@ -3,19 +3,30 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import MeetingModal from "./MeetingModal";
+import { useLanguage } from "@/context/LanguageContext";
 
 const navLinks = [
   { name: "Services", href: "#services" },
   { name: "Portfolio", href: "#portfolio" },
+  { name: "Pricing", href: "#pricing" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
+  const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: t('nav.services'), href: "#services" },
+    { name: t('nav.portfolio'), href: "#portfolio" },
+    { name: t('nav.pricing'), href: "#pricing" },
+    { name: t('nav.about'), href: "#about" },
+    { name: t('nav.contact'), href: "#contact" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,8 +63,36 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="pl-4 border-l border-white/10">
-            <MeetingModal buttonText="Let's Talk" />
+          <div className="flex items-center gap-6 pl-6 border-l border-white/10">
+            {/* Elegant Language Switcher */}
+            <div className="relative group/lang">
+              <button className="flex items-center gap-1.5 text-gray-400 hover:text-white transition-all duration-300 uppercase">
+                <Globe size={18} className="transition-transform duration-500 group-hover/lang:rotate-[360deg]" />
+                <span className="text-sm font-semibold tracking-wide">{language}</span>
+              </button>
+              
+              {/* Dropdown Menu */}
+              <div className="absolute top-full left-1/2 -translate-x-1/2 pt-6 opacity-0 invisible group-hover/lang:opacity-100 group-hover/lang:visible transition-all duration-300 translate-y-2 group-hover/lang:translate-y-0">
+                <div className="p-2 w-36 bg-neutral-900/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl flex flex-col gap-1 relative before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:border-8 before:border-transparent before:border-b-white/10">
+                  <button 
+                    onClick={() => setLanguage('fr')}
+                    className={`flex items-center justify-between px-3 py-2 text-sm font-medium rounded-xl transition-colors ${language === 'fr' ? 'text-white bg-white/10 cursor-default' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                  >
+                    <span>Français</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black tracking-wider ${language === 'fr' ? 'bg-white text-black' : 'bg-white/10 text-gray-300'}`}>FR</span>
+                  </button>
+                  <button 
+                    onClick={() => setLanguage('en')}
+                    className={`flex items-center justify-between px-3 py-2 text-sm font-medium rounded-xl transition-colors ${language === 'en' ? 'text-white bg-white/10 cursor-default' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                  >
+                    <span>English</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black tracking-wider ${language === 'en' ? 'bg-white text-black' : 'bg-white/10 text-gray-300'}`}>EN</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <MeetingModal buttonText={t('nav.talk')} />
           </div>
         </div>
 
@@ -84,7 +123,23 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <MeetingModal buttonText="Let's Talk" />
+          <div className="flex flex-col items-center gap-8">
+            <div className="flex items-center gap-4 p-1.5 bg-white/5 rounded-full border border-white/10">
+              <button 
+                onClick={() => setLanguage('fr')}
+                className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all ${language === 'fr' ? 'bg-white text-black' : 'text-gray-400 hover:text-white'}`}
+              >
+                FR
+              </button>
+              <button 
+                onClick={() => setLanguage('en')}
+                className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all ${language === 'en' ? 'bg-white text-black' : 'text-gray-400 hover:text-white'}`}
+              >
+                EN
+              </button>
+            </div>
+            <MeetingModal buttonText={t('nav.talk')} />
+          </div>
         </div>
       </div>
     </nav>
