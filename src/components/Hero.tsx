@@ -31,15 +31,14 @@ export default function Hero() {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left"
+            className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left mt-4 lg:mt-8"
           >
-            <h1 className="text-[2.75rem] leading-[1.1] sm:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white">
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 pb-1 lg:pb-2">
+            <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white flex flex-col">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
                 {t('hero.title').split(',')[0]}
               </span>
-              <span>{t('hero.title').split(',')[1]}</span>
-              <br />
-              <span className="block italic font-light text-gray-400 mt-1 lg:mt-2 text-3xl sm:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
+              {t('hero.title').split(',')[1] && <span>{t('hero.title').split(',')[1]}</span>}
+              <span className="block italic font-light text-gray-400 mt-3 lg:mt-5 text-3xl sm:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
             </h1>
 
             <p className="text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-base sm:text-lg lg:text-xl">
@@ -50,7 +49,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4 lg:pt-6"
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 !mt-4 lg:!mt-6"
             >
               <a
                 href="#services"
@@ -69,10 +68,10 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[40%] relative flex justify-center items-center min-h-[420px] md:h-[500px]"
+            className="w-full lg:w-[40%] relative flex justify-center items-center min-h-[380px] md:h-[460px]"
           >
             <div 
-              className="relative w-full max-w-[340px] sm:max-w-md aspect-[4/5] cursor-pointer group"
+              className="relative w-full max-w-[320px] sm:max-w-[380px] h-[380px] sm:h-[450px] cursor-pointer group"
               style={{ perspective: 1200 }}
               onMouseEnter={() => setIsFlipped(true)}
               onMouseLeave={() => setIsFlipped(false)}
@@ -113,7 +112,7 @@ export default function Hero() {
 
                 {/* Back Side (Enriched with User Content) */}
                 <div 
-                  className="absolute inset-0 bg-neutral-950 text-white border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-6 lg:p-8 flex flex-col justify-center overflow-hidden shadow-2xl"
+                  className="absolute inset-0 bg-neutral-950 text-white border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-5 lg:p-6 flex flex-col justify-center overflow-hidden shadow-2xl"
                   style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
                 >
                   <div className="absolute -top-20 -right-20 w-48 sm:w-64 h-48 sm:h-64 bg-white/5 blur-3xl rounded-full pointer-events-none" />
