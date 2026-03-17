@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Zap, ShieldCheck, Heart, UserCheck, Star } from "lucide-react";
+import { Zap, ShieldCheck, Heart, UserCheck, Star, Sparkles, Target, Rocket, CheckCircle } from "lucide-react";
 
 export default function WhyChooseUs() {
   return (
@@ -27,14 +27,14 @@ export default function WhyChooseUs() {
         </motion.div>
 
         {/* Abstract Metrics / Expertise Flow inside a unified frame */}
-        <div className="relative w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-neutral-900/40 p-12 md:p-20 rounded-[4rem] border border-white/10 shadow-3xl">
+        <div className="relative w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-neutral-900/40 p-12 md:p-20 rounded-[4rem] border border-white/10 shadow-3xl">
           
           <div className="space-y-12">
             {[
-              { metric: "Data", label: "Résultats Basés sur l'Analytique", icon: Zap },
-              { metric: "Design", label: "Innovation Esthétique Unique", icon: ShieldCheck },
-              { metric: "Support", label: "Accompagnement Premium 24/7", icon: Heart },
-              { metric: "ROI", label: "Croissance Durable & Exponentielle", icon: UserCheck }
+              { metric: "Créativité", label: "Des stratégies uniques pour démarquer votre marque.", icon: Sparkles },
+              { metric: "Confiance", label: "Transparence et relations solides avec nos clients.", icon: ShieldCheck },
+              { metric: "Innovation", label: "Dernières technologies pour faire évoluer votre business.", icon: Rocket },
+              { metric: "Simplicité", label: "Stratégies claires pour atteindre vos objectifs.", icon: CheckCircle }
             ].map((item, idx) => (
               <motion.div
                 key={item.metric}
@@ -42,14 +42,14 @@ export default function WhyChooseUs() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: idx * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex items-center gap-8 cursor-pointer"
+                className="flex items-center gap-8"
               >
-                <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 shadow-xl">
-                  <item.icon size={26} />
+                <div className="w-16 h-16 rounded-2xl bg-white/5 border-[1.5px] border-white/20 flex items-center justify-center shadow-xl">
+                  <item.icon size={26} className="text-white z-10" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-black tracking-tighter text-white transition-colors duration-500">{item.metric}</h3>
-                  <p className="text-sm font-medium text-gray-400 group-hover:text-gray-200 transition-colors uppercase tracking-[0.2em] leading-relaxed">
+                  <h3 className="text-2xl font-black tracking-tighter text-white">{item.metric}</h3>
+                  <p className="text-sm font-medium text-gray-400 uppercase tracking-[0.2em] leading-relaxed">
                     {item.label}
                   </p>
                 </div>
