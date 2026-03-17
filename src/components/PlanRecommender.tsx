@@ -17,8 +17,8 @@ type Question = {
 };
 
 export default function PlanRecommender() {
-  const { t } = useLanguage();
-  const lang = t('language');
+  const { t, language } = useLanguage();
+  const lang = language;
   const [step, setStep] = useState(0); // 0: start, 1-5: questions, 6: results
   const [scores, setScores] = useState({ normal: 0, plus: 0 });
 

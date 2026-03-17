@@ -5,12 +5,12 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="about" className="py-32 sm:py-48 bg-black text-white relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.05] select-none mix-blend-overlay overflow-hidden">
         <h2 className="text-[10rem] md:text-[16rem] lg:text-[22rem] font-black leading-[0.8] tracking-tighter whitespace-nowrap">
-          {t('language') === 'fr' ? 'VISION' : 'VISION'}
+          {language === 'fr' ? 'VISION' : 'VISION'}
         </h2>
       </div>
 
@@ -26,7 +26,7 @@ export default function About() {
             className="w-full lg:w-[45%] space-y-8"
           >
             <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-4">
-              {t('language') === 'fr' ? 'Notre Mission' : 'Our Mission'}
+              {language === 'fr' ? 'Notre Mission' : 'Our Mission'}
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
               {t('about.title')} <br className="hidden md:block"/>
@@ -36,17 +36,17 @@ export default function About() {
             </h2>
             <div className="space-y-6 text-gray-400 text-lg md:text-xl leading-relaxed font-light">
               <p>
-                {t('language') === 'fr' 
+                {language === 'fr' 
                   ? "Fondée sur la conviction que les expériences digitales doivent être aussi marquantes que belles, BLJ Services a vu le jour pour redéfinir les standards des agences créatives." 
                   : "Founded on the belief that digital experiences should be as impactful as they are beautiful, BLJ Services emerged to redefine the standard of creative agencies."}
               </p>
               <p className="border-l-2 border-white/20 pl-6 italic">
-                {t('language') === 'fr'
+                {language === 'fr'
                   ? '"Nous ne créons pas seulement des sites web, nous bâtissons des quartiers généraux digitaux qui convertissent l\'attention en revenus."'
                   : '"We don\'t build websites, we build digital headquarters that convert attention into revenue."'}
               </p>
               <p>
-                {t('language') === 'fr'
+                {language === 'fr'
                   ? "Qu'il s'agisse de concevoir une plateforme e-commerce fluide, de lancer une campagne TikTok virale ou de repositionner l'image d'un leader du marché, nous apportons de la précision à chaque pixel."
                   : "Whether it's crafting a seamless e-commerce platform, launching a viral TikTok campaign, or rebranding a corporate giant, we bring precision to every pixel."}
               </p>
@@ -99,3 +99,4 @@ export default function About() {
     </section>
   );
 }
+

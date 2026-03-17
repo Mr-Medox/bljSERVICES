@@ -7,8 +7,8 @@ import PlanRecommender from "./PlanRecommender";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Pricing() {
-  const { t } = useLanguage();
-  const lang = t('language');
+  const { t, language } = useLanguage();
+  const lang = language;
   const [activeFilter, setActiveFilter] = useState("web");
   const [activeWebType, setActiveWebType] = useState("vitrine");
 

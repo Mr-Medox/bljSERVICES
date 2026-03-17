@@ -18,7 +18,7 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function MeetingModal({ buttonText = "Parlons-en", variant = "default" }: { buttonText?: string, variant?: "default" | "outline" | "secondary" | "ghost" | "link" }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [meetingType, setMeetingType] = useState<"google_meet" | "physical">("google_meet");
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -47,7 +47,7 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
           </span>
           {/* Hover Text (appears from bottom on hover) */}
           <span className="opacity-0 translate-y-4 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {t('language') === 'fr' ? 'Collaborons' : "Let's Collaborate"}
+            {language === 'fr' ? 'Collaborons' : "Let's Collaborate"}
           </span>
         </span>
         <div className="absolute inset-0 bg-gradient-to-r from-gray-100 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -76,7 +76,7 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
                </div>
                
                <div className="text-center space-y-3">
-                 <h2 className="text-2xl font-black text-white tracking-tight leading-tight">{t('language') === 'fr' ? 'Parlons de votre avenir.' : 'Let\'s talk about your future.'}</h2>
+                 <h2 className="text-2xl font-black text-white tracking-tight leading-tight">{language === 'fr' ? 'Parlons de votre avenir.' : 'Let\'s talk about your future.'}</h2>
                  <p className="text-gray-400 text-xs leading-relaxed max-w-[240px] mx-auto uppercase tracking-widest opacity-60">
                    Creative Digital Agency
                  </p>
@@ -94,45 +94,45 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
           {/* Form Side - Scrollable */}
           <div className="w-full md:w-[60%] p-8 md:p-12 relative bg-black/40 backdrop-blur-3xl overflow-y-auto">
             <DialogHeader className="mb-8 text-left">
-              <DialogTitle className="text-3xl font-black tracking-tight text-white mb-2">{t('language') === 'fr' ? 'Réserve ta session' : 'Book your session'}</DialogTitle>
+              <DialogTitle className="text-3xl font-black tracking-tight text-white mb-2">{language === 'fr' ? 'Réserve ta session' : 'Book your session'}</DialogTitle>
               <DialogDescription className="text-gray-400 text-sm leading-relaxed">
-                {t('language') === 'fr' ? 'Remplis les détails ci-dessous. Notre équipe te recontactera sous 24h.' : 'Fill in the details below. Our team will get back to you within 24 hours.'}
+                {language === 'fr' ? 'Remplis les détails ci-dessous. Notre équipe te recontactera sous 24h.' : 'Fill in the details below. Our team will get back to you within 24 hours.'}
               </DialogDescription>
             </DialogHeader>
 
             <form className="space-y-4 relative z-10" onSubmit={(e) => { 
               e.preventDefault(); 
               if (selectedServices.length === 0) {
-                alert(t('language') === 'fr' ? "Veuillez sélectionner au moins un service." : "Please select at least one service.");
+                alert(language === 'fr' ? "Veuillez sélectionner au moins un service." : "Please select at least one service.");
                 return;
               }
-              alert(t('language') === 'fr' ? "Demande envoyée !" : "Request sent!"); 
+              alert(language === 'fr' ? "Demande envoyée !" : "Request sent!"); 
             }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Nom Complet' : 'Full Name'}</label>
+                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Nom Complet' : 'Full Name'}</label>
                   <Input id="name" required className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="John Doe" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">Email</label>
-                  <Input id="email" type="email" required pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title={t('language') === 'fr' ? 'Veuillez entrer une adresse e-mail valide (ex: nom@domaine.com)' : 'Please enter a valid email address'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
+                  <Input id="email" type="email" required pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title={language === 'fr' ? 'Veuillez entrer une adresse e-mail valide (ex: nom@domaine.com)' : 'Please enter a valid email address'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
                 </div>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Téléphone' : 'Phone'}</label>
-                  <Input id="phone" type="tel" required pattern="^\+?[0-9\s\-()]{8,15}$" title={t('language') === 'fr' ? 'Veuillez entrer un numéro de téléphone valide (ex: +2126... ou 06...)' : 'Please enter a valid phone number'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="+212 6..." />
+                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Téléphone' : 'Phone'}</label>
+                  <Input id="phone" type="tel" required pattern="^\+?[0-9\s\-()]{8,15}$" title={language === 'fr' ? 'Veuillez entrer un numéro de téléphone valide (ex: +2126... ou 06...)' : 'Please enter a valid phone number'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="+212 6..." />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Ville' : 'City'}</label>
+                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Ville' : 'City'}</label>
                   <Input id="city" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="Casablanca" />
                 </div>
               </div>
 
               {/* Multi-select Services Dropdown */}
               <div className="space-y-1.5 relative">
-                <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Services souhaités' : 'Desired services'}</label>
+                <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Services souhaités' : 'Desired services'}</label>
                 <button
                   type="button"
                   onClick={() => setServicesOpen((o) => !o)}
@@ -140,7 +140,7 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
                 >
                   <span className={selectedServices.length === 0 ? "text-white/20" : "text-white"}>
                     {selectedServices.length === 0
-                      ? (t('language') === 'fr' ? "Sélectionner des services..." : "Select services...")
+                      ? (language === 'fr' ? "Sélectionner des services..." : "Select services...")
                       : selectedServices.join(" • ")}
                   </span>
                   <svg className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
@@ -184,19 +184,19 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
                     onClick={() => setMeetingType("physical")}
                     className={`px-5 py-2.5 rounded-xl text-xs font-bold border transition-all ${meetingType === "physical" ? "bg-white text-black border-white shadow-lg" : "bg-transparent text-gray-400 border-white/10 hover:border-white/30"}`}
                   >
-                    {t('language') === 'fr' ? 'Rencontre Physique' : 'Physical Meeting'}
+                    {language === 'fr' ? 'Rencontre Physique' : 'Physical Meeting'}
                   </button>
                 </div>
               </div>
               
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Votre Projet' : 'Your Project'}</label>
-                <Textarea placeholder={t('language') === 'fr' ? 'Comment pouvons-nous vous aider ?' : 'How can we help you?'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 min-h-[80px] rounded-xl px-4 py-3 resize-none" />
+                <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Votre Projet' : 'Your Project'}</label>
+                <Textarea placeholder={language === 'fr' ? 'Comment pouvons-nous vous aider ?' : 'How can we help you?'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 min-h-[80px] rounded-xl px-4 py-3 resize-none" />
               </div>
               
               <div className="pt-4">
                 <button type="submit" className="w-full relative overflow-hidden group bg-white text-black h-12 rounded-xl font-black text-sm transition-transform hover:scale-[1.02] active:scale-[0.98] duration-300 shadow-xl">
-                  <span className="relative z-10">{t('language') === 'fr' ? 'Envoyer ma demande' : 'Send my request'} &rarr;</span>
+                  <span className="relative z-10">{language === 'fr' ? 'Envoyer ma demande' : 'Send my request'} &rarr;</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-gray-100 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </button>
               </div>
@@ -207,3 +207,4 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
     </Dialog>
   );
 }
+

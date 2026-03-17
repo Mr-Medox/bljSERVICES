@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Portfolio() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filterOptions = [
@@ -19,25 +19,25 @@ export default function Portfolio() {
   const projects = [
     {
       title: "Parapharmacie Digital",
-      category: t('language') === 'fr' ? "E-Commerce / Santé" : "E-Commerce / Health",
+      category: language === 'fr' ? "E-Commerce / Santé" : "E-Commerce / Health",
       type: "e-commerce",
       image: "/portfolio_parapharmacie.png",
     },
     {
       title: "Supermarché Express",
-      category: t('language') === 'fr' ? "Application de Livraison" : "Delivery App",
+      category: language === 'fr' ? "Application de Livraison" : "Delivery App",
       type: "e-commerce",
       image: "/portfolio_supermarche.png",
     },
     {
       title: "Centre Anti-Poux Premium",
-      category: t('language') === 'fr' ? "Site Vitrine Médical" : "Medical Showcase Site",
+      category: language === 'fr' ? "Site Vitrine Médical" : "Medical Showcase Site",
       type: "website",
       image: "/portfolio_antipoux.png",
     },
     {
       title: "Couture & Vogue",
-      category: t('language') === 'fr' ? "Boutique Vêtements de Luxe" : "Luxury Clothing Boutique",
+      category: language === 'fr' ? "Boutique Vêtements de Luxe" : "Luxury Clothing Boutique",
       type: "e-commerce",
       image: "/portfolio_boutique.png",
     },
@@ -63,7 +63,7 @@ export default function Portfolio() {
               {t('portfolio.title')}
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-              {t('language') === 'fr' ? 'Nos Récentes' : 'Our Recent'} <br className="hidden md:block"/>{t('portfolio.titleAccent')}
+              {language === 'fr' ? 'Nos Récentes' : 'Our Recent'} <br className="hidden md:block"/>{t('portfolio.titleAccent')}
             </h2>
           </div>
 
@@ -128,3 +128,4 @@ export default function Portfolio() {
     </section>
   );
 }
+

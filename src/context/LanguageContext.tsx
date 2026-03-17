@@ -138,6 +138,11 @@ export const translations: Record<Language, any> = {
       titleAccent: "l'aventure.",
       desc: "Prêt à transformer votre vision en réalité ? Notre équipe est prête à vous accompagner.",
       btn: "Envoyer ma demande"
+    },
+    footer: {
+      description: "Nous sommes une agence digitale créative dédiée à l'élévation des marques à travers un design de pointe et un marketing stratégique.",
+      services_title: "Services",
+      connect_title: "Réseaux"
     }
   },
   en: {
@@ -265,6 +270,11 @@ export const translations: Record<Language, any> = {
       titleAccent: "journey.",
       desc: "Ready to turn your vision into reality? Our team is ready to support you.",
       btn: "Send my request"
+    },
+    footer: {
+      description: "We are a creative digital agency dedicated to elevating brands through cutting-edge design and strategic marketing.",
+      services_title: "Services",
+      connect_title: "Connect"
     }
   }
 };
