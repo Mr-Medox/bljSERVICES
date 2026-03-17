@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-
+import { Toaster } from "sonner";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "700", "900"] });
@@ -23,12 +20,8 @@ export default function RootLayout({
     <html lang="fr" className="dark scroll-smooth">
       <body className={`${outfit.className} bg-background text-foreground`}>
         <LanguageProvider>
-          <Navbar />
-          <main className="min-h-screen flex flex-col">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppButton />
+          {children}
+          <Toaster position="top-right" richColors />
         </LanguageProvider>
       </body>
     </html>
