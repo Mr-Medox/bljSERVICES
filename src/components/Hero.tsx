@@ -103,7 +103,7 @@ export default function Hero() {
                   </div>
                   
                   <div className="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 -translate-y-12 sm:-translate-y-16">
-                    <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-4 sm:mb-6 tracking-tight uppercase drop-shadow-2xl whitespace-pre-line">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.1] mb-4 sm:mb-6 tracking-tight uppercase drop-shadow-2xl whitespace-pre-line">
                       {t('hero.core_principle')}
                     </h3>
                     <div className="w-12 sm:w-16 h-1 sm:h-1.5 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.8)]" />

@@ -100,7 +100,14 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
               </DialogDescription>
             </DialogHeader>
 
-            <form className="space-y-4 relative z-10" onSubmit={(e) => { e.preventDefault(); alert(t('language') === 'fr' ? "Demande envoyée !" : "Request sent!"); }}>
+            <form className="space-y-4 relative z-10" onSubmit={(e) => { 
+              e.preventDefault(); 
+              if (selectedServices.length === 0) {
+                alert(t('language') === 'fr' ? "Veuillez sélectionner au moins un service." : "Please select at least one service.");
+                return;
+              }
+              alert(t('language') === 'fr' ? "Demande envoyée !" : "Request sent!"); 
+            }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Nom Complet' : 'Full Name'}</label>
@@ -108,14 +115,14 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">Email</label>
-                  <Input id="email" type="email" required className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
+                  <Input id="email" type="email" required pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title={t('language') === 'fr' ? 'Veuillez entrer une adresse e-mail valide (ex: nom@domaine.com)' : 'Please enter a valid email address'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
                 </div>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Entreprise' : 'Company'}</label>
-                  <Input id="company" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder={t('language') === 'fr' ? 'Votre Marque' : 'Your Brand'} />
+                  <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Téléphone' : 'Phone'}</label>
+                  <Input id="phone" type="tel" required pattern="^\+?[0-9\s\-()]{8,15}$" title={t('language') === 'fr' ? 'Veuillez entrer un numéro de téléphone valide (ex: +2126... ou 06...)' : 'Please enter a valid phone number'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="+212 6..." />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{t('language') === 'fr' ? 'Ville' : 'City'}</label>
