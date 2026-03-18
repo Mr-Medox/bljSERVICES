@@ -50,7 +50,7 @@ export default function LoginPage() {
           toast.error("Invalid credentials. Use: admin@bljservices.com / admin123");
         }
       } else {
-        // Real API call
+        // Real API call - token-based authentication
         const response = await authApi.login(data);
         setAuth(response.user, response.token);
         toast.success("Login successful!");
