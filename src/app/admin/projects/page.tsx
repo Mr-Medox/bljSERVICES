@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Plus, Search, Grid3x3, List, Filter, Star, Eye, EyeOff } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { Plus, Search, Grid3x3, List, Star, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -18,6 +17,8 @@ import ProjectsGrid from "@/components/admin/projects/ProjectsGrid";
 import ProjectsTable from "@/components/admin/projects/ProjectsTable";
 import ProjectFormModal from "@/components/admin/projects/ProjectFormModal";
 import { useToast } from "@/hooks/use-toast";
+import { projectsApi, ProjectFormData } from "@/lib/api/projects";
+import { transformProjectFromBackend } from "@/lib/utils/projectTransform";
 
 type ViewMode = "grid" | "table";
 type FilterType = "all" | "featured" | "published" | "draft";
@@ -29,12 +30,44 @@ export default function ProjectsPage() {
   const [sortBy, setSortBy] = useState("date");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(false);
   const useMock = isMockMode();
   const { toast } = useToast();
 
+  // Load projects from API
+  useEffect(() => {
+    if (!useMock) {
+      loadProjects();
+    } else {
+      setProjects(mockProjects);
+    }
+  }, [useMock]);
+
+  const loadProjects = async () => {
+    try {
+      setLoading(true);
+      const response = await projectsApi.getAll();
+      
+      // Transform backend format to frontend format
+      const transformedProjects = response.data.map(transformProjectFromBackend);
+      
+      setProjects(transformedProjects);
+    } catch (error) {
+      console.error('Failed to load projects:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load projects. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Filter and search projects
   const filteredProjects = useMemo(() => {
-    let filtered = [...mockProjects];
+    let filtered = [...projects];
 
     // Apply search
     if (search) {
@@ -65,7 +98,7 @@ export default function ProjectsPage() {
     }
 
     return filtered;
-  }, [search, filter, sortBy]);
+  }, [projects, search, filter, sortBy]);
 
   const handleCreateProject = () => {
     setEditingProject(null);
@@ -77,45 +110,121 @@ export default function ProjectsPage() {
     setIsModalOpen(true);
   };
 
-  const handleSaveProject = (projectData: Partial<Project>) => {
-    if (editingProject) {
+  const handleSaveProject = async (projectData: Partial<Project>, zipFile?: File | null, imageFile?: File | null) => {
+    try {
+      setLoading(true);
+
+      const formData: ProjectFormData = {
+        title: projectData.title!,
+        category_fr: projectData.category?.fr || '',
+        category_en: projectData.category?.en || '',
+        type: projectData.type || 'website',
+        description_fr: projectData.description?.fr,
+        description_en: projectData.description?.en,
+        url: projectData.url,
+        featured: projectData.featured,
+        published: projectData.published,
+        order: projectData.order,
+      };
+
+      if (imageFile) {
+        formData.image = imageFile;
+      }
+
+      if (zipFile) {
+        formData.zip_file = zipFile;
+      }
+
+      if (editingProject) {
+        await projectsApi.update(editingProject.id, formData);
+        toast({
+          title: "Project Updated",
+          description: "Your project has been updated successfully.",
+        });
+      } else {
+        await projectsApi.create(formData);
+        toast({
+          title: "Project Created",
+          description: "Your new project has been created successfully.",
+        });
+      }
+
+      setIsModalOpen(false);
+      setEditingProject(null);
+      await loadProjects();
+    } catch (error: any) {
+      console.error('Save error:', error);
       toast({
-        title: "Project Updated",
-        description: "Your project has been updated successfully.",
+        title: "Error",
+        description: error.response?.data?.error || "Failed to save project. Please try again.",
+        variant: "destructive",
       });
-    } else {
-      toast({
-        title: "Project Created",
-        description: "Your new project has been created successfully.",
-      });
+    } finally {
+      setLoading(false);
     }
-    setIsModalOpen(false);
-    setEditingProject(null);
   };
 
-  const handleDeleteProject = (project: Project) => {
-    if (confirm(`Are you sure you want to delete "${project.title}"?`)) {
+  const handleDeleteProject = async (project: Project) => {
+    if (!confirm(`Are you sure you want to delete "${project.title}"?`)) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await projectsApi.delete(project.id);
       toast({
         title: "Project Deleted",
         description: "The project has been removed from your portfolio.",
         variant: "destructive",
       });
+      await loadProjects();
+    } catch (error) {
+      console.error('Delete error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to delete project. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleToggleFeatured = (project: Project) => {
-    toast({
-      title: project.featured ? "Removed from Featured" : "Marked as Featured",
-      description: `"${project.title}" has been ${project.featured ? "removed from" : "added to"} featured projects.`,
-    });
+  const handleToggleFeatured = async (project: Project) => {
+    try {
+      await projectsApi.toggleFeatured(project.id);
+      toast({
+        title: project.featured ? "Removed from Featured" : "Marked as Featured",
+        description: `"${project.title}" has been ${project.featured ? "removed from" : "added to"} featured projects.`,
+      });
+      await loadProjects();
+    } catch (error) {
+      console.error('Toggle featured error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update featured status.",
+        variant: "destructive",
+      });
+    }
   };
 
-  const handleTogglePublished = (project: Project) => {
-    const isPublished = project.published !== false;
-    toast({
-      title: isPublished ? "Project Unpublished" : "Project Published",
-      description: `"${project.title}" is now ${isPublished ? "hidden from" : "visible on"} your portfolio.`,
-    });
+  const handleTogglePublished = async (project: Project) => {
+    try {
+      await projectsApi.togglePublished(project.id);
+      const isPublished = project.published !== false;
+      toast({
+        title: isPublished ? "Project Unpublished" : "Project Published",
+        description: `"${project.title}" is now ${isPublished ? "hidden from" : "visible on"} your portfolio.`,
+      });
+      await loadProjects();
+    } catch (error) {
+      console.error('Toggle published error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update published status.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleDuplicate = (project: Project) => {
@@ -126,10 +235,10 @@ export default function ProjectsPage() {
   };
 
   const stats = {
-    total: mockProjects.length,
-    featured: mockProjects.filter(p => p.featured).length,
-    published: mockProjects.filter(p => p.published !== false).length,
-    draft: mockProjects.filter(p => p.published === false).length,
+    total: projects.length,
+    featured: projects.filter(p => p.featured).length,
+    published: projects.filter(p => p.published !== false).length,
+    draft: projects.filter(p => p.published === false).length,
   };
 
   return (
@@ -146,6 +255,7 @@ export default function ProjectsPage() {
         </div>
         <Button
           onClick={handleCreateProject}
+          disabled={loading}
           className="bg-white text-black hover:bg-gray-200 font-bold"
         >
           <Plus size={20} className="mr-2" />
@@ -258,22 +368,36 @@ export default function ProjectsPage() {
         </div>
       </div>
 
+      {/* Loading State */}
+      {loading && (
+        <div className="text-center py-12">
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          <p className="text-gray-400 mt-4">Loading projects...</p>
+        </div>
+      )}
+
       {/* Projects Display */}
-      {viewMode === "grid" ? (
-        <ProjectsGrid
-          projects={filteredProjects}
-          onEdit={handleEditProject}
-          onDelete={handleDeleteProject}
-          onToggleFeatured={handleToggleFeatured}
-          onTogglePublished={handleTogglePublished}
-          onDuplicate={handleDuplicate}
-        />
-      ) : (
-        <ProjectsTable
-          projects={filteredProjects}
-          pagination={undefined}
-          onPageChange={() => {}}
-        />
+      {!loading && (
+        <>
+          {viewMode === "grid" ? (
+            <ProjectsGrid
+              projects={filteredProjects}
+              onEdit={handleEditProject}
+              onDelete={handleDeleteProject}
+              onToggleFeatured={handleToggleFeatured}
+              onTogglePublished={handleTogglePublished}
+              onDuplicate={handleDuplicate}
+            />
+          ) : (
+            <ProjectsTable
+              projects={filteredProjects}
+              pagination={undefined}
+              onPageChange={() => {}}
+              onEdit={handleEditProject}
+              onDelete={handleDeleteProject}
+            />
+          )}
+        </>
       )}
 
       {/* Project Form Modal */}

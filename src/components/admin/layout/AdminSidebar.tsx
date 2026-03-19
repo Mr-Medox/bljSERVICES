@@ -16,8 +16,10 @@ import {
   LogOut,
   X,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useUIStore } from "@/lib/store/uiStore";
+import { authApi } from "@/lib/api/auth";
 import { cn } from "@/lib/utils";
 import LogoutConfirmModal from "./LogoutConfirmModal";
 
@@ -36,15 +38,43 @@ export default function AdminSidebar() {
   const { user, logout } = useAuthStore();
   const { sidebarOpen, setSidebarOpen } = useUIStore();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogoutClick = () => {
     setShowLogoutModal(true);
   };
 
-  const handleLogoutConfirm = () => {
-    logout();
-    setShowLogoutModal(false);
-    window.location.href = "/admin/login";
+  const handleLogoutConfirm = async () => {
+    setIsLoggingOut(true);
+    try {
+      // 1. Call backend API to delete token from database
+      await authApi.logout();
+      
+      // 2. Clear frontend storage (localStorage + cookie)
+      logout();
+      
+      // 3. Show success message
+      toast.success("Logged out successfully");
+      
+      // 4. Redirect to login
+      window.location.href = "/admin/login";
+    } catch (error: any) {
+      // Even if backend fails, still logout frontend
+      console.error("Logout error:", error);
+      logout();
+      
+      // Show appropriate message
+      if (error.response?.status === 401) {
+        toast.info("Session already expired");
+      } else {
+        toast.warning("Logged out locally (backend unreachable)");
+      }
+      
+      window.location.href = "/admin/login";
+    } finally {
+      setIsLoggingOut(false);
+      setShowLogoutModal(false);
+    }
   };
 
   return (
@@ -146,6 +176,7 @@ export default function AdminSidebar() {
         onClose={() => setShowLogoutModal(false)}
         onConfirm={handleLogoutConfirm}
         userName={user?.name}
+        isLoading={isLoggingOut}
       />
     </>
   );

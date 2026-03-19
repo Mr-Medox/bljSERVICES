@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import { toast } from 'sonner';
+import { cookies } from '@/lib/utils/cookies';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -10,10 +11,9 @@ const apiClient: AxiosInstance = axios.create({
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   },
-  withCredentials: true, // Important for cookies
 });
 
-// Request interceptor - Add auth token
+// Request interceptor
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // Get token from localStorage
@@ -43,6 +43,7 @@ apiClient.interceptors.response.use(
       // Clear auth data
       localStorage.removeItem('auth_token');
       localStorage.removeItem('user');
+      cookies.delete('auth_token');
       
       // Redirect to login
       if (typeof window !== 'undefined') {

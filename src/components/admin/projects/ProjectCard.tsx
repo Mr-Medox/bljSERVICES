@@ -40,6 +40,7 @@ export default function ProjectCard({
             src={project.image}
             alt={project.title}
             fill
+            unoptimized
             className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100"
             onError={() => setImageError(true)}
           />
@@ -128,10 +129,8 @@ export default function ProjectCard({
           </div>
 
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
-                <MoreVertical size={16} />
-              </button>
+            <DropdownMenuTrigger className="inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+              <MoreVertical size={16} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-neutral-900 border-white/10">
               <DropdownMenuItem

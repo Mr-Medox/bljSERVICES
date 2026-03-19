@@ -2,20 +2,22 @@
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
+import { LogOut, Loader2 } from "lucide-react";
 
 interface LogoutConfirmModalProps {
   open: boolean;
   onClose: () => void;
   onConfirm: () => void;
   userName?: string;
+  isLoading?: boolean;
 }
 
 export default function LogoutConfirmModal({ 
   open, 
   onClose, 
   onConfirm,
-  userName 
+  userName,
+  isLoading = false
 }: LogoutConfirmModalProps) {
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -39,14 +41,23 @@ export default function LogoutConfirmModal({
             onClick={onClose}
             variant="outline"
             className="flex-1 border-white/10 text-white hover:bg-white/5"
+            disabled={isLoading}
           >
             Cancel
           </Button>
           <Button
             onClick={onConfirm}
             className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+            disabled={isLoading}
           >
-            Logout
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 animate-spin" size={16} />
+                Logging out...
+              </>
+            ) : (
+              "Logout"
+            )}
           </Button>
         </div>
       </DialogContent>

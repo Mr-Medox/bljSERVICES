@@ -11,24 +11,38 @@ export interface User {
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   category: {
     fr: string;
     en: string;
   };
+  category_fr?: string; // Backend format
+  category_en?: string; // Backend format
   type: 'website' | 'e-commerce' | 'app' | 'other';
   image: string;
+  image_path?: string; // Backend format
+  image_url?: string; // Backend format
   description: {
     fr: string;
     en: string;
   };
+  description_fr?: string; // Backend format
+  description_en?: string; // Backend format
   url?: string;
   tags?: string[];
   featured: boolean;
   published?: boolean;
   order: number;
+  zip_file_path?: string;
+  extracted_path?: string;
+  file_size?: number;
+  view_count?: number;
+  portfolio_url?: string;
   createdAt: string;
   updatedAt: string;
+  created_at?: string; // Backend format
+  updated_at?: string; // Backend format
 }
 
 export interface DashboardStats {

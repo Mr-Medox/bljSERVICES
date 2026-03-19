@@ -9,9 +9,10 @@ interface ImageUploadProps {
   value?: string;
   onChange: (url: string) => void;
   onRemove: () => void;
+  onFileChange?: (file: File | null) => void;
 }
 
-export default function ImageUpload({ value, onChange, onRemove }: ImageUploadProps) {
+export default function ImageUpload({ value, onChange, onRemove, onFileChange }: ImageUploadProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -81,7 +82,12 @@ export default function ImageUpload({ value, onChange, onRemove }: ImageUploadPr
         });
       }, 100);
 
-      // Create object URL for preview (in real app, upload to server)
+      // Pass file to parent component
+      if (onFileChange) {
+        onFileChange(file);
+      }
+
+      // Create object URL for preview
       const reader = new FileReader();
       reader.onloadend = () => {
         clearInterval(progressInterval);
@@ -110,6 +116,7 @@ export default function ImageUpload({ value, onChange, onRemove }: ImageUploadPr
               src={value}
               alt="Project image"
               fill
+              unoptimized
               className="object-cover"
             />
           </div>

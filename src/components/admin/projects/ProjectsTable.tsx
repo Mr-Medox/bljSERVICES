@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Edit, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,9 +19,11 @@ interface ProjectsTableProps {
   projects: Project[];
   pagination?: PaginationMeta;
   onPageChange: (page: number) => void;
+  onEdit?: (project: Project) => void;
+  onDelete?: (project: Project) => void;
 }
 
-export default function ProjectsTable({ projects, pagination, onPageChange }: ProjectsTableProps) {
+export default function ProjectsTable({ projects, pagination, onPageChange, onEdit, onDelete }: ProjectsTableProps) {
   if (projects.length === 0) {
     return (
       <div className="bg-neutral-900 border border-white/10 rounded-2xl p-12 text-center">
@@ -55,6 +56,7 @@ export default function ProjectsTable({ projects, pagination, onPageChange }: Pr
                       alt={project.title}
                       width={64}
                       height={64}
+                      unoptimized
                       className="object-cover w-full h-full"
                     />
                   </div>
@@ -73,12 +75,20 @@ export default function ProjectsTable({ projects, pagination, onPageChange }: Pr
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-2">
-                    <Link href={`/admin/projects/${project.id}/edit`}>
-                      <Button size="sm" variant="ghost" className="text-gray-400 hover:text-white">
-                        <Edit size={16} />
-                      </Button>
-                    </Link>
-                    <Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">
+                    <Button 
+                      size="sm" 
+                      variant="ghost" 
+                      className="text-gray-400 hover:text-white"
+                      onClick={() => onEdit?.(project)}
+                    >
+                      <Edit size={16} />
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="ghost" 
+                      className="text-red-400 hover:text-red-300"
+                      onClick={() => onDelete?.(project)}
+                    >
                       <Trash2 size={16} />
                     </Button>
                   </div>
