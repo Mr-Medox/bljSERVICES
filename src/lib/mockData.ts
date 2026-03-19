@@ -276,6 +276,7 @@ export const mockReservations: Reservation[] = [
 export const mockProjects: Project[] = [
   {
     id: '1',
+    slug: 'parapharmacie-digital',
     title: 'Parapharmacie Digital',
     category: {
       fr: 'E-Commerce / Santé',
@@ -295,6 +296,7 @@ export const mockProjects: Project[] = [
   },
   {
     id: '2',
+    slug: 'supermarche-express',
     title: 'Supermarché Express',
     category: {
       fr: 'Application de Livraison',
@@ -313,6 +315,7 @@ export const mockProjects: Project[] = [
   },
   {
     id: '3',
+    slug: 'centre-anti-poux-premium',
     title: 'Centre Anti-Poux Premium',
     category: {
       fr: 'Site Vitrine Médical',
@@ -331,6 +334,7 @@ export const mockProjects: Project[] = [
   },
   {
     id: '4',
+    slug: 'couture-vogue',
     title: 'Couture & Vogue',
     category: {
       fr: 'Boutique Vêtements de Luxe',

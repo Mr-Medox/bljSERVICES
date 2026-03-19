@@ -65,7 +65,7 @@ export default function OfferFormModal({ open, onClose, offer, onSave }: OfferFo
     onClose();
   };
 
-  const scopeOptions = [
+  const scopeOptions: Array<{ value: "global" | "service" | "pack" | "plan"; label: string; icon: string; color: string }> = [
     { value: 'global', label: 'All Packs', icon: '🌐', color: 'bg-purple-500' },
     { value: 'service', label: 'Service Category', icon: '📁', color: 'bg-blue-500' },
     { value: 'pack', label: 'Specific Pack', icon: '📦', color: 'bg-green-500' },

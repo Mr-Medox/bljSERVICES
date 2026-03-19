@@ -72,9 +72,10 @@ export default function AppointmentDetailsModal({
     firstName: event.clientName?.split(' ')[0] || '',
     lastName: event.clientName?.split(' ').slice(1).join(' ') || '',
     email: event.clientEmail || '',
-    phone: event.clientPhone,
+    phone: event.clientPhone || '',
     message: event.description,
     status: 'read' as const,
+    priority: event.priority || 'normal' as const,
     createdAt: event.createdAt,
   };
   

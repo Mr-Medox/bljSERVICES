@@ -16,6 +16,7 @@ const statusConfig = {
   confirmed: { label: 'Confirmed', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' },
   cancelled: { label: 'Cancelled', color: 'bg-red-500/10 text-red-500 border-red-500/20' },
   completed: { label: 'Completed', color: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
+  archived: { label: 'Archived', color: 'bg-gray-500/10 text-gray-500 border-gray-500/20' },
 };
 
 export default function ReservationCard({ reservation, onStatusChange }: ReservationCardProps) {
