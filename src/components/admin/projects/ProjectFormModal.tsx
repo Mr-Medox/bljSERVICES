@@ -16,12 +16,13 @@ import {
 import { Project } from "@/lib/types/admin";
 import ImageUpload from "./ImageUpload";
 import ProjectPreview from "./ProjectPreview";
+import ZipUpload from "./ZipUpload";
 
 interface ProjectFormModalProps {
   project?: Project | null;
   isOpen: boolean;
   onClose: () => void;
-  onSave: (project: Partial<Project>) => void;
+  onSave: (project: Partial<Project>, zipFile?: File | null, imageFile?: File | null) => void;
 }
 
 export default function ProjectFormModal({
@@ -40,10 +41,14 @@ export default function ProjectFormModal({
     featured: false,
     order: 0,
   });
+  const [zipFile, setZipFile] = useState<File | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
 
   useEffect(() => {
     if (project) {
       setFormData(project);
+      setZipFile(null);
+      setImageFile(null);
     } else {
       setFormData({
         title: "",
@@ -55,12 +60,14 @@ export default function ProjectFormModal({
         featured: false,
         order: 0,
       });
+      setZipFile(null);
+      setImageFile(null);
     }
   }, [project, isOpen]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave(formData);
+    onSave(formData, zipFile, imageFile);
   };
 
   if (!isOpen) return null;
@@ -91,22 +98,35 @@ export default function ProjectFormModal({
           {/* Form Section - 60% */}
           <div className="w-[60%] overflow-y-auto p-6 space-y-6">
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* ZIP Upload */}
+              <div>
+                <Label className="text-white text-sm font-semibold mb-3 block">
+                  📦 Project ZIP File {!project && <span className="text-red-400">*</span>}
+                </Label>
+                <ZipUpload
+                  value={zipFile}
+                  onChange={setZipFile}
+                  onRemove={() => setZipFile(null)}
+                />
+              </div>
+
               {/* Image Upload */}
               <div>
                 <Label className="text-white text-sm font-semibold mb-3 block">
-                  📸 Project Image
+                  📸 Project Thumbnail
                 </Label>
                 <ImageUpload
                   value={formData.image}
                   onChange={(url) => setFormData({ ...formData, image: url })}
                   onRemove={() => setFormData({ ...formData, image: "" })}
+                  onFileChange={setImageFile}
                 />
               </div>
 
               {/* Project Title */}
               <div>
                 <Label className="text-white text-sm font-semibold mb-3 block">
-                  📝 Project Title
+                  📝 Project Title <span className="text-red-400">*</span>
                 </Label>
                 <Input
                   placeholder="e.g., E-Commerce Platform"
@@ -121,7 +141,7 @@ export default function ProjectFormModal({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-white text-sm font-semibold mb-3 block">
-                    Category (English)
+                    Category (English) <span className="text-red-400">*</span>
                   </Label>
                   <Input
                     placeholder="e.g., E-Commerce / Health"
@@ -138,7 +158,7 @@ export default function ProjectFormModal({
                 </div>
                 <div>
                   <Label className="text-white text-sm font-semibold mb-3 block">
-                    Category (Français)
+                    Category (Français) <span className="text-red-400">*</span>
                   </Label>
                   <Input
                     placeholder="e.g., E-Commerce / Santé"
@@ -162,7 +182,7 @@ export default function ProjectFormModal({
                 </Label>
                 <Select
                   value={formData.type}
-                  onValueChange={(value: "website" | "e-commerce") =>
+                  onValueChange={(value: "website" | "e-commerce" | "app" | "other") =>
                     setFormData({ ...formData, type: value })
                   }
                 >
@@ -172,6 +192,8 @@ export default function ProjectFormModal({
                   <SelectContent className="bg-neutral-800 border-white/10">
                     <SelectItem value="website">Website</SelectItem>
                     <SelectItem value="e-commerce">E-Commerce</SelectItem>
+                    <SelectItem value="app">App</SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -214,7 +236,7 @@ export default function ProjectFormModal({
               {/* Project URL */}
               <div>
                 <Label className="text-white text-sm font-semibold mb-3 block">
-                  🔗 Project URL (Optional)
+                  🔗 External Project URL (Optional)
                 </Label>
                 <Input
                   type="url"
@@ -223,6 +245,9 @@ export default function ProjectFormModal({
                   onChange={(e) => setFormData({ ...formData, url: e.target.value })}
                   className="bg-neutral-800 border-white/10 text-white"
                 />
+                <p className="text-xs text-gray-400 mt-1">
+                  Leave empty to use the uploaded ZIP project
+                </p>
               </div>
 
               {/* Settings */}
@@ -243,6 +268,21 @@ export default function ProjectFormModal({
                   />
                   <Label htmlFor="featured" className="text-white text-sm cursor-pointer">
                     ⭐ Featured Project (Show prominently)
+                  </Label>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    id="published"
+                    checked={formData.published !== false}
+                    onChange={(e) =>
+                      setFormData({ ...formData, published: e.target.checked })
+                    }
+                    className="w-4 h-4 rounded border-white/20 bg-neutral-700"
+                  />
+                  <Label htmlFor="published" className="text-white text-sm cursor-pointer">
+                    👁️ Published (Visible on portfolio)
                   </Label>
                 </div>
 
@@ -294,3 +334,4 @@ export default function ProjectFormModal({
     </div>
   );
 }
+
