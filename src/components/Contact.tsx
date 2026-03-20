@@ -1,14 +1,57 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import MeetingModal from "./MeetingModal";
 import { useLanguage } from "@/context/LanguageContext";
+import { createMessage } from "@/lib/api/messages";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2 } from "lucide-react";
 
 export default function Contact() {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      
+      await createMessage({
+        first_name: formData.get('firstName') as string,
+        last_name: formData.get('lastName') as string,
+        email: formData.get('email') as string,
+        phone: formData.get('phone') as string,
+        message: formData.get('message') as string,
+      });
+
+      toast({
+        title: language === 'fr' ? "Message envoyé !" : "Message sent!",
+        description: language === 'fr' ? "Nous vous répondrons dans les plus brefs délais." : "We'll get back to you as soon as possible.",
+      });
+
+      // Reset form by reloading (form will be fresh)
+      if (typeof window !== 'undefined') {
+        const form = e.currentTarget;
+        setTimeout(() => form?.reset(), 0);
+      }
+    } catch (error: any) {
+      console.error('Message error:', error);
+      toast({
+        title: language === 'fr' ? "Erreur" : "Error",
+        description: error.response?.data?.message || (language === 'fr' ? "Une erreur est survenue. Veuillez réessayer." : "An error occurred. Please try again."),
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <section id="contact" className="py-24 sm:py-32 bg-neutral-950 text-white relative">
       <div className="container px-6 max-w-7xl mx-auto space-y-16">
@@ -45,23 +88,62 @@ export default function Contact() {
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-[80px]" />
             <h3 className="text-2xl font-bold mb-8 text-white relative z-10">{language === 'fr' ? 'Envoyez-nous un message' : 'Send us a message'}</h3>
             
-            <form className="space-y-6 relative z-10" onSubmit={(e) => { e.preventDefault(); alert(language === 'fr' ? "Message envoyé !" : "Message sent!"); }}>
+            <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Input id="fname" placeholder={language === 'fr' ? 'Prénom' : 'First Name'} required className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" />
+                  <Input 
+                    name="firstName" 
+                    placeholder={language === 'fr' ? 'Prénom' : 'First Name'} 
+                    required 
+                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Input id="lname" placeholder={language === 'fr' ? 'Nom' : 'Last Name'} required className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" />
+                  <Input 
+                    name="lastName" 
+                    placeholder={language === 'fr' ? 'Nom' : 'Last Name'} 
+                    required 
+                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                  />
                 </div>
               </div>
               <div className="space-y-2">
-                <Input id="email-contact" type="email" placeholder={language === 'fr' ? 'Adresse Email' : 'Email Address'} required className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" />
+                <Input 
+                  name="email" 
+                  type="email" 
+                  placeholder={language === 'fr' ? 'Adresse Email' : 'Email Address'} 
+                  required 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                />
               </div>
               <div className="space-y-2">
-                <Textarea placeholder={language === 'fr' ? 'Parlez-nous de votre projet' : 'Tell us about your project'} required className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 min-h-[140px] rounded-xl px-4 py-4" />
+                <Input 
+                  name="phone" 
+                  type="tel" 
+                  placeholder={language === 'fr' ? 'Téléphone' : 'Phone Number'} 
+                  required 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                />
               </div>
-              <Button type="submit" size="lg" className="w-full rounded-xl bg-white text-black hover:bg-gray-200 font-semibold py-6 text-base tracking-wide transition-transform hover:scale-[1.02] active:scale-[0.98] duration-200">
-                {t('contact.btn')}
+              <div className="space-y-2">
+                <Textarea 
+                  name="message" 
+                  placeholder={language === 'fr' ? 'Parlez-nous de votre projet' : 'Tell us about your project'} 
+                  required 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 min-h-[140px] rounded-xl px-4 py-4" 
+                />
+              </div>
+              <Button 
+                type="submit" 
+                size="lg" 
+                disabled={isSubmitting}
+                className="w-full rounded-xl bg-white text-black hover:bg-gray-200 font-semibold py-6 text-base tracking-wide transition-transform hover:scale-[1.02] active:scale-[0.98] duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                {isSubmitting 
+                  ? (language === 'fr' ? 'Envoi en cours...' : 'Sending...') 
+                  : t('contact.btn')
+                }
               </Button>
             </form>
           </motion.div>
