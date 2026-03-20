@@ -14,7 +14,22 @@ const nextConfig = {
         port: '8000',
         pathname: '/storage/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'public.api.bljservices.com',
+        port: '',
+        pathname: '/storage/**',
+      },
     ],
+  },
+  // Proxy project files from Laravel storage
+  async rewrites() {
+    return [
+      {
+        source: '/projects/:slug/:path*',
+        destination: 'https://public.api.bljservices.com/storage/projects/:slug/:path*',
+      },
+    ];
   },
 };
 
