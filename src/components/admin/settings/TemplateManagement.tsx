@@ -5,64 +5,70 @@ import { WhatsAppTemplate } from "@/lib/types/admin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MessageCircle, Plus, Search, Filter, LayoutGrid, List } from "lucide-react";
+import { MessageCircle, Plus, Search, Filter, LayoutGrid, List, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { messageTemplatesApi } from "@/lib/api/message-templates";
+import { isMockMode } from "@/lib/mockData";
 import TemplateCard from "./TemplateCard";
 import TemplateListRow from "./TemplateListRow";
 import TemplateFormModal from "./TemplateFormModal";
 
-export default function TemplateManagement() {
-  const [templates, setTemplates] = useState<WhatsAppTemplate[]>([
-    {
-      id: '1',
-      name: { fr: 'Confirmation de rendez-vous', en: 'Appointment Confirmation' },
-      category: 'reservation',
-      content: {
-        fr: 'Bonjour {firstName},\n\nVotre rendez-vous est confirmé pour le {date} à {time}.\n\nService: {service}\n\nNous vous attendons avec plaisir!\n\nCordialement,\nL\'équipe BLJ Services',
-        en: 'Hello {firstName},\n\nYour appointment is confirmed for {date} at {time}.\n\nService: {service}\n\nWe look forward to seeing you!\n\nBest regards,\nBLJ Services Team'
-      },
-      variables: ['firstName', 'date', 'time', 'service'],
-      isDefault: true,
-      active: true,
-      usageCount: 45,
-      lastUsed: '2026-03-15T10:30:00Z',
-      createdAt: '2026-01-01T00:00:00Z',
-      updatedAt: '2026-03-15T10:30:00Z',
+// Mock templates for demo mode
+const mockTemplates: WhatsAppTemplate[] = [
+  {
+    id: '1',
+    name: { fr: 'Confirmation de rendez-vous', en: 'Appointment Confirmation' },
+    category: 'reservation',
+    content: {
+      fr: 'Bonjour {firstName},\n\nVotre rendez-vous est confirmé pour le {date} à {time}.\n\nService: {service}\n\nNous vous attendons avec plaisir!\n\nCordialement,\nL\'équipe BLJ Services',
+      en: 'Hello {firstName},\n\nYour appointment is confirmed for {date} at {time}.\n\nService: {service}\n\nWe look forward to seeing you!\n\nBest regards,\nBLJ Services Team'
     },
-    {
-      id: '2',
-      name: { fr: 'Message de bienvenue', en: 'Welcome Message' },
-      category: 'general',
-      content: {
-        fr: 'Bonjour {firstName},\n\nMerci pour votre message. Nous avons bien reçu votre demande concernant {service}.\n\nNous reviendrons vers vous dans les plus brefs délais.\n\nCordialement,\nL\'équipe BLJ Services',
-        en: 'Hello {firstName},\n\nThank you for your message. We have received your request regarding {service}.\n\nWe will get back to you as soon as possible.\n\nBest regards,\nBLJ Services Team'
-      },
-      variables: ['firstName', 'service'],
-      isDefault: true,
-      active: true,
-      usageCount: 128,
-      lastUsed: '2026-03-16T14:20:00Z',
-      createdAt: '2026-01-01T00:00:00Z',
-      updatedAt: '2026-03-16T14:20:00Z',
+    variables: ['firstName', 'date', 'time', 'service'],
+    isDefault: true,
+    active: true,
+    usageCount: 45,
+    lastUsed: '2026-03-15T10:30:00Z',
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-03-15T10:30:00Z',
+  },
+  {
+    id: '2',
+    name: { fr: 'Message de bienvenue', en: 'Welcome Message' },
+    category: 'general',
+    content: {
+      fr: 'Bonjour {firstName},\n\nMerci pour votre message. Nous avons bien reçu votre demande concernant {service}.\n\nNous reviendrons vers vous dans les plus brefs délais.\n\nCordialement,\nL\'équipe BLJ Services',
+      en: 'Hello {firstName},\n\nThank you for your message. We have received your request regarding {service}.\n\nWe will get back to you as soon as possible.\n\nBest regards,\nBLJ Services Team'
     },
-    {
-      id: '3',
-      name: { fr: 'Rappel de rendez-vous', en: 'Appointment Reminder' },
-      category: 'reminder',
-      content: {
-        fr: 'Bonjour {firstName},\n\nCeci est un rappel pour votre rendez-vous demain à {time}.\n\nService: {service}\n\nÀ bientôt!\n\nL\'équipe BLJ Services',
-        en: 'Hello {firstName},\n\nThis is a reminder for your appointment tomorrow at {time}.\n\nService: {service}\n\nSee you soon!\n\nBLJ Services Team'
-      },
-      variables: ['firstName', 'time', 'service'],
-      isDefault: false,
-      active: true,
-      usageCount: 32,
-      lastUsed: '2026-03-14T16:00:00Z',
-      createdAt: '2026-01-15T00:00:00Z',
-      updatedAt: '2026-03-14T16:00:00Z',
+    variables: ['firstName', 'service'],
+    isDefault: true,
+    active: true,
+    usageCount: 128,
+    lastUsed: '2026-03-16T14:20:00Z',
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-03-16T14:20:00Z',
+  },
+  {
+    id: '3',
+    name: { fr: 'Rappel de rendez-vous', en: 'Appointment Reminder' },
+    category: 'reminder',
+    content: {
+      fr: 'Bonjour {firstName},\n\nCeci est un rappel pour votre rendez-vous demain à {time}.\n\nService: {service}\n\nÀ bientôt!\n\nL\'équipe BLJ Services',
+      en: 'Hello {firstName},\n\nThis is a reminder for your appointment tomorrow at {time}.\n\nService: {service}\n\nSee you soon!\n\nBLJ Services Team'
     },
-  ]);
+    variables: ['firstName', 'time', 'service'],
+    isDefault: false,
+    active: true,
+    usageCount: 32,
+    lastUsed: '2026-03-14T16:00:00Z',
+    createdAt: '2026-01-15T00:00:00Z',
+    updatedAt: '2026-03-14T16:00:00Z',
+  },
+];
 
+export default function TemplateManagement() {
+  const useMock = isMockMode();
+  const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState<WhatsAppTemplate | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -70,6 +76,60 @@ export default function TemplateManagement() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(9);
+
+  // Fetch templates from API
+  const { data: templates = [], isLoading } = useQuery({
+    queryKey: ['message-templates', categoryFilter, searchQuery],
+    queryFn: () => {
+      if (useMock) {
+        // Return mock data
+        return Promise.resolve(mockTemplates);
+      }
+      return messageTemplatesApi.getAll({
+        category: categoryFilter !== 'all' ? categoryFilter : undefined,
+        search: searchQuery || undefined,
+      });
+    },
+    enabled: true,
+  });
+
+  // Create mutation
+  const createMutation = useMutation({
+    mutationFn: (data: Omit<WhatsAppTemplate, 'id' | 'createdAt' | 'updatedAt'>) => 
+      messageTemplatesApi.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['message-templates'] });
+      toast.success("Template created successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to create template");
+    },
+  });
+
+  // Update mutation
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<WhatsAppTemplate> }) =>
+      messageTemplatesApi.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['message-templates'] });
+      toast.success("Template updated successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to update template");
+    },
+  });
+
+  // Delete mutation
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => messageTemplatesApi.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['message-templates'] });
+      toast.success("Template deleted successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to delete template");
+    },
+  });
 
   // Load view preference from localStorage
   useEffect(() => {
@@ -95,73 +155,71 @@ export default function TemplateManagement() {
     setIsModalOpen(true);
   };
 
-  const handleDuplicateTemplate = (template: WhatsAppTemplate) => {
-    const newTemplate: WhatsAppTemplate = {
-      ...template,
-      id: `template-${Date.now()}`,
+  const handleDuplicateTemplate = async (template: WhatsAppTemplate) => {
+    const newTemplate: Omit<WhatsAppTemplate, 'id' | 'createdAt' | 'updatedAt'> = {
       name: {
         fr: `${template.name.fr} (Copie)`,
         en: `${template.name.en} (Copy)`,
       },
+      category: template.category,
+      content: template.content,
+      variables: template.variables,
       isDefault: false,
+      active: template.active,
       usageCount: 0,
-      lastUsed: undefined,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
     };
-    setTemplates([...templates, newTemplate]);
-    toast.success("Template duplicated successfully!");
-  };
-
-  const handleDeleteTemplate = (template: WhatsAppTemplate) => {
-    if (confirm(`Are you sure you want to delete "${template.name.en}"?`)) {
-      setTemplates(templates.filter(t => t.id !== template.id));
-      toast.success("Template deleted successfully!");
-    }
-  };
-
-  const handleSetDefault = (template: WhatsAppTemplate) => {
-    setTemplates(templates.map(t => ({
-      ...t,
-      isDefault: t.category === template.category ? t.id === template.id : t.isDefault,
-    })));
-    toast.success(`"${template.name.en}" set as default for ${template.category} category!`);
-  };
-
-  const handleSaveTemplate = (templateData: Omit<WhatsAppTemplate, 'id' | 'createdAt' | 'updatedAt'>) => {
-    if (editingTemplate) {
-      setTemplates(templates.map(t => 
-        t.id === editingTemplate.id 
-          ? { ...templateData, id: t.id, createdAt: t.createdAt, updatedAt: new Date().toISOString() }
-          : t
-      ));
-      toast.success("Template updated successfully!");
+    
+    if (useMock) {
+      toast.success("Template duplicated successfully! (Demo Mode)");
     } else {
-      const newTemplate: WhatsAppTemplate = {
-        ...templateData,
-        id: `template-${Date.now()}`,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      
-      if (newTemplate.isDefault) {
-        setTemplates([
-          ...templates.map(t => ({
-            ...t,
-            isDefault: t.category === newTemplate.category ? false : t.isDefault,
-          })),
-          newTemplate,
-        ]);
-      } else {
-        setTemplates([...templates, newTemplate]);
-      }
-      
-      toast.success("Template created successfully!");
+      createMutation.mutate(newTemplate);
     }
   };
 
-  // Filter templates
-  const filteredTemplates = templates.filter(template => {
+  const handleDeleteTemplate = async (template: WhatsAppTemplate) => {
+    if (!confirm(`Are you sure you want to delete "${template.name.en}"?`)) return;
+    
+    if (useMock) {
+      toast.success("Template deleted successfully! (Demo Mode)");
+    } else {
+      deleteMutation.mutate(template.id);
+    }
+  };
+
+  const handleSetDefault = async (template: WhatsAppTemplate) => {
+    if (useMock) {
+      toast.success(`"${template.name.en}" set as default! (Demo Mode)`);
+    } else {
+      updateMutation.mutate({
+        id: template.id,
+        data: { isDefault: true },
+      });
+    }
+  };
+
+  const handleSaveTemplate = async (templateData: Omit<WhatsAppTemplate, 'id' | 'createdAt' | 'updatedAt'>) => {
+    if (editingTemplate) {
+      if (useMock) {
+        toast.success("Template updated successfully! (Demo Mode)");
+      } else {
+        updateMutation.mutate({
+          id: editingTemplate.id,
+          data: templateData,
+        });
+      }
+    } else {
+      if (useMock) {
+        toast.success("Template created successfully! (Demo Mode)");
+      } else {
+        createMutation.mutate(templateData);
+      }
+    }
+    setIsModalOpen(false);
+    setEditingTemplate(null);
+  };
+
+  // Filter templates (client-side filtering for mock mode only)
+  const filteredTemplates = useMock ? templates.filter(template => {
     const matchesSearch = 
       template.name.fr.toLowerCase().includes(searchQuery.toLowerCase()) ||
       template.name.en.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -171,7 +229,7 @@ export default function TemplateManagement() {
     const matchesCategory = categoryFilter === "all" || template.category === categoryFilter;
     
     return matchesSearch && matchesCategory;
-  });
+  }) : templates;
 
   // Pagination
   const totalPages = Math.ceil(filteredTemplates.length / itemsPerPage);
@@ -192,6 +250,12 @@ export default function TemplateManagement() {
           <h2 className="text-2xl font-black text-white flex items-center gap-2">
             <MessageCircle className="text-emerald-400" />
             WhatsApp Templates
+            {useMock && (
+              <span className="px-2 py-0.5 bg-amber-500/20 border border-amber-500/30 rounded-full text-amber-400 text-xs font-medium flex items-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                Demo
+              </span>
+            )}
           </h2>
           <p className="text-gray-400 text-sm mt-1">
             Manage message templates for quick responses
