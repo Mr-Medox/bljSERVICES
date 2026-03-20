@@ -16,12 +16,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { createReservation } from "@/lib/api/reservations";
+import { useToast } from "@/hooks/use-toast";
 
 export default function MeetingModal({ buttonText = "Parlons-en", variant = "default" }: { buttonText?: string, variant?: "default" | "outline" | "secondary" | "ghost" | "link" }) {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [meetingType, setMeetingType] = useState<"google_meet" | "physical">("google_meet");
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const serviceOptions = [
     t('services.web.title'),
@@ -37,8 +42,58 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
     );
   };
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
+    if (selectedServices.length === 0) {
+      toast({
+        title: language === 'fr' ? "Erreur" : "Error",
+        description: language === 'fr' ? "Veuillez sélectionner au moins un service." : "Please select at least one service.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      
+      await createReservation({
+        client_name: formData.get('name') as string,
+        email: formData.get('email') as string,
+        phone: formData.get('phone') as string,
+        city: formData.get('city') as string || undefined,
+        services_requested: selectedServices,
+        meeting_type: meetingType,
+        message: formData.get('message') as string || undefined,
+      });
+
+      toast({
+        title: language === 'fr' ? "Succès !" : "Success!",
+        description: language === 'fr' ? "Votre demande a été envoyée. Nous vous recontacterons sous 24h." : "Your request has been sent. We'll contact you within 24 hours.",
+      });
+
+      // Reset form
+      e.currentTarget.reset();
+      setSelectedServices([]);
+      setMeetingType("google_meet");
+      setIsOpen(false);
+      
+    } catch (error: any) {
+      console.error('Reservation error:', error);
+      toast({
+        title: language === 'fr' ? "Erreur" : "Error",
+        description: error.response?.data?.message || (language === 'fr' ? "Une erreur est survenue. Veuillez réessayer." : "An error occurred. Please try again."),
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger className="relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-200 h-11 rounded-full shadow-xl font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300">
         <span className="relative z-10 flex items-center justify-center">
           {/* Default Text (disappears up on hover) */}
@@ -100,33 +155,26 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
               </DialogDescription>
             </DialogHeader>
 
-            <form className="space-y-4 relative z-10" onSubmit={(e) => { 
-              e.preventDefault(); 
-              if (selectedServices.length === 0) {
-                alert(language === 'fr' ? "Veuillez sélectionner au moins un service." : "Please select at least one service.");
-                return;
-              }
-              alert(language === 'fr' ? "Demande envoyée !" : "Request sent!"); 
-            }}>
+            <form className="space-y-4 relative z-10" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Nom Complet' : 'Full Name'}</label>
-                  <Input id="name" required className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="John Doe" />
+                  <Input name="name" required className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="John Doe" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">Email</label>
-                  <Input id="email" type="email" required pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title={language === 'fr' ? 'Veuillez entrer une adresse e-mail valide (ex: nom@domaine.com)' : 'Please enter a valid email address'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
+                  <Input name="email" type="email" required pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title={language === 'fr' ? 'Veuillez entrer une adresse e-mail valide (ex: nom@domaine.com)' : 'Please enter a valid email address'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="john@company.com" />
                 </div>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Téléphone' : 'Phone'}</label>
-                  <Input id="phone" type="tel" required pattern="^\+?[0-9\s\-()]{8,15}$" title={language === 'fr' ? 'Veuillez entrer un numéro de téléphone valide (ex: +2126... ou 06...)' : 'Please enter a valid phone number'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="+212 6..." />
+                  <Input name="phone" type="tel" required pattern="^\+?[0-9\s\-()]{8,15}$" title={language === 'fr' ? 'Veuillez entrer un numéro de téléphone valide (ex: +2126... ou 06...)' : 'Please enter a valid phone number'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="+212 6..." />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Ville' : 'City'}</label>
-                  <Input id="city" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="Casablanca" />
+                  <Input name="city" className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl h-11 px-4" placeholder="Casablanca" />
                 </div>
               </div>
 
@@ -191,12 +239,16 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
               
               <div className="space-y-1.5 pt-1">
                 <label className="text-xs uppercase tracking-widest text-gray-500 font-bold">{language === 'fr' ? 'Votre Projet' : 'Your Project'}</label>
-                <Textarea placeholder={language === 'fr' ? 'Comment pouvons-nous vous aider ?' : 'How can we help you?'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 min-h-[80px] rounded-xl px-4 py-3 resize-none" />
+                <Textarea name="message" placeholder={language === 'fr' ? 'Comment pouvons-nous vous aider ?' : 'How can we help you?'} className="bg-white/5 border-white/10 text-white placeholder:text-white/20 focus-visible:ring-1 focus-visible:ring-white/30 min-h-[80px] rounded-xl px-4 py-3 resize-none" />
               </div>
               
               <div className="pt-4">
-                <button type="submit" className="w-full relative overflow-hidden group bg-white text-black h-12 rounded-xl font-black text-sm transition-transform hover:scale-[1.02] active:scale-[0.98] duration-300 shadow-xl">
-                  <span className="relative z-10">{language === 'fr' ? 'Envoyer ma demande' : 'Send my request'} &rarr;</span>
+                <button type="submit" disabled={isSubmitting} className="w-full relative overflow-hidden group bg-white text-black h-12 rounded-xl font-black text-sm transition-transform hover:scale-[1.02] active:scale-[0.98] duration-300 shadow-xl disabled:opacity-50 disabled:cursor-not-allowed">
+                  <span className="relative z-10">
+                    {isSubmitting 
+                      ? (language === 'fr' ? 'Envoi en cours...' : 'Sending...') 
+                      : (language === 'fr' ? 'Envoyer ma demande' : 'Send my request')} &rarr;
+                  </span>
                   <div className="absolute inset-0 bg-gradient-to-r from-gray-100 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </button>
               </div>

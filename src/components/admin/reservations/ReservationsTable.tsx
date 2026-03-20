@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Reservation } from "@/lib/types/admin";
+import { updateReservation, deleteReservation } from "@/lib/api/reservations";
+import { useQueryClient } from "@tanstack/react-query";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import ReservationTableRow from "./ReservationTableRow";
@@ -23,6 +25,7 @@ interface ReservationsTableProps {
   onPageChange: (page: number) => void;
   onPageSizeChange: (size: number) => void;
   onBulkAction?: (action: string, ids: string[]) => void;
+  onEditReservation?: (reservation: Reservation) => void;
 }
 
 export default function ReservationsTable({ 
@@ -31,8 +34,10 @@ export default function ReservationsTable({
   pageSize,
   onPageChange,
   onPageSizeChange,
-  onBulkAction 
+  onBulkAction,
+  onEditReservation
 }: ReservationsTableProps) {
+  const queryClient = useQueryClient();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
@@ -77,20 +82,42 @@ export default function ReservationsTable({
       setSelectedReservation(reservation);
       setShowDetailModal(true);
     } else if (action === 'edit') {
-      // TODO: Open edit modal
-      console.log('Edit:', reservation.id);
-    } else if (action === 'confirm') {
-      console.log('Confirm:', reservation.id);
-    } else if (action === 'cancel') {
-      console.log('Cancel:', reservation.id);
-    } else if (action === 'complete') {
-      console.log('Complete:', reservation.id);
-    } else if (action === 'archive') {
-      console.log('Archive:', reservation.id);
+      if (onEditReservation) {
+        onEditReservation(reservation);
+      }
+    } else if (action === 'confirm' || action === 'cancel' || action === 'complete' || action === 'archive' || action === 'restore') {
+      handleStatusChange(reservation, action);
     } else if (action === 'delete') {
-      console.log('Delete:', reservation.id);
-    } else if (action === 'restore') {
-      console.log('Restore:', reservation.id);
+      handleDelete(reservation);
+    }
+  };
+
+  const handleStatusChange = async (reservation: Reservation, action: string) => {
+    const statusMap: Record<string, Reservation['status']> = {
+      confirm: 'confirmed',
+      cancel: 'cancelled',
+      complete: 'completed',
+      archive: 'archived',
+      restore: 'pending',
+    };
+
+    const newStatus = statusMap[action];
+    if (!newStatus) return;
+
+    try {
+      await updateReservation(reservation.id, { status: newStatus });
+      queryClient.invalidateQueries({ queryKey: ["reservations"] });
+    } catch (error) {
+      console.error('Status update error:', error);
+    }
+  };
+
+  const handleDelete = async (reservation: Reservation) => {
+    try {
+      await deleteReservation(reservation.id);
+      queryClient.invalidateQueries({ queryKey: ["reservations"] });
+    } catch (error) {
+      console.error('Delete error:', error);
     }
   };
 

@@ -89,3 +89,9 @@ apiClient.interceptors.response.use(
 );
 
 export default apiClient;
+
+// Named export for convenience
+export { apiClient };
+
+// Auth API client (same as apiClient, kept for compatibility)
+export const authApiClient = apiClient;

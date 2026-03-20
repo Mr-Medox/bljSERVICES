@@ -16,7 +16,9 @@ import {
   Plus
 } from "lucide-react";
 import { mockReservations, isMockMode } from "@/lib/mockData";
+import { getReservations } from "@/lib/api/reservations";
 import { Skeleton } from "@/components/ui/skeleton";
+import ReservationFormModal from "@/components/admin/reservations/ReservationFormModal";
 
 export default function ReservationsPage() {
   const useMock = isMockMode();
@@ -24,10 +26,12 @@ export default function ReservationsPage() {
   const [statusFilter, setStatusFilter] = useState<'all' | Reservation['status']>('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [showFormModal, setShowFormModal] = useState(false);
+  const [editingReservation, setEditingReservation] = useState<Reservation | null>(null);
 
   const { data: reservations, isLoading } = useQuery({
     queryKey: ["reservations"],
-    queryFn: useMock ? async () => mockReservations : async () => [],
+    queryFn: useMock ? async () => mockReservations : getReservations,
   });
 
   // Reset to page 1 when filters change
@@ -67,6 +71,21 @@ export default function ReservationsPage() {
     setCurrentPage(1); // Reset to first page
   };
 
+  const handleNewClick = () => {
+    setEditingReservation(null);
+    setShowFormModal(true);
+  };
+
+  const handleEditReservation = (reservation: Reservation) => {
+    setEditingReservation(reservation);
+    setShowFormModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowFormModal(false);
+    setEditingReservation(null);
+  };
+
   if (isLoading) {
     return (
       <div className="space-y-6">
@@ -103,7 +122,10 @@ export default function ReservationsPage() {
               <Download className="w-4 h-4 mr-2" />
               Export
             </Button>
-            <Button className="bg-cyan-500 hover:bg-cyan-600 text-white">
+            <Button 
+              onClick={handleNewClick}
+              className="bg-cyan-500 hover:bg-cyan-600 text-white"
+            >
               <Plus className="w-4 h-4 mr-2" />
               New
             </Button>
@@ -191,6 +213,14 @@ export default function ReservationsPage() {
         onPageChange={setCurrentPage}
         onPageSizeChange={handlePageSizeChange}
         onBulkAction={handleBulkAction}
+        onEditReservation={handleEditReservation}
+      />
+
+      {/* Form Modal */}
+      <ReservationFormModal
+        open={showFormModal}
+        onClose={handleCloseModal}
+        reservation={editingReservation}
       />
     </div>
   );
