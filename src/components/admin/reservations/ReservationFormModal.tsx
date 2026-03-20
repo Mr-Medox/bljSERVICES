@@ -25,8 +25,24 @@ import {
 } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, Loader2, X, Plus } from "lucide-react";
 import { format } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+
+const SERVICE_OPTIONS = [
+  "Web Development",
+  "E-commerce Development",
+  "Mobile App Development",
+  "Digital Marketing",
+  "SEO Optimization",
+  "Social Media Management",
+  "Graphic Design",
+  "Branding & Identity",
+  "Content Creation",
+  "Video Production",
+  "UI/UX Design",
+  "Consulting",
+];
 
 interface ReservationFormModalProps {
   open: boolean;
@@ -48,7 +64,8 @@ export default function ReservationFormModal({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
-  const [serviceType, setServiceType] = useState("");
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [customService, setCustomService] = useState("");
   const [meetingType, setMeetingType] = useState<"google_meet" | "physical">("google_meet");
   const [preferredDate, setPreferredDate] = useState<Date | undefined>();
   const [preferredTime, setPreferredTime] = useState("");
@@ -65,7 +82,8 @@ export default function ReservationFormModal({
       setEmail(reservation.email || "");
       setPhone(reservation.phone || "");
       setCompany(reservation.company || "");
-      setServiceType(reservation.serviceType || "");
+      setSelectedServices(reservation.servicesRequested || [reservation.serviceType] || []);
+      setMeetingType(reservation.meetingType || "google_meet");
       setPreferredDate(reservation.preferredDate ? new Date(reservation.preferredDate) : undefined);
       setPreferredTime(reservation.preferredTime || "");
       setMessage(reservation.message || "");
@@ -77,7 +95,8 @@ export default function ReservationFormModal({
       setEmail("");
       setPhone("");
       setCompany("");
-      setServiceType("");
+      setSelectedServices([]);
+      setCustomService("");
       setMeetingType("google_meet");
       setPreferredDate(undefined);
       setPreferredTime("");
@@ -87,8 +106,35 @@ export default function ReservationFormModal({
     }
   }, [reservation, open]);
 
+  const addService = (service: string) => {
+    if (service && !selectedServices.includes(service)) {
+      setSelectedServices([...selectedServices, service]);
+    }
+  };
+
+  const removeService = (service: string) => {
+    setSelectedServices(selectedServices.filter(s => s !== service));
+  };
+
+  const addCustomService = () => {
+    if (customService.trim() && !selectedServices.includes(customService.trim())) {
+      setSelectedServices([...selectedServices, customService.trim()]);
+      setCustomService("");
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (selectedServices.length === 0) {
+      toast({
+        title: "Error",
+        description: "Please select at least one service",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     setIsSubmitting(true);
 
     try {
@@ -99,7 +145,9 @@ export default function ReservationFormModal({
           email,
           phone,
           company: company || undefined,
-          serviceType,
+          serviceType: selectedServices[0],
+          servicesRequested: selectedServices,
+          meetingType,
           preferredDate: preferredDate ? format(preferredDate, "yyyy-MM-dd") : "",
           preferredTime,
           message,
@@ -118,7 +166,7 @@ export default function ReservationFormModal({
           email,
           phone,
           company: company || undefined,
-          services_requested: [serviceType],
+          services_requested: selectedServices,
           meeting_type: meetingType,
           message: message || undefined,
         });
@@ -205,33 +253,83 @@ export default function ReservationFormModal({
             />
           </div>
 
-          {/* Service Type & Meeting Type */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="serviceType">Service Type *</Label>
-              <Input
-                id="serviceType"
-                value={serviceType}
-                onChange={(e) => setServiceType(e.target.value)}
-                required
-                placeholder="e.g., Web Development"
-                className="bg-white/5 border-white/10 text-white"
-              />
-            </div>
-            {!isEditMode && (
-              <div className="space-y-2">
-                <Label htmlFor="meetingType">Meeting Type</Label>
-                <Select value={meetingType} onValueChange={(v: any) => setMeetingType(v)}>
-                  <SelectTrigger className="bg-white/5 border-white/10 text-white">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="bg-neutral-900 border-white/10 text-white">
-                    <SelectItem value="google_meet">Google Meet</SelectItem>
-                    <SelectItem value="physical">Physical Meeting</SelectItem>
-                  </SelectContent>
-                </Select>
+          {/* Services Requested */}
+          <div className="space-y-2">
+            <Label>Services Requested *</Label>
+            
+            {/* Selected Services */}
+            {selectedServices.length > 0 && (
+              <div className="flex flex-wrap gap-2 p-3 bg-white/5 rounded-lg border border-white/10 mb-2">
+                {selectedServices.map((service, index) => (
+                  <Badge
+                    key={index}
+                    className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/30 pr-1"
+                  >
+                    {service}
+                    <button
+                      type="button"
+                      onClick={() => removeService(service)}
+                      className="ml-2 hover:bg-cyan-500/40 rounded-full p-0.5"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </Badge>
+                ))}
               </div>
             )}
+
+            {/* Service Selector */}
+            <Select onValueChange={addService}>
+              <SelectTrigger className="bg-white/5 border-white/10 text-white">
+                <SelectValue placeholder="Select a service to add..." />
+              </SelectTrigger>
+              <SelectContent className="bg-neutral-900 border-white/10 text-white max-h-[200px]">
+                {SERVICE_OPTIONS.filter(s => !selectedServices.includes(s)).map((service) => (
+                  <SelectItem key={service} value={service}>
+                    {service}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Custom Service Input */}
+            <div className="flex gap-2 mt-2">
+              <Input
+                value={customService}
+                onChange={(e) => setCustomService(e.target.value)}
+                placeholder="Or enter custom service..."
+                className="bg-white/5 border-white/10 text-white flex-1"
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addCustomService();
+                  }
+                }}
+              />
+              <Button
+                type="button"
+                onClick={addCustomService}
+                variant="outline"
+                size="icon"
+                className="border-white/10 text-white hover:bg-white/5"
+              >
+                <Plus className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Meeting Type */}
+          <div className="space-y-2">
+            <Label htmlFor="meetingType">Meeting Type</Label>
+            <Select value={meetingType} onValueChange={(v: any) => setMeetingType(v)}>
+              <SelectTrigger className="bg-white/5 border-white/10 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-neutral-900 border-white/10 text-white">
+                <SelectItem value="google_meet">Google Meet</SelectItem>
+                <SelectItem value="physical">Physical Meeting</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Preferred Date & Time */}

@@ -100,11 +100,18 @@ export default function ReservationTableRow({
 
       {/* Service Type */}
       <td className="px-4 py-4 hidden lg:table-cell">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg border border-white/5">
-          <div className={`w-2 h-2 rounded-full ${status.dot}`}></div>
-          <span className="text-sm font-medium text-white whitespace-nowrap">
-            {reservation.serviceType}
-          </span>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg border border-white/5">
+            <div className={`w-2 h-2 rounded-full ${status.dot}`}></div>
+            <span className="text-sm font-medium text-white whitespace-nowrap">
+              {reservation.serviceType}
+            </span>
+          </div>
+          {reservation.servicesRequested && reservation.servicesRequested.length > 1 && (
+            <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30 text-xs">
+              +{reservation.servicesRequested.length - 1}
+            </Badge>
+          )}
         </div>
       </td>
 

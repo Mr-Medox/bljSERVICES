@@ -130,42 +130,82 @@ export default function ReservationDetailModal({
               Service & Appointment
             </h3>
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-white/5 rounded-lg">
+              {/* Services Requested */}
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-white/5 rounded-lg flex-shrink-0">
                   <FileText className="w-4 h-4 text-purple-400" />
                 </div>
+                <div className="flex-1">
+                  <p className="text-xs text-gray-400 mb-2">Services Requested</p>
+                  <div className="flex flex-wrap gap-2">
+                    {reservation.servicesRequested && reservation.servicesRequested.length > 0 ? (
+                      reservation.servicesRequested.map((service, index) => (
+                        <Badge
+                          key={index}
+                          className={`${
+                            index === 0
+                              ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+                              : 'bg-white/10 text-gray-300 border-white/10'
+                          }`}
+                        >
+                          {service}
+                          {index === 0 && ' (Primary)'}
+                        </Badge>
+                      ))
+                    ) : (
+                      <Badge className="bg-white/10 text-gray-300 border-white/10">
+                        {reservation.serviceType}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Meeting Type */}
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-white/5 rounded-lg">
+                  <FileText className="w-4 h-4 text-blue-400" />
+                </div>
                 <div>
-                  <p className="text-xs text-gray-400">Service Type</p>
-                  <p className="text-sm font-medium text-white">{reservation.serviceType}</p>
+                  <p className="text-xs text-gray-400">Meeting Type</p>
+                  <p className="text-sm font-medium text-white capitalize">
+                    {reservation.meetingType?.replace('_', ' ') || 'Not specified'}
+                  </p>
                 </div>
               </div>
-              <div className="flex items-center gap-6">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white/5 rounded-lg">
-                    <Calendar className="w-4 h-4 text-emerald-400" />
+
+              {/* Date & Time */}
+              {reservation.preferredDate && (
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-white/5 rounded-lg">
+                      <Calendar className="w-4 h-4 text-emerald-400" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-400">Preferred Date</p>
+                      <p className="text-sm font-medium text-white">
+                        {new Date(reservation.preferredDate).toLocaleDateString('en-US', { 
+                          weekday: 'long',
+                          year: 'numeric',
+                          month: 'long', 
+                          day: 'numeric'
+                        })}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs text-gray-400">Preferred Date</p>
-                    <p className="text-sm font-medium text-white">
-                      {new Date(reservation.preferredDate).toLocaleDateString('en-US', { 
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long', 
-                        day: 'numeric'
-                      })}
-                    </p>
-                  </div>
+                  {reservation.preferredTime && (
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-white/5 rounded-lg">
+                        <Clock className="w-4 h-4 text-emerald-400" />
+                      </div>
+                      <div>
+                        <p className="text-xs text-gray-400">Time</p>
+                        <p className="text-sm font-medium text-white">{reservation.preferredTime}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white/5 rounded-lg">
-                    <Clock className="w-4 h-4 text-emerald-400" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-400">Time</p>
-                    <p className="text-sm font-medium text-white">{reservation.preferredTime}</p>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </div>
 

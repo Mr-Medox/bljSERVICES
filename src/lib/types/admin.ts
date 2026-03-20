@@ -96,7 +96,10 @@ export interface Reservation {
   email: string;
   phone: string;
   company?: string;
+  city?: string;
   serviceType: string;
+  servicesRequested?: string[];
+  meetingType: 'google_meet' | 'physical';
   preferredDate: string;
   preferredTime: string;
   message: string;

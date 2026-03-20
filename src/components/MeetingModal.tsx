@@ -74,8 +74,7 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
         description: language === 'fr' ? "Votre demande a été envoyée. Nous vous recontacterons sous 24h." : "Your request has been sent. We'll contact you within 24 hours.",
       });
 
-      // Reset form
-      e.currentTarget.reset();
+      // Reset state and close modal
       setSelectedServices([]);
       setMeetingType("google_meet");
       setIsOpen(false);

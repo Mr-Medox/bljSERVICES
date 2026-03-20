@@ -20,7 +20,10 @@ function transformReservation(data: any): Reservation {
     email: data.email || '',
     phone: data.phone || '',
     company: data.company || undefined,
+    city: data.city || undefined,
     serviceType: data.service_type || '',
+    servicesRequested: data.services_requested || [],
+    meetingType: data.meeting_type || 'google_meet',
     preferredDate: data.preferred_date || '',
     preferredTime: data.preferred_time || '',
     message: data.message || '',
@@ -48,7 +51,24 @@ export async function getReservation(id: string): Promise<Reservation> {
 }
 
 export async function updateReservation(id: string, data: Partial<Reservation>): Promise<Reservation> {
-  const response = await authApiClient.put(`/reservations/${id}`, data);
+  // Transform camelCase to snake_case for backend
+  const backendData: any = {};
+  
+  if (data.clientName !== undefined) backendData.client_name = data.clientName;
+  if (data.email !== undefined) backendData.email = data.email;
+  if (data.phone !== undefined) backendData.phone = data.phone;
+  if (data.company !== undefined) backendData.company = data.company;
+  if (data.city !== undefined) backendData.city = data.city;
+  if (data.serviceType !== undefined) backendData.service_type = data.serviceType;
+  if (data.servicesRequested !== undefined) backendData.services_requested = data.servicesRequested;
+  if (data.meetingType !== undefined) backendData.meeting_type = data.meetingType;
+  if (data.preferredDate !== undefined) backendData.preferred_date = data.preferredDate;
+  if (data.preferredTime !== undefined) backendData.preferred_time = data.preferredTime;
+  if (data.message !== undefined) backendData.message = data.message;
+  if (data.status !== undefined) backendData.status = data.status;
+  if (data.adminNotes !== undefined) backendData.admin_notes = data.adminNotes;
+  
+  const response = await authApiClient.put(`/reservations/${id}`, backendData);
   return transformReservation(response.data.reservation);
 }
 
