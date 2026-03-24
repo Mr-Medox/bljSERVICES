@@ -3,8 +3,11 @@
 import { useState } from "react";
 import { mockPacks, mockOffers, isMockMode } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
-import { Plus, Filter, Search } from "lucide-react";
+import { Plus, Filter, Search, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { packsApi } from "@/lib/api/packs";
+import { offersApi } from "@/lib/api/offers";
 import BannerManagement from "@/components/admin/packs/BannerManagement";
 import OfferCard from "@/components/admin/packs/OfferCard";
 import PackCard from "@/components/admin/packs/PackCard";
@@ -14,6 +17,7 @@ import { Offer, Pack } from "@/lib/types/admin";
 
 export default function PacksPage() {
   const useMock = isMockMode();
+  const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState<string>("all");
   
@@ -22,6 +26,106 @@ export default function PacksPage() {
   const [isPackModalOpen, setIsPackModalOpen] = useState(false);
   const [editingOffer, setEditingOffer] = useState<Offer | null>(null);
   const [editingPack, setEditingPack] = useState<Pack | null>(null);
+
+  // Fetch packs from API or use mock data
+  const { data: packs = [], isLoading: packsLoading } = useQuery({
+    queryKey: ['packs', filterCategory],
+    queryFn: () => {
+      if (useMock) return Promise.resolve(mockPacks);
+      return packsApi.getAll({
+        service_category: filterCategory !== 'all' ? filterCategory : undefined
+      });
+    },
+    enabled: true,
+  });
+
+  // Fetch offers from API or use mock data
+  const { data: offers = [], isLoading: offersLoading } = useQuery({
+    queryKey: ['offers'],
+    queryFn: () => {
+      if (useMock) return Promise.resolve(mockOffers);
+      return offersApi.getAll();
+    },
+    enabled: true,
+  });
+
+  // Pack mutations
+  const createPackMutation = useMutation({
+    mutationFn: packsApi.create,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['packs'] });
+      toast.success("Pack created successfully!");
+      setIsPackModalOpen(false);
+      setEditingPack(null);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to create pack");
+    },
+  });
+
+  const updatePackMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<Pack> }) =>
+      packsApi.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['packs'] });
+      toast.success("Pack updated successfully!");
+      setIsPackModalOpen(false);
+      setEditingPack(null);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to update pack");
+    },
+  });
+
+  const deletePackMutation = useMutation({
+    mutationFn: packsApi.delete,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['packs'] });
+      toast.success("Pack deleted successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to delete pack");
+    },
+  });
+
+  // Offer mutations
+  const createOfferMutation = useMutation({
+    mutationFn: offersApi.create,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['offers'] });
+      toast.success("Offer created successfully!");
+      setIsOfferModalOpen(false);
+      setEditingOffer(null);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to create offer");
+    },
+  });
+
+  const updateOfferMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<Offer> }) =>
+      offersApi.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['offers'] });
+      toast.success("Offer updated successfully!");
+      setIsOfferModalOpen(false);
+      setEditingOffer(null);
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to update offer");
+    },
+  });
+
+  const deleteOfferMutation = useMutation({
+    mutationFn: offersApi.delete,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['offers'] });
+      toast.success("Offer deleted successfully!");
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to delete offer");
+    },
+  });
 
   const serviceCategories = [
     { id: "all", label: "All Services" },
@@ -32,14 +136,18 @@ export default function PacksPage() {
     { id: "content", label: "Content" },
   ];
 
-  const filteredPacks = mockPacks.filter((pack) => {
+  // Client-side filtering for mock mode, server-side for real mode
+  const filteredPacks = useMock ? packs.filter((pack) => {
     const matchesSearch = pack.title.en.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = filterCategory === "all" || pack.serviceCategory === filterCategory;
     return matchesSearch && matchesCategory;
+  }) : packs.filter((pack) => {
+    const matchesSearch = pack.title.en.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesSearch;
   });
 
-  const activeOffers = mockOffers.filter((offer) => offer.active);
-  const scheduledOffers = mockOffers.filter((offer) => !offer.active);
+  const activeOffers = offers.filter((offer) => offer.active);
+  const scheduledOffers = offers.filter((offer) => !offer.active);
 
   // Handlers
   const handleCreateOffer = () => {
@@ -53,19 +161,29 @@ export default function PacksPage() {
   };
 
   const handleSaveOffer = (offerData: Partial<Offer>) => {
-    if (editingOffer) {
-      toast.success("Offer updated successfully!");
-    } else {
-      toast.success("Offer created successfully!");
+    if (useMock) {
+      toast.success(editingOffer ? "Offer updated!" : "Offer created!");
+      setIsOfferModalOpen(false);
+      setEditingOffer(null);
+      return;
     }
-    // In real app, this would call an API
-    console.log("Saving offer:", offerData);
+
+    if (editingOffer) {
+      updateOfferMutation.mutate({ id: editingOffer.id, data: offerData });
+    } else {
+      createOfferMutation.mutate(offerData as Omit<Offer, 'id' | 'createdAt' | 'updatedAt'>);
+    }
   };
 
   const handleDeleteOffer = (offerId: string) => {
-    toast.success("Offer deleted successfully!");
-    // In real app, this would call an API
-    console.log("Deleting offer:", offerId);
+    if (!confirm('Are you sure you want to delete this offer?')) return;
+
+    if (useMock) {
+      toast.success("Offer deleted!");
+      return;
+    }
+
+    deleteOfferMutation.mutate(offerId);
   };
 
   const handleCreatePack = () => {
@@ -79,20 +197,32 @@ export default function PacksPage() {
   };
 
   const handleSavePack = (packData: Partial<Pack>) => {
-    if (editingPack) {
-      toast.success("Pack updated successfully!");
-    } else {
-      toast.success("Pack created successfully!");
+    if (useMock) {
+      toast.success(editingPack ? "Pack updated!" : "Pack created!");
+      setIsPackModalOpen(false);
+      setEditingPack(null);
+      return;
     }
-    // In real app, this would call an API
-    console.log("Saving pack:", packData);
+
+    if (editingPack) {
+      updatePackMutation.mutate({ id: editingPack.id, data: packData });
+    } else {
+      createPackMutation.mutate(packData as Omit<Pack, 'id' | 'createdAt' | 'updatedAt'>);
+    }
   };
 
   const handleDeletePack = (packId: string) => {
-    toast.success("Pack deleted successfully!");
-    // In real app, this would call an API
-    console.log("Deleting pack:", packId);
+    if (!confirm('Are you sure you want to delete this pack?')) return;
+
+    if (useMock) {
+      toast.success("Pack deleted!");
+      return;
+    }
+
+    deletePackMutation.mutate(packId);
   };
+
+  const isLoading = packsLoading || offersLoading;
 
   return (
     <div className="space-y-8">

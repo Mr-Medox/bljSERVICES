@@ -6,33 +6,31 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Megaphone, Eye } from "lucide-react";
-
-interface BannerData {
-  id: string;
-  location: 'top' | 'pricing';
-  message: string;
-  messageFr: string;
-  highlight: string;
-  highlightFr: string;
-  active: boolean;
-  expiryDate: string;
-}
+import { Banner } from "@/lib/types/admin";
 
 interface BannerFormModalProps {
   open: boolean;
   onClose: () => void;
-  banner?: BannerData | null;
-  onSave: (banner: BannerData) => void;
+  banner?: Banner | null;
+  onSave: (banner: Partial<Banner>) => void;
 }
 
 export default function BannerFormModal({ open, onClose, banner, onSave }: BannerFormModalProps) {
   const [formData, setFormData] = useState({
     location: banner?.location || 'top',
-    message: banner?.message || "",
-    messageFr: banner?.messageFr || "",
-    highlight: banner?.highlight || "",
-    highlightFr: banner?.highlightFr || "",
-    expiryDate: banner?.expiryDate ? banner.expiryDate.split('T')[0] : "",
+    messageEn: banner?.content.en.message || "",
+    messageFr: banner?.content.fr.message || "",
+    highlightEn: banner?.content.en.highlight || "",
+    highlightFr: banner?.content.fr.highlight || "",
+    ctaEn: banner?.content.en.cta || "",
+    ctaFr: banner?.content.fr.cta || "",
+    backgroundColor: banner?.styling.backgroundColor || "#000000",
+    textColor: banner?.styling.textColor || "#ffffff",
+    highlightColor: banner?.styling.highlightColor || "#fbbf24",
+    dismissible: banner?.behavior.dismissible ?? true,
+    animation: banner?.behavior.animation || 'slide',
+    startDate: banner?.schedule.startDate ? banner.schedule.startDate.split('T')[0] : "",
+    endDate: banner?.schedule.endDate ? banner.schedule.endDate.split('T')[0] : "",
     active: banner?.active ?? true,
   });
 
@@ -41,14 +39,33 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    const bannerData: BannerData = {
-      id: banner?.id || `banner-${Date.now()}`,
+    const bannerData: Partial<Banner> = {
       location: formData.location as 'top' | 'pricing',
-      message: formData.message,
-      messageFr: formData.messageFr,
-      highlight: formData.highlight,
-      highlightFr: formData.highlightFr,
-      expiryDate: `${formData.expiryDate}T23:59:59Z`,
+      content: {
+        fr: {
+          message: formData.messageFr,
+          highlight: formData.highlightFr,
+          cta: formData.ctaFr,
+        },
+        en: {
+          message: formData.messageEn,
+          highlight: formData.highlightEn,
+          cta: formData.ctaEn,
+        },
+      },
+      styling: {
+        backgroundColor: formData.backgroundColor,
+        textColor: formData.textColor,
+        highlightColor: formData.highlightColor,
+      },
+      behavior: {
+        dismissible: formData.dismissible,
+        animation: formData.animation as 'slide' | 'fade' | 'none',
+      },
+      schedule: {
+        startDate: formData.startDate ? `${formData.startDate}T00:00:00Z` : "",
+        endDate: formData.endDate ? `${formData.endDate}T23:59:59Z` : "",
+      },
       active: formData.active,
     };
 
@@ -57,13 +74,19 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
   };
 
   const PreviewBanner = ({ lang }: { lang: 'en' | 'fr' }) => {
-    const message = lang === 'fr' ? formData.messageFr : formData.message;
-    const highlight = lang === 'fr' ? formData.highlightFr : formData.highlight;
+    const message = lang === 'fr' ? formData.messageFr : formData.messageEn;
+    const highlight = lang === 'fr' ? formData.highlightFr : formData.highlightEn;
 
     if (formData.location === 'top') {
       return (
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-black py-2 px-4 text-center text-sm font-medium">
-          {message} <span className="font-black">{highlight}</span>
+        <div 
+          className="py-2 px-4 text-center text-sm font-medium"
+          style={{ 
+            backgroundColor: formData.backgroundColor, 
+            color: formData.textColor 
+          }}
+        >
+          {message} <span className="font-black" style={{ color: formData.highlightColor }}>{highlight}</span>
         </div>
       );
     } else {
@@ -74,8 +97,8 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
               <span className="text-2xl">🎉</span>
             </div>
             <div>
-              <h3 className="text-xl font-black text-white">
-                {message} <span className="text-amber-500">{highlight}</span>
+              <h3 className="text-xl font-black" style={{ color: formData.textColor }}>
+                {message} <span style={{ color: formData.highlightColor }}>{highlight}</span>
               </h3>
               <p className="text-gray-400 text-sm mt-1">Limited time offer</p>
             </div>
@@ -134,8 +157,8 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
               <div>
                 <Input
                   placeholder="Limited Offer: Up to"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  value={formData.messageEn}
+                  onChange={(e) => setFormData({ ...formData, messageEn: e.target.value })}
                   className="bg-black/50 border-white/10 text-white"
                   required
                 />
@@ -161,8 +184,8 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
               <div>
                 <Input
                   placeholder="-40% on Normal Packs"
-                  value={formData.highlight}
-                  onChange={(e) => setFormData({ ...formData, highlight: e.target.value })}
+                  value={formData.highlightEn}
+                  onChange={(e) => setFormData({ ...formData, highlightEn: e.target.value })}
                   className="bg-black/50 border-white/10 text-white"
                   required
                 />
@@ -181,19 +204,32 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
             </div>
           </div>
 
-          {/* Expiry Date */}
+          {/* Date Range */}
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
               <Calendar size={16} className="text-amber-500" />
-              Expiry Date
+              Schedule (Optional)
             </label>
-            <Input
-              type="date"
-              value={formData.expiryDate}
-              onChange={(e) => setFormData({ ...formData, expiryDate: e.target.value })}
-              className="bg-black/50 border-white/10 text-white"
-              required
-            />
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Input
+                  type="date"
+                  value={formData.startDate}
+                  onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                  className="bg-black/50 border-white/10 text-white"
+                />
+                <span className="text-xs text-gray-500 mt-1">Start Date</span>
+              </div>
+              <div>
+                <Input
+                  type="date"
+                  value={formData.endDate}
+                  onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                  className="bg-black/50 border-white/10 text-white"
+                />
+                <span className="text-xs text-gray-500 mt-1">End Date</span>
+              </div>
+            </div>
           </div>
 
           {/* Preview Toggle */}

@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Package, Plus, Trash2 } from "lucide-react";
-import { Pack } from "@/lib/types/admin";
+import { Pack, PackPlan } from "@/lib/types/admin";
 
 interface PackFormModalProps {
   open: boolean;
@@ -15,24 +15,48 @@ interface PackFormModalProps {
   onSave: (pack: Partial<Pack>) => void;
 }
 
+const defaultPlan: PackPlan = {
+  name: "Pack Normal",
+  price: "1799",
+  isPromo: false,
+  target: { en: "", fr: "" },
+  features: { en: [] as string[], fr: [] as string[] },
+};
+
 export default function PackFormModal({ open, onClose, pack, onSave }: PackFormModalProps) {
   const [formData, setFormData] = useState({
-    titleEn: pack?.title.en || "",
-    titleFr: pack?.title.fr || "",
-    serviceCategory: pack?.serviceCategory || "web",
-    webType: pack?.webType || "vitrine",
-    active: pack?.active ?? true,
+    titleEn: "",
+    titleFr: "",
+    serviceCategory: "web" as any,
+    webType: "vitrine" as any,
+    active: true,
   });
 
-  const [plans, setPlans] = useState(pack?.plans || [
-    {
-      name: "Pack Normal",
-      price: "1799",
-      isPromo: false,
-      target: { en: "", fr: "" },
-      features: { en: [], fr: [] },
-    },
-  ]);
+  const [plans, setPlans] = useState<PackPlan[]>([defaultPlan]);
+
+  // Update form data when pack prop changes
+  useEffect(() => {
+    if (pack) {
+      setFormData({
+        titleEn: pack.title.en || "",
+        titleFr: pack.title.fr || "",
+        serviceCategory: pack.serviceCategory || "web",
+        webType: pack.webType || "vitrine",
+        active: pack.active ?? true,
+      });
+      setPlans(pack.plans && pack.plans.length > 0 ? pack.plans : [defaultPlan]);
+    } else {
+      // Reset to defaults when creating new pack
+      setFormData({
+        titleEn: "",
+        titleFr: "",
+        serviceCategory: "web",
+        webType: "vitrine",
+        active: true,
+      });
+      setPlans([defaultPlan]);
+    }
+  }, [pack, open]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

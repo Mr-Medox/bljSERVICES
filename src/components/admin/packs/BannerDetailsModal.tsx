@@ -4,35 +4,31 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Badge } from "@/components/ui/badge";
 import { Calendar, MapPin, Languages, Power, PowerOff } from "lucide-react";
 import { format } from "date-fns";
-
-interface BannerData {
-  id: string;
-  location: 'top' | 'pricing';
-  message: string;
-  messageFr: string;
-  highlight: string;
-  highlightFr: string;
-  active: boolean;
-  expiryDate: string;
-}
+import { Banner } from "@/lib/types/admin";
 
 interface BannerDetailsModalProps {
   open: boolean;
   onClose: () => void;
-  banner: BannerData | null;
+  banner: Banner | null;
 }
 
 export default function BannerDetailsModal({ open, onClose, banner }: BannerDetailsModalProps) {
   if (!banner) return null;
 
   const PreviewBanner = ({ lang }: { lang: 'en' | 'fr' }) => {
-    const message = lang === 'fr' ? banner.messageFr : banner.message;
-    const highlight = lang === 'fr' ? banner.highlightFr : banner.highlight;
+    const message = lang === 'fr' ? banner.content.fr.message : banner.content.en.message;
+    const highlight = lang === 'fr' ? banner.content.fr.highlight : banner.content.en.highlight;
 
     if (banner.location === 'top') {
       return (
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-black py-3 px-4 text-center text-sm font-medium rounded-lg">
-          {message} <span className="font-black">{highlight}</span>
+        <div 
+          className="py-3 px-4 text-center text-sm font-medium rounded-lg"
+          style={{ 
+            backgroundColor: banner.styling.backgroundColor, 
+            color: banner.styling.textColor 
+          }}
+        >
+          {message} <span className="font-black" style={{ color: banner.styling.highlightColor }}>{highlight}</span>
         </div>
       );
     } else {
@@ -43,8 +39,8 @@ export default function BannerDetailsModal({ open, onClose, banner }: BannerDeta
               <span className="text-2xl">🎉</span>
             </div>
             <div>
-              <h3 className="text-xl font-black text-white">
-                {message} <span className="text-amber-500">{highlight}</span>
+              <h3 className="text-xl font-black" style={{ color: banner.styling.textColor }}>
+                {message} <span style={{ color: banner.styling.highlightColor }}>{highlight}</span>
               </h3>
               <p className="text-gray-400 text-sm mt-1">Limited time offer</p>
             </div>
@@ -91,15 +87,24 @@ export default function BannerDetailsModal({ open, onClose, banner }: BannerDeta
           </div>
 
           {/* Expiry Date */}
-          <div className="bg-black/30 border border-white/10 rounded-xl p-4">
-            <div className="flex items-center gap-2 text-amber-400 mb-2">
-              <Calendar size={16} />
-              <span className="font-medium">Expiry Date</span>
+          {banner.schedule.endDate && (
+            <div className="bg-black/30 border border-white/10 rounded-xl p-4">
+              <div className="flex items-center gap-2 text-amber-400 mb-2">
+                <Calendar size={16} />
+                <span className="font-medium">Schedule</span>
+              </div>
+              <div className="space-y-2">
+                {banner.schedule.startDate && (
+                  <p className="text-white">
+                    <span className="text-gray-400 text-sm">Starts:</span> {format(new Date(banner.schedule.startDate), 'MMMM dd, yyyy')}
+                  </p>
+                )}
+                <p className="text-white">
+                  <span className="text-gray-400 text-sm">Expires:</span> {format(new Date(banner.schedule.endDate), 'MMMM dd, yyyy')}
+                </p>
+              </div>
             </div>
-            <p className="text-white text-lg">
-              {format(new Date(banner.expiryDate), 'MMMM dd, yyyy')} at {format(new Date(banner.expiryDate), 'HH:mm')}
-            </p>
-          </div>
+          )}
 
           {/* Content Details */}
           <div className="space-y-4">
@@ -113,11 +118,11 @@ export default function BannerDetailsModal({ open, onClose, banner }: BannerDeta
               <Badge variant="outline" className="text-xs">English</Badge>
               <div>
                 <p className="text-xs text-gray-400 mb-1">Main Message:</p>
-                <p className="text-white">{banner.message}</p>
+                <p className="text-white">{banner.content.en.message}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-400 mb-1">Highlight:</p>
-                <p className="text-amber-400 font-bold">{banner.highlight}</p>
+                <p className="text-amber-400 font-bold">{banner.content.en.highlight}</p>
               </div>
             </div>
 
@@ -126,11 +131,11 @@ export default function BannerDetailsModal({ open, onClose, banner }: BannerDeta
               <Badge variant="outline" className="text-xs">Français</Badge>
               <div>
                 <p className="text-xs text-gray-400 mb-1">Message Principal:</p>
-                <p className="text-white">{banner.messageFr}</p>
+                <p className="text-white">{banner.content.fr.message}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-400 mb-1">Mise en évidence:</p>
-                <p className="text-amber-400 font-bold">{banner.highlightFr}</p>
+                <p className="text-amber-400 font-bold">{banner.content.fr.highlight}</p>
               </div>
             </div>
           </div>

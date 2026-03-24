@@ -5,12 +5,42 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, Star, Clock, ChevronDown, Sparkles } from "lucide-react";
 import PlanRecommender from "./PlanRecommender";
 import { useLanguage } from "@/context/LanguageContext";
+import { useQuery } from "@tanstack/react-query";
+import { packsApi } from "@/lib/api/packs";
+import { offersApi } from "@/lib/api/offers";
+import { bannersApi } from "@/lib/api/banners";
+import { isMockMode } from "@/lib/mockData";
+import { format } from "date-fns";
 
 export default function Pricing() {
   const { t, language } = useLanguage();
   const lang = language;
   const [activeFilter, setActiveFilter] = useState("web");
   const [activeWebType, setActiveWebType] = useState("vitrine");
+
+  // Check if mock mode is enabled
+  const useMock = isMockMode();
+
+  // Fetch data from API
+  const { data: apiPacks = [], isLoading: packsLoading } = useQuery({
+    queryKey: ['public-packs'],
+    queryFn: () => packsApi.getAll({ active: true }),
+    enabled: !useMock,
+  });
+
+  const { data: apiOffers = [], isLoading: offersLoading } = useQuery({
+    queryKey: ['public-offers'],
+    queryFn: () => offersApi.getActive(),
+    enabled: !useMock,
+  });
+
+  const { data: apiBanners = [], isLoading: bannersLoading } = useQuery({
+    queryKey: ['public-banners-pricing'],
+    queryFn: () => bannersApi.getActive({ location: 'pricing' }),
+    enabled: !useMock,
+  });
+
+  const isLoading = packsLoading || offersLoading || bannersLoading;
 
   const serviceCategories = [
     { id: "web", label: lang === 'fr' ? "Web Dev" : "Web Dev" },
@@ -512,7 +542,72 @@ export default function Pricing() {
     ]
   };
 
-  const activeData = (pricingData[activeFilter] || []).filter(service => {
+  // Transform API data to match current format
+  const transformApiDataToPricingFormat = (apiPacks: any[], language: string) => {
+    const grouped: Record<string, any[]> = {
+      web: [],
+      marketing: [],
+      social: [],
+      design: [],
+      content: []
+    };
+
+    apiPacks.forEach(pack => {
+      const category = pack.serviceCategory;
+      
+      const transformed = {
+        id: pack.webType || pack.id,
+        title: pack.title[language],
+        plans: pack.plans.map((plan: any) => ({
+          name: plan.name,
+          price: plan.price.replace(/\s/g, ' '), // Add space for thousands
+          prefix: plan.prefix,
+          isPromo: plan.isPromo,
+          target: plan.target[language],
+          features: plan.features[language]
+        }))
+      };
+
+      if (grouped[category]) {
+        grouped[category].push(transformed);
+      }
+    });
+
+    return grouped;
+  };
+
+  // Get banner content from API or use default
+  const getBannerContent = (banners: any[], language: string) => {
+    if (!banners || banners.length === 0 || useMock) {
+      return {
+        message: language === 'fr' ? "Célébrez votre croissance" : "Celebrate your growth",
+        highlight: "-40% sur les Packs Normal",
+        endDate: "2026-04-15T23:59:59Z",
+        styling: {
+          backgroundColor: "#000000",
+          textColor: "#ffffff",
+          highlightColor: "#fbbf24"
+        }
+      };
+    }
+
+    const banner = banners[0];
+    return {
+      message: banner.content[language].message,
+      highlight: banner.content[language].highlight,
+      endDate: banner.schedule.endDate,
+      styling: banner.styling
+    };
+  };
+
+  // Use API data if available, fallback to hardcoded
+  const finalPricingData = useMock || isLoading
+    ? pricingData
+    : transformApiDataToPricingFormat(apiPacks, lang);
+
+  const bannerContent = getBannerContent(apiBanners, lang);
+
+  const activeData = (finalPricingData[activeFilter] || []).filter(service => {
     if (activeFilter === "web") return service.id === activeWebType;
     return true;
   });
@@ -581,16 +676,21 @@ export default function Pricing() {
                   </div>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-                  {lang === 'fr' ? "Célébrez votre croissance" : "Celebrate your growth"}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 ml-2">
-                    -40% sur les Packs Normal
+                  {bannerContent.message}
+                  <span 
+                    className="ml-2"
+                    style={{ color: bannerContent.styling.highlightColor }}
+                  >
+                    {bannerContent.highlight}
                   </span>
                 </h3>
                 <p className="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed">
                   {lang === 'fr' 
                     ? "Profitez de nos tarifs promotionnels exceptionnels pour digitaliser votre business avant le" 
                     : "Take advantage of our exceptional promotional rates to digitize your business before"} 
-                  <strong className="text-white ml-1.5 font-bold underline decoration-amber-500/50 underline-offset-4">15/04/2026</strong>.
+                  <strong className="text-white ml-1.5 font-bold underline decoration-amber-500/50 underline-offset-4">
+                    {format(new Date(bannerContent.endDate), 'dd/MM/yyyy')}
+                  </strong>.
                 </p>
               </div>
             </div>
@@ -598,12 +698,18 @@ export default function Pricing() {
             <div className="z-10 w-full md:w-auto">
               <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-center gap-4 group/timer transition-colors hover:bg-white/10">
                 <div className="text-center">
-                  <span className="block text-2xl font-black text-white tabular-nums">15</span>
-                  <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Avril</span>
+                  <span className="block text-2xl font-black text-white tabular-nums">
+                    {format(new Date(bannerContent.endDate), 'dd')}
+                  </span>
+                  <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+                    {format(new Date(bannerContent.endDate), 'MMM')}
+                  </span>
                 </div>
                 <div className="h-8 w-px bg-white/10" />
                 <div className="text-center">
-                  <span className="block text-2xl font-black text-white tabular-nums">2026</span>
+                  <span className="block text-2xl font-black text-white tabular-nums">
+                    {format(new Date(bannerContent.endDate), 'yyyy')}
+                  </span>
                   <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Date limite</span>
                 </div>
               </div>
@@ -630,28 +736,41 @@ export default function Pricing() {
 
         {/* Dynamic Pricing Content */}
         <div className="space-y-6">
-          <AnimatePresence mode="wait">
-            {activeFilter === "web" && (
-              <motion.div
-                key="web-dropdown"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 bg-neutral-900/50 border border-white/5 p-2 pr-4 rounded-2xl w-fit mb-4"
-              >
-                <div className="bg-white/5 px-4 py-2 rounded-xl text-gray-300 text-sm font-medium">
-                  {lang === 'fr' ? "Type de site" : "Website Type"}
-                </div>
-                <div className="relative min-w-[240px]">
-                  <select
-                    value={activeWebType}
-                    onChange={(e) => setActiveWebType(e.target.value)}
-                    className="w-full appearance-none bg-black/50 hover:bg-black/80 border border-white/10 text-white font-medium py-2.5 pl-4 pr-10 rounded-xl focus:outline-none focus:border-white/30 transition-all cursor-pointer"
+          {/* Loading State */}
+          {isLoading && !useMock && (
+            <div className="text-center py-12">
+              <div className="inline-block w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+              <p className="text-gray-400 mt-4">
+                {lang === 'fr' ? 'Chargement des tarifs...' : 'Loading pricing...'}
+              </p>
+            </div>
+          )}
+
+          {/* Pricing Content */}
+          {!isLoading && (
+            <>
+              <AnimatePresence mode="wait">
+                {activeFilter === "web" && (
+                  <motion.div
+                    key="web-dropdown"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="flex flex-col sm:flex-row sm:items-center gap-3 bg-neutral-900/50 border border-white/5 p-2 pr-4 rounded-2xl w-fit mb-4"
                   >
-                    <option value="vitrine">{lang === 'fr' ? "Site Vitrine (Présentation)" : "Showcase Website (Presentation)"}</option>
-                    <option value="ecommerce">{lang === 'fr' ? "Site E-commerce (Boutique)" : "E-commerce Website (Store)"}</option>
-                    <option value="landing">{lang === 'fr' ? "Landing Page" : "Landing Page"}</option>
-                    <option value="webapp">{lang === 'fr' ? "App Web" : "Web App"}</option>
+                    <div className="bg-white/5 px-4 py-2 rounded-xl text-gray-300 text-sm font-medium">
+                      {lang === 'fr' ? "Type de site" : "Website Type"}
+                    </div>
+                    <div className="relative min-w-[240px]">
+                      <select
+                        value={activeWebType}
+                        onChange={(e) => setActiveWebType(e.target.value)}
+                        className="w-full appearance-none bg-black/50 hover:bg-black/80 border border-white/10 text-white font-medium py-2.5 pl-4 pr-10 rounded-xl focus:outline-none focus:border-white/30 transition-all cursor-pointer"
+                      >
+                        <option value="vitrine">{lang === 'fr' ? "Site Vitrine (Présentation)" : "Showcase Website (Presentation)"}</option>
+                        <option value="ecommerce">{lang === 'fr' ? "Site E-commerce (Boutique)" : "E-commerce Website (Store)"}</option>
+                        <option value="landing">{lang === 'fr' ? "Landing Page" : "Landing Page"}</option>
+                        <option value="webapp">{lang === 'fr' ? "App Web" : "Web App"}</option>
                     <option value="refonte">{lang === 'fr' ? "Refonte Site/App" : "Website/App Redesign"}</option>
                   </select>
                   <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
@@ -768,6 +887,8 @@ export default function Pricing() {
               </motion.div>
             )}
           </AnimatePresence>
+            </>
+          )}
         </div>
 
         {/* Plan Recommender - Bottom */}
