@@ -27,6 +27,17 @@ export const mockDashboardStats: DashboardStats = {
   websiteVisitors: 1247,
   reservationsTrend: 12.5,
   visitorsTrend: 8.3,
+  reservationsTrendData: [12, 19, 15, 25, 22, 30, 28],
+  visitorsTrendData: [850, 920, 1050, 980, 1100, 1180, 1247],
+  conversionRate: 1.44,
+  avgResponseTime: '2.4h',
+  avgResponseTimeHours: 2.4,
+  objectivesProgress: {
+    percentage: 0,
+    completed: 0,
+    total: 0,
+    message: 'No objectives set'
+  },
 };
 
 export const mockReservations: Reservation[] = [

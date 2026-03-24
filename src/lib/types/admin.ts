@@ -56,6 +56,17 @@ export interface DashboardStats {
   websiteVisitors: number;
   reservationsTrend: number;
   visitorsTrend: number;
+  reservationsTrendData: number[];
+  visitorsTrendData: number[];
+  conversionRate: number;
+  avgResponseTime: string;
+  avgResponseTimeHours: number;
+  objectivesProgress: {
+    percentage: number;
+    completed: number;
+    total: number;
+    message: string;
+  };
 }
 
 export interface Message {
@@ -99,7 +110,7 @@ export interface Reservation {
   city?: string;
   serviceType: string;
   servicesRequested?: string[];
-  meetingType: 'google_meet' | 'physical';
+  meetingType?: 'google_meet' | 'physical';
   preferredDate: string;
   preferredTime: string;
   message: string;

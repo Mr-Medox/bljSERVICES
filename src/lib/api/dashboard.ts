@@ -1,11 +1,31 @@
-import apiClient from './client';
-import { ApiResponse } from '@/lib/types/api';
-import { DashboardStats } from '@/lib/types/admin';
+import { apiClient } from './client';
+
+export interface DashboardStats {
+  totalReservations: number;
+  pendingReservations: number;
+  unreadMessages: number;
+  websiteVisitors: number;
+  reservationsTrend: number;
+  visitorsTrend: number;
+  reservationsTrendData: number[];
+  visitorsTrendData: number[];
+  conversionRate: number;
+  avgResponseTime: string;
+  avgResponseTimeHours: number;
+  objectivesProgress: {
+    percentage: number;
+    completed: number;
+    total: number;
+    message: string;
+  };
+}
 
 export const dashboardApi = {
-  // Get dashboard stats
-  getStats: async (): Promise<DashboardStats> => {
-    const response = await apiClient.get<ApiResponse<DashboardStats>>('/admin/dashboard/stats');
-    return response.data.data;
+  /**
+   * Get dashboard statistics
+   */
+  async getStats(): Promise<DashboardStats> {
+    const response = await apiClient.get<DashboardStats>('/admin/dashboard/stats');
+    return response.data;
   },
 };

@@ -22,17 +22,32 @@ export default function DashboardPage() {
 
   const { data: stats, isLoading: statsLoading } = useQuery({
     queryKey: ["dashboard-stats"],
-    queryFn: useMock ? async () => mockDashboardStats : dashboardApi.getStats,
+    queryFn: dashboardApi.getStats,
+    enabled: !useMock,
   });
 
   const { data: reservations, isLoading: reservationsLoading } = useQuery({
     queryKey: ["dashboard-reservations"],
-    queryFn: useMock ? async () => mockReservations : async () => [],
+    queryFn: async () => {
+      if (useMock) return mockReservations;
+      
+      // Import reservations API
+      const { getReservations } = await import('@/lib/api/reservations');
+      const allReservations = await getReservations();
+      
+      // Return last 6 non-archived reservations
+      return allReservations
+        .filter(r => r.status !== 'archived')
+        .slice(0, 6);
+    },
   });
 
-  // Mock trend data for charts
-  const reservationsTrendData = [12, 19, 15, 25, 22, 30, 28];
-  const visitorsTrendData = [850, 920, 1050, 980, 1100, 1180, 1247];
+  // Use mock data if in mock mode, otherwise use API data
+  const displayStats = useMock ? mockDashboardStats : stats;
+
+  // Mock trend data for charts (will be replaced by API data)
+  const reservationsTrendData = displayStats?.reservationsTrendData || [12, 19, 15, 25, 22, 30, 28];
+  const visitorsTrendData = displayStats?.visitorsTrendData || [850, 920, 1050, 980, 1100, 1180, 1247];
   const trendLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   if (statsLoading) {
@@ -76,31 +91,31 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MetricCard
           title="Total Reservations"
-          value={stats?.totalReservations || 0}
+          value={displayStats?.totalReservations || 0}
           icon={CalendarCheck}
-          trend={{ value: stats?.reservationsTrend || 0, isPositive: true }}
+          trend={{ value: displayStats?.reservationsTrend || 0, isPositive: (displayStats?.reservationsTrend || 0) >= 0 }}
           delay={0}
           iconColor="text-cyan-400"
         />
         <MetricCard
           title="Pending Requests"
-          value={stats?.pendingReservations || 0}
+          value={displayStats?.pendingReservations || 0}
           icon={Clock}
           delay={0.1}
           iconColor="text-amber-400"
         />
         <MetricCard
           title="Unread Messages"
-          value={stats?.unreadMessages || 0}
+          value={displayStats?.unreadMessages || 0}
           icon={MessageSquare}
           delay={0.2}
           iconColor="text-purple-400"
         />
         <MetricCard
           title="Website Visitors"
-          value={stats?.websiteVisitors || 0}
+          value={displayStats?.websiteVisitors || 0}
           icon={Users}
-          trend={{ value: stats?.visitorsTrend || 0, isPositive: true }}
+          trend={{ value: displayStats?.visitorsTrend || 0, isPositive: (displayStats?.visitorsTrend || 0) >= 0 }}
           delay={0.3}
           iconColor="text-emerald-400"
         />
@@ -112,13 +127,13 @@ export default function DashboardPage() {
           title="Reservations This Week"
           data={reservationsTrendData}
           labels={trendLabels}
-          trend={{ value: stats?.reservationsTrend || 12.5, isPositive: true }}
+          trend={{ value: displayStats?.reservationsTrend || 12.5, isPositive: (displayStats?.reservationsTrend || 0) >= 0 }}
         />
         <TrendChart
           title="Website Traffic"
           data={visitorsTrendData}
           labels={trendLabels}
-          trend={{ value: stats?.visitorsTrend || 8.3, isPositive: true }}
+          trend={{ value: displayStats?.visitorsTrend || 8.3, isPositive: (displayStats?.visitorsTrend || 0) >= 0 }}
         />
       </div>
 
@@ -136,9 +151,7 @@ export default function DashboardPage() {
               <CheckCircle2 className="w-6 h-6 text-emerald-400" />
             </div>
             <span className="text-2xl font-black text-white">
-              {stats?.totalReservations && stats?.websiteVisitors 
-                ? ((stats.totalReservations / stats.websiteVisitors) * 100).toFixed(1)
-                : '0'}%
+              {displayStats?.conversionRate || 0}%
             </span>
           </div>
           <h3 className="text-sm font-medium text-gray-400">Conversion Rate</h3>
@@ -151,22 +164,28 @@ export default function DashboardPage() {
             <div className="p-3 bg-blue-500/10 rounded-xl">
               <TrendingUp className="w-6 h-6 text-blue-400" />
             </div>
-            <span className="text-2xl font-black text-white">2.4h</span>
+            <span className="text-2xl font-black text-white">
+              {displayStats?.avgResponseTime || '0h'}
+            </span>
           </div>
           <h3 className="text-sm font-medium text-gray-400">Avg Response Time</h3>
           <p className="text-xs text-gray-500 mt-1">Last 30 days</p>
         </div>
 
-        {/* Satisfaction */}
+        {/* Monthly Objectives */}
         <div className="bg-gradient-to-br from-neutral-900 to-neutral-900/50 border border-white/5 rounded-2xl p-6 hover:border-white/10 transition-all">
           <div className="flex items-center justify-between mb-4">
             <div className="p-3 bg-purple-500/10 rounded-xl">
               <Sparkles className="w-6 h-6 text-purple-400" />
             </div>
-            <span className="text-2xl font-black text-white">4.9</span>
+            <span className="text-2xl font-black text-white">
+              {displayStats?.objectivesProgress?.completed || 0}/{displayStats?.objectivesProgress?.total || 0}
+            </span>
           </div>
-          <h3 className="text-sm font-medium text-gray-400">Client Satisfaction</h3>
-          <p className="text-xs text-gray-500 mt-1">Based on feedback</p>
+          <h3 className="text-sm font-medium text-gray-400">Monthly Objectives</h3>
+          <p className="text-xs text-gray-500 mt-1">
+            {displayStats?.objectivesProgress?.message || 'No objectives set'}
+          </p>
         </div>
       </div>
     </div>
