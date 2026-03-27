@@ -11,12 +11,14 @@ import { authApi } from "@/lib/api/auth";
 import { passwordSchema, PasswordFormData } from "@/lib/validations/authSchema";
 import { isMockMode } from "@/lib/mockData";
 import TemplateManagement from "@/components/admin/settings/TemplateManagement";
-import { User, Lock, ChevronDown, ChevronUp } from "lucide-react";
+import DashboardCustomization from "@/components/admin/settings/DashboardCustomization";
+import { User, Lock, Layout, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function SettingsPage() {
   const { user } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [isPasswordExpanded, setIsPasswordExpanded] = useState(false);
+  const [isDashboardExpanded, setIsDashboardExpanded] = useState(false);
   const useMock = isMockMode();
 
   const {
@@ -156,6 +158,35 @@ export default function SettingsPage() {
                   {isLoading ? "Updating..." : "Update Password"}
                 </Button>
               </form>
+            </div>
+          )}
+        </div>
+
+        {/* Dashboard Layout Card */}
+        <div className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-colors">
+          <button
+            onClick={() => setIsDashboardExpanded(!isDashboardExpanded)}
+            className="w-full p-5 flex items-center justify-between hover:bg-white/5 transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                <Layout className="w-5 h-5 text-white" />
+              </div>
+              <div className="text-left">
+                <h2 className="text-base font-bold text-white">Dashboard Layout</h2>
+                <p className="text-xs text-gray-400">Customize widgets</p>
+              </div>
+            </div>
+            {isDashboardExpanded ? (
+              <ChevronUp className="w-5 h-5 text-gray-400" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-gray-400" />
+            )}
+          </button>
+
+          {isDashboardExpanded && (
+            <div className="px-5 pb-5 border-t border-white/5 pt-4">
+              <DashboardCustomization />
             </div>
           )}
         </div>

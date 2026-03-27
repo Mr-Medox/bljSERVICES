@@ -241,3 +241,49 @@ export interface Banner {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Objective {
+  id: string;
+  title: string;
+  description?: string;
+  status: 'pending' | 'in_progress' | 'completed';
+  priority: 'low' | 'medium' | 'high';
+  targetDate?: string;
+  completedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+  isOverdue?: boolean;
+}
+
+export interface Note {
+  id: string;
+  title: string;
+  content: string;
+  category: 'general' | 'client' | 'project' | 'reminder' | 'idea';
+  isPinned: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DashboardWidget {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  isVisible: boolean;
+  order: number;
+  settings?: Record<string, any>;
+}
+
+export interface DashboardSettings {
+  widgets: DashboardWidget[];
+}
+
+export interface UpdateDashboardSettingsRequest {
+  widgets: Array<{
+    widget_id: string;
+    is_visible: boolean;
+    order_position: number;
+    settings?: Record<string, any>;
+  }>;
+}

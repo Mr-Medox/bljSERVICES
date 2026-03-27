@@ -15,6 +15,8 @@ import {
   Settings,
   LogOut,
   X,
+  StickyNote,
+  Target,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthStore } from "@/lib/store/authStore";
@@ -25,6 +27,8 @@ import LogoutConfirmModal from "./LogoutConfirmModal";
 
 const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { name: "Notes", href: "/admin/notes", icon: StickyNote },
+  { name: "Objectives", href: "/admin/objectives", icon: Target },
   { name: "Reservations", href: "/admin/reservations", icon: CalendarCheck },
   { name: "Messages", href: "/admin/messages", icon: MessageSquare },
   { name: "Planning", href: "/admin/planning", icon: Calendar },
@@ -109,6 +113,7 @@ export default function AdminSidebar() {
                 width={32} 
                 height={32}
                 className="object-contain"
+                style={{ width: 'auto', height: 'auto' }}
               />
             </div>
             <span className="text-white font-bold text-lg">Admin</span>
