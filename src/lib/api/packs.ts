@@ -20,6 +20,9 @@ interface BackendPackPlan {
   name: string;
   price: string;
   price_prefix: string | null;
+  original_price: string;
+  promo_price: string | null;
+  discount_percentage: string | null;
   is_promo: boolean;
   target_fr: string;
   target_en: string;
@@ -49,8 +52,12 @@ function transformPack(pack: BackendPack): Pack {
 
 function transformPlan(plan: BackendPackPlan): PackPlan {
   return {
+    id: parseInt(plan.id),
     name: plan.name,
     price: plan.price,
+    originalPrice: plan.original_price,
+    promoPrice: plan.promo_price || undefined,
+    discountPercentage: plan.discount_percentage || undefined,
     isPromo: plan.is_promo,
     prefix: plan.price_prefix || undefined,
     target: {
@@ -77,9 +84,13 @@ function transformToBackend(pack: Partial<Pack>): any {
   if (pack.active !== undefined) data.active = pack.active;
   if (pack.plans) {
     data.plans = pack.plans.map((plan, index) => ({
+      id: plan.id,
       name: plan.name,
-      price: plan.price,
+      price: plan.originalPrice || plan.price,
       price_prefix: plan.prefix || null,
+      original_price: parseFloat(plan.originalPrice || plan.price),
+      promo_price: plan.promoPrice ? parseFloat(plan.promoPrice) : null,
+      discount_percentage: plan.discountPercentage ? parseFloat(plan.discountPercentage) : null,
       is_promo: plan.isPromo || false,
       target_fr: plan.target.fr,
       target_en: plan.target.en,

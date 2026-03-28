@@ -18,6 +18,9 @@ interface PackFormModalProps {
 const defaultPlan: PackPlan = {
   name: "Pack Normal",
   price: "1799",
+  originalPrice: "1799",
+  promoPrice: "",
+  discountPercentage: "",
   isPromo: false,
   target: { en: "", fr: "" },
   features: { en: [] as string[], fr: [] as string[] },
@@ -110,6 +113,61 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
     } else {
       newPlans[index] = { ...newPlans[index], [field]: value };
     }
+    setPlans(newPlans);
+  };
+
+  // Calculate discount percentage from promo price
+  const handlePromoPrice = (index: number, promoPrice: string) => {
+    const newPlans = [...plans];
+    const original = parseFloat(newPlans[index].originalPrice);
+    const promo = parseFloat(promoPrice);
+    
+    newPlans[index].promoPrice = promoPrice;
+    
+    if (original && promo && promo < original && promo > 0) {
+      const discount = ((original - promo) / original) * 100;
+      newPlans[index].discountPercentage = discount.toFixed(2);
+    } else if (!promoPrice) {
+      newPlans[index].discountPercentage = "";
+    }
+    
+    setPlans(newPlans);
+  };
+
+  // Calculate promo price from discount percentage
+  const handleDiscountPercentage = (index: number, percentage: string) => {
+    const newPlans = [...plans];
+    const original = parseFloat(newPlans[index].originalPrice);
+    const discount = parseFloat(percentage);
+    
+    newPlans[index].discountPercentage = percentage;
+    
+    if (original && discount >= 0 && discount <= 100) {
+      const promo = original - (original * (discount / 100));
+      newPlans[index].promoPrice = promo.toFixed(2);
+    } else if (!percentage) {
+      newPlans[index].promoPrice = "";
+    }
+    
+    setPlans(newPlans);
+  };
+
+  // Update original price and recalculate if promo exists
+  const handleOriginalPrice = (index: number, originalPrice: string) => {
+    const newPlans = [...plans];
+    newPlans[index].originalPrice = originalPrice;
+    newPlans[index].price = originalPrice; // Keep price field in sync
+    
+    // Recalculate promo price if discount percentage exists
+    if (newPlans[index].discountPercentage) {
+      const original = parseFloat(originalPrice);
+      const discount = parseFloat(newPlans[index].discountPercentage || "0");
+      if (original && discount >= 0 && discount <= 100) {
+        const promo = original - (original * (discount / 100));
+        newPlans[index].promoPrice = promo.toFixed(2);
+      }
+    }
+    
     setPlans(newPlans);
   };
 
@@ -231,21 +289,14 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
 
             <div className="space-y-4">
               {plans.map((plan, index) => (
-                <div key={index} className="bg-black/30 border border-white/10 rounded-xl p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                <div key={index} className="bg-black/30 border border-white/10 rounded-xl p-4 space-y-4">
+                  {/* Plan Name and Delete Button */}
+                  <div className="flex items-center gap-2">
                     <Input
                       placeholder="Plan name (e.g., Pack Normal)"
                       value={plan.name}
                       onChange={(e) => updatePlan(index, 'name', e.target.value)}
-                      className="bg-black/50 border-white/10 text-white flex-1 mr-2"
-                      required
-                    />
-                    <Input
-                      type="number"
-                      placeholder="Price"
-                      value={plan.price}
-                      onChange={(e) => updatePlan(index, 'price', e.target.value)}
-                      className="bg-black/50 border-white/10 text-white w-32 mr-2"
+                      className="bg-black/50 border-white/10 text-white flex-1"
                       required
                     />
                     {plans.length > 1 && (
@@ -261,30 +312,121 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <Input
-                      placeholder="Target audience (EN)"
-                      value={plan.target.en}
-                      onChange={(e) => updatePlan(index, 'target.en', e.target.value)}
-                      className="bg-black/50 border-white/10 text-white text-sm"
-                    />
-                    <Input
-                      placeholder="Public cible (FR)"
-                      value={plan.target.fr}
-                      onChange={(e) => updatePlan(index, 'target.fr', e.target.value)}
-                      className="bg-black/50 border-white/10 text-white text-sm"
-                    />
-                  </div>
-
-                  <label className="flex items-center gap-2 text-sm">
+                  {/* Promotional Checkbox */}
+                  <label className="flex items-center gap-2 text-sm p-3 rounded-lg bg-black/50 border border-white/10 cursor-pointer hover:border-amber-500/30 transition-colors">
                     <input
                       type="checkbox"
                       checked={plan.isPromo}
-                      onChange={(e) => updatePlan(index, 'isPromo', e.target.checked)}
+                      onChange={(e) => {
+                        const newPlans = [...plans];
+                        newPlans[index].isPromo = e.target.checked;
+                        if (!e.target.checked) {
+                          // Clear promo fields when unchecked
+                          newPlans[index].promoPrice = "";
+                          newPlans[index].discountPercentage = "";
+                        }
+                        setPlans(newPlans);
+                      }}
                       className="w-4 h-4 rounded border-white/20 bg-black/50 text-amber-500"
                     />
-                    <span className="text-gray-400">Promotional Plan</span>
+                    <span className="text-amber-400 font-medium">🎯 Promotional Plan</span>
                   </label>
+
+                  {/* Pricing Section */}
+                  <div className="space-y-3">
+                    {/* Original Price */}
+                    <div>
+                      <label className="text-xs text-gray-400 mb-1 block">Original Price (DH)</label>
+                      <Input
+                        type="number"
+                        placeholder="1799"
+                        value={plan.originalPrice}
+                        onChange={(e) => handleOriginalPrice(index, e.target.value)}
+                        className="bg-black/50 border-white/10 text-white"
+                        required
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+
+                    {/* Promotional Pricing - Only show when isPromo is checked */}
+                    {plan.isPromo && (
+                      <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+                        {/* Promo Price */}
+                        <div>
+                          <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
+                            💰 Promo Price (DH)
+                            {plan.discountPercentage && (
+                              <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
+                            )}
+                          </label>
+                          <Input
+                            type="number"
+                            placeholder="1499"
+                            value={plan.promoPrice}
+                            onChange={(e) => handlePromoPrice(index, e.target.value)}
+                            className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500"
+                            min="0"
+                            step="0.01"
+                          />
+                        </div>
+
+                        {/* Discount Percentage */}
+                        <div>
+                          <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
+                            📊 Discount %
+                            {plan.promoPrice && (
+                              <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
+                            )}
+                          </label>
+                          <div className="relative">
+                            <Input
+                              type="number"
+                              placeholder="16.67"
+                              value={plan.discountPercentage}
+                              onChange={(e) => handleDiscountPercentage(index, e.target.value)}
+                              className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500 pr-8"
+                              min="0"
+                              max="100"
+                              step="0.01"
+                            />
+                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">%</span>
+                          </div>
+                        </div>
+
+                        {/* Savings Display */}
+                        {plan.originalPrice && plan.promoPrice && parseFloat(plan.promoPrice) < parseFloat(plan.originalPrice) && (
+                          <div className="col-span-2 text-center p-2 rounded-lg bg-green-500/10 border border-green-500/20">
+                            <span className="text-green-400 text-sm font-medium">
+                              💰 Customers save {(parseFloat(plan.originalPrice) - parseFloat(plan.promoPrice)).toFixed(2)} DH
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Target Audience */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-xs text-gray-400 mb-1 block">Target Audience (EN)</label>
+                      <Input
+                        placeholder="Small businesses"
+                        value={plan.target.en}
+                        onChange={(e) => updatePlan(index, 'target.en', e.target.value)}
+                        className="bg-black/50 border-white/10 text-white text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs text-gray-400 mb-1 block">Public Cible (FR)</label>
+                      <Input
+                        placeholder="Petites entreprises"
+                        value={plan.target.fr}
+                        onChange={(e) => updatePlan(index, 'target.fr', e.target.value)}
+                        className="bg-black/50 border-white/10 text-white text-sm"
+                      />
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

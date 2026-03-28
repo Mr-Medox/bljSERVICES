@@ -162,8 +162,12 @@ export interface Pack {
 }
 
 export interface PackPlan {
+  id?: number;
   name: string;
   price: string;
+  originalPrice: string;
+  promoPrice?: string;
+  discountPercentage?: string;
   isPromo: boolean;
   prefix?: string;
   target: {

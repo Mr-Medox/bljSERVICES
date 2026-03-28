@@ -552,6 +552,15 @@ export default function Pricing() {
       content: []
     };
 
+    // Helper function to format price as integer
+    const formatPrice = (price: any): string => {
+      if (!price) return '';
+      const numPrice = typeof price === 'string' ? parseFloat(price) : price;
+      if (isNaN(numPrice)) return String(price);
+      // Convert to integer and format with spaces for thousands
+      return Math.round(numPrice).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    };
+
     apiPacks.forEach(pack => {
       const category = pack.serviceCategory;
       
@@ -560,7 +569,17 @@ export default function Pricing() {
         title: pack.title[language],
         plans: pack.plans.map((plan: any) => ({
           name: plan.name,
-          price: plan.price.replace(/\s/g, ' '), // Add space for thousands
+          price: plan.isPromo && plan.promoPrice 
+            ? formatPrice(plan.promoPrice)
+            : plan.originalPrice 
+              ? formatPrice(plan.originalPrice)
+              : plan.price.replace(/\s/g, ' '),
+          originalPrice: plan.originalPrice 
+            ? formatPrice(plan.originalPrice)
+            : null,
+          promoPrice: plan.promoPrice 
+            ? formatPrice(plan.promoPrice)
+            : null,
           prefix: plan.prefix,
           isPromo: plan.isPromo,
           target: plan.target[language],
@@ -795,7 +814,13 @@ export default function Pricing() {
                     <div className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                  <div className={`grid gap-6 lg:gap-8 ${
+                    service.plans.length === 1 
+                      ? 'grid-cols-1 max-w-md mx-auto' 
+                      : service.plans.length === 2 
+                        ? 'grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto' 
+                        : 'grid-cols-1 md:grid-cols-3'
+                  }`}>
                     {service.plans.map((plan: any, pIndex: number) => (
                       <div 
                         key={plan.name}
@@ -835,9 +860,9 @@ export default function Pricing() {
                               </>
                             )}
                           </div>
-                          {plan.isPromo && !isNaN(Number(service.plans[0].price.replace(/\s/g, ''))) && (
-                            <div className="text-sm text-amber-500/70 line-through">
-                              {service.plans[0].price} DH (Prix régulier)
+                          {plan.isPromo && plan.originalPrice && plan.promoPrice && (
+                            <div className="text-sm text-gray-500 line-through">
+                              {plan.originalPrice} DH
                             </div>
                           )}
                         </div>
