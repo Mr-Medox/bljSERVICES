@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dialog, DialogContent, DialogTrigger, DialogOverlay, DialogClose } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogOverlay, DialogClose, DialogTitle } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@/components/ui/visually-hidden";
 import { ChevronRight, Compass, CheckCircle2, RefreshCcw, Sparkles, X } from "lucide-react";
 import MeetingModal from "./MeetingModal";
 import { useLanguage } from "@/context/LanguageContext";
@@ -142,6 +143,9 @@ export default function PlanRecommender() {
       <DialogOverlay className="bg-black/80 backdrop-blur-xl z-[150]" />
 
       <DialogContent showCloseButton={false} className="sm:max-w-[500px] p-0 border-0 bg-transparent shadow-none overflow-hidden z-[160] outline-none">
+        <VisuallyHidden>
+          <DialogTitle>{t('pricing.help_title')}</DialogTitle>
+        </VisuallyHidden>
         <div className="bg-neutral-900 border border-white/10 rounded-[2.5rem] overflow-hidden relative shadow-2xl min-h-[450px] flex flex-col">
           {/* Custom Close Button */}
           <DialogClose className="absolute right-6 top-6 z-50 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all focus:outline-none">
@@ -150,7 +154,7 @@ export default function PlanRecommender() {
           
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 blur-[80px] rounded-full -translate-y-1/2 translate-x-1/2" />
 
-          <div className="relative z-10 p-8 md:p-10 flex flex-col flex-grow">
+          <div className="relative z-10 p-8 md:p-10 pt-16 md:pt-10 flex flex-col flex-grow">
             
             <AnimatePresence mode="wait">
               {step === 0 && (
@@ -231,7 +235,7 @@ export default function PlanRecommender() {
                   </div>
                   
                   <div className="space-y-2">
-                    <span className="text-[10px] font-black tracking-widest text-gray-500 uppercase">{t('recommender.results.recommended')}</span>
+                    <span className="text-[10px] font-black tracking-widest text-gray-500 uppercase">{t('pricing.recommender.results.recommended')}</span>
                     <h3 className={`text-5xl font-black ${recommended.color} tracking-tight`}>
                       {recommended.name}
                     </h3>
@@ -241,15 +245,12 @@ export default function PlanRecommender() {
                   </div>
 
                   <div className="w-full space-y-3">
-                    <MeetingModal 
-                      buttonText={`${t('recommender.results.choose')} ${recommended.name}`} 
-                    />
                     <button
                       onClick={reset}
                       className="w-full h-12 flex items-center justify-center gap-2 text-gray-500 hover:text-white text-xs font-bold transition-all hover:bg-white/5 rounded-xl"
                     >
                       <RefreshCcw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
-                      {t('recommender.results.restart')}
+                      {t('pricing.recommender.results.restart')}
                     </button>
                   </div>
                 </motion.div>
