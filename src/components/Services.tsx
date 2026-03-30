@@ -61,14 +61,14 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-24 sm:py-32 bg-neutral-950 text-white relative border-t border-white/5 scroll-mt-10 overflow-hidden"
+      className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative border-t border-white/5 scroll-mt-20 overflow-hidden"
     >
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] rounded-full bg-white/[0.025] blur-[130px]" />
       </div>
 
-      <div className="container px-6 max-w-[1400px] mx-auto space-y-16 relative z-10">
+      <div className="container px-4 md:px-6 max-w-[1400px] mx-auto space-y-12 md:space-y-16 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -78,11 +78,11 @@ export default function Services() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col md:flex-row justify-between items-end gap-8"
         >
-          <div className="space-y-4 max-w-2xl">
+          <div className="space-y-3 md:space-y-4 max-w-2xl">
             <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-2">
               Expertises
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-black tracking-tight leading-tight">
               {t('services.title')} <br className="hidden md:block" />
               {t('services.titleAccent')}
             </h2>
@@ -154,44 +154,63 @@ export default function Services() {
         )}
 
         {/* --------------------------------------------------
-            MOBILE - Stacked cards, fade+slide-in on scroll
+            MOBILE - Card-by-card carousel with snap scroll
         -------------------------------------------------- */}
         {isMobile && (
-          <div className="flex flex-col gap-4">
-            {services.map((service, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.07,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="relative flex flex-col overflow-hidden rounded-[2.2rem] min-h-[240px] cursor-pointer"
-              >
-                <div
-                  className="absolute inset-0 bg-cover bg-center scale-105"
-                  style={{ backgroundImage: `url(${service.image})` }}
-                />
-                <div className={`absolute inset-0 bg-gradient-to-t ${service.gradient} to-black/10`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute inset-0 opacity-[0.1] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
+          <div className="relative -mx-6">
+            {/* Scroll container with snap points */}
+            <div 
+              className="overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
+              style={{ scrollPaddingLeft: '24px' }}
+            >
+              <div className="flex gap-6 w-max">
+                {services.map((service, idx) => (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, x: 32 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{
+                      duration: 0.6,
+                      delay: idx * 0.07,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="relative flex flex-col overflow-hidden rounded-[2rem] h-[380px] flex-shrink-0 snap-center snap-always"
+                    style={{ width: 'calc(100vw - 48px)' }}
+                  >
+                    <div
+                      className="absolute inset-0 bg-cover bg-center scale-105"
+                      style={{ backgroundImage: `url(${service.image})` }}
+                    />
+                    <div className={`absolute inset-0 bg-gradient-to-t ${service.gradient} to-black/10`} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                    <div className="absolute inset-0 opacity-[0.1] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
 
-                <div className="relative z-10 flex flex-col h-full p-7 justify-end">
-                  <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-xl mb-4">
-                    <service.icon size={22} strokeWidth={2.5} className="text-black" />
-                  </div>
-                  <h3 className="font-black tracking-tighter text-white text-2xl mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-300 text-sm leading-relaxed max-w-sm">
-                    {service.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                    <div className="relative z-10 flex flex-col h-full p-7 justify-end">
+                      <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-xl mb-5">
+                        <service.icon size={28} strokeWidth={2.5} className="text-black" />
+                      </div>
+                      <h3 className="font-black tracking-tighter text-white text-3xl mb-4 leading-tight">
+                        {service.title}
+                      </h3>
+                      <p className="text-gray-300 text-base leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Active pagination dots */}
+            <div className="flex justify-center gap-2 mt-6">
+              {services.map((_, idx) => (
+                <div 
+                  key={idx} 
+                  className="w-2 h-2 rounded-full bg-white/30 transition-all"
+                />
+              ))}
+            </div>
           </div>
         )}
 

@@ -19,7 +19,19 @@ import { useLanguage } from "@/context/LanguageContext";
 import { createReservation } from "@/lib/api/reservations";
 import { useToast } from "@/hooks/use-toast";
 
-export default function MeetingModal({ buttonText = "Parlons-en", variant = "default" }: { buttonText?: string, variant?: "default" | "outline" | "secondary" | "ghost" | "link" }) {
+export default function MeetingModal({ 
+  buttonText = "Parlons-en", 
+  variant = "default",
+  className,
+  icon,
+  fullWidth = false
+}: { 
+  buttonText?: string;
+  variant?: "default" | "outline" | "secondary" | "ghost" | "link";
+  className?: string;
+  icon?: React.ReactNode;
+  fullWidth?: boolean;
+}) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   const [meetingType, setMeetingType] = useState<"google_meet" | "physical">("google_meet");
@@ -93,8 +105,9 @@ export default function MeetingModal({ buttonText = "Parlons-en", variant = "def
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger className="relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-200 h-11 rounded-full shadow-xl font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300">
-        <span className="relative z-10 flex items-center justify-center">
+      <DialogTrigger className={className || `relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-200 h-11 rounded-full shadow-xl font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300 ${fullWidth ? 'w-full' : ''}`}>
+        <span className="relative z-10 flex items-center justify-center gap-2">
+          {icon}
           {/* Default Text (disappears up on hover) */}
           <span className="absolute transition-all duration-300 group-hover:-translate-y-4 group-hover:opacity-0">
             {buttonText}

@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import ScrollToTop from "@/components/ScrollToTop";
 
 export default function PublicLayout({
   children,
@@ -17,6 +18,7 @@ export default function PublicLayout({
       </main>
       <Footer />
       <WhatsAppButton />
+      <ScrollToTop />
     </>
   );
 }

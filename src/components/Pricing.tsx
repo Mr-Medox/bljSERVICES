@@ -632,11 +632,11 @@ export default function Pricing() {
   });
 
   return (
-    <section id="pricing" className="py-24 sm:py-32 bg-neutral-950 text-white relative border-t border-white/5 overflow-hidden scroll-mt-20">
+    <section id="pricing" className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative border-t border-white/5 overflow-hidden scroll-mt-20">
       {/* Ambient */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] rounded-full bg-white/[0.025] blur-[120px] pointer-events-none" />
 
-      <div className="container px-6 max-w-7xl mx-auto space-y-14 relative z-10">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-10 md:space-y-14 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -649,12 +649,12 @@ export default function Pricing() {
           <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase">
             {t('nav.pricing')}
           </span>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-tight">
               {t('pricing.title')} <br className="hidden md:block"/>
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-600">{t('pricing.titleAccent')}</span>
             </h2>
-            <p className="text-gray-400 text-base max-w-sm leading-relaxed">
+            <p className="text-gray-400 text-sm md:text-base max-w-sm leading-relaxed">
               {t('pricing.desc')}
             </p>
           </div>
@@ -669,45 +669,45 @@ export default function Pricing() {
         >
           <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 rounded-[2rem] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000" />
           
-          <div className="relative bg-neutral-900/50 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden">
+          <div className="relative bg-neutral-900/50 backdrop-blur-2xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 md:p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 overflow-hidden">
             {/* Background Accents */}
             <div className="absolute top-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
             <div className="absolute bottom-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-[80px] translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
-            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 z-10 text-center md:text-left">
+            <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-8 z-10 text-center md:text-left">
               <div className="relative">
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(245,158,11,0.3)] rotate-3 group-hover:rotate-0 transition-transform duration-500 bg-neutral-800 border border-white/10">
+                <div className="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(245,158,11,0.3)] rotate-3 group-hover:rotate-0 transition-transform duration-500 bg-neutral-800 border border-white/10">
                   <img src="/premium_promo_icon.png" alt="Premium Promo Icon" className="w-full h-full object-cover" />
                 </div>
-                <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white flex items-center justify-center animate-bounce">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <div className="absolute -top-1 -right-1 md:-top-2 md:-right-2 w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center animate-bounce">
+                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-amber-500" />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center justify-center md:justify-start gap-3">
-                  <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-black uppercase tracking-[0.2em]">
+              <div className="space-y-1.5 md:space-y-2">
+                <div className="flex items-center justify-center md:justify-start gap-2 md:gap-3 flex-wrap">
+                  <span className="px-2.5 md:px-3 py-0.5 md:py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[9px] md:text-[10px] font-black uppercase tracking-[0.15em] md:tracking-[0.2em]">
                     {lang === 'fr' ? "Offre Limitée" : "Limited Offer"}
                   </span>
-                  <div className="flex items-center gap-1.5 text-gray-500 text-[10px] font-bold uppercase tracking-widest">
-                    <Clock size={12} />
+                  <div className="flex items-center gap-1 md:gap-1.5 text-gray-500 text-[9px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest">
+                    <Clock size={10} className="md:w-3 md:h-3" />
                     <span>Expire bientôt</span>
                   </div>
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-black text-white tracking-tight leading-tight">
                   {bannerContent.message}
                   <span 
-                    className="ml-2"
+                    className="ml-1.5 md:ml-2 block sm:inline mt-1 sm:mt-0"
                     style={{ color: bannerContent.styling.highlightColor }}
                   >
                     {bannerContent.highlight}
                   </span>
                 </h3>
-                <p className="text-gray-400 text-sm md:text-base max-w-xl leading-relaxed">
+                <p className="text-gray-400 text-xs md:text-sm lg:text-base max-w-xl leading-relaxed">
                   {lang === 'fr' 
                     ? "Profitez de nos tarifs promotionnels exceptionnels pour digitaliser votre business avant le" 
                     : "Take advantage of our exceptional promotional rates to digitize your business before"} 
-                  <strong className="text-white ml-1.5 font-bold underline decoration-amber-500/50 underline-offset-4">
+                  <strong className="text-white ml-1 md:ml-1.5 font-bold underline decoration-amber-500/50 underline-offset-2 md:underline-offset-4">
                     {format(new Date(bannerContent.endDate), 'dd/MM/yyyy')}
                   </strong>.
                 </p>
@@ -715,42 +715,46 @@ export default function Pricing() {
             </div>
 
             <div className="z-10 w-full md:w-auto">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-center gap-4 group/timer transition-colors hover:bg-white/10">
+              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 flex items-center justify-center gap-3 md:gap-4 group/timer transition-colors hover:bg-white/10">
                 <div className="text-center">
-                  <span className="block text-2xl font-black text-white tabular-nums">
+                  <span className="block text-xl md:text-2xl font-black text-white tabular-nums">
                     {format(new Date(bannerContent.endDate), 'dd')}
                   </span>
-                  <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+                  <span className="text-[9px] md:text-[10px] text-gray-500 font-bold uppercase tracking-widest">
                     {format(new Date(bannerContent.endDate), 'MMM')}
                   </span>
                 </div>
-                <div className="h-8 w-px bg-white/10" />
+                <div className="h-6 md:h-8 w-px bg-white/10" />
                 <div className="text-center">
-                  <span className="block text-2xl font-black text-white tabular-nums">
+                  <span className="block text-xl md:text-2xl font-black text-white tabular-nums">
                     {format(new Date(bannerContent.endDate), 'yyyy')}
                   </span>
-                  <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Date limite</span>
+                  <span className="text-[9px] md:text-[10px] text-gray-500 font-bold uppercase tracking-widest">Date limite</span>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Filter tabs */}
-        <div className="flex flex-wrap gap-2">
-          {serviceCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveFilter(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
-                activeFilter === cat.id
-                  ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] scale-105"
-                  : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Filter tabs - Horizontal scroll on mobile */}
+        <div className="relative -mx-6 md:mx-0">
+          <div className="overflow-x-auto scrollbar-hide px-6 md:px-0">
+            <div className="flex md:flex-wrap gap-2 w-max md:w-auto">
+              {serviceCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveFilter(cat.id)}
+                  className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap ${
+                    activeFilter === cat.id
+                      ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] scale-105"
+                      : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Dynamic Pricing Content */}
@@ -814,13 +818,15 @@ export default function Pricing() {
                     <div className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
                   </div>
 
-                  <div className={`grid gap-6 lg:gap-8 ${
-                    service.plans.length === 1 
+                  <div className={`
+                    hidden md:grid gap-6 lg:gap-8 
+                    ${service.plans.length === 1 
                       ? 'grid-cols-1 max-w-md mx-auto' 
                       : service.plans.length === 2 
                         ? 'grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto' 
                         : 'grid-cols-1 md:grid-cols-3'
-                  }`}>
+                    }
+                  `}>
                     {service.plans.map((plan: any, pIndex: number) => (
                       <div 
                         key={plan.name}
@@ -896,6 +902,103 @@ export default function Pricing() {
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  {/* Mobile: Card-by-card carousel with snap scroll */}
+                  <div className="md:hidden -mx-6">
+                    <div 
+                      className="overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
+                      style={{ scrollPaddingLeft: '24px' }}
+                    >
+                      <div className="flex gap-6 w-max">
+                        {service.plans.map((plan: any, pIndex: number) => (
+                          <div 
+                            key={plan.name}
+                            className={`relative rounded-3xl p-7 flex flex-col flex-shrink-0 border snap-center snap-always ${
+                              plan.isPromo 
+                                ? "bg-gradient-to-b from-amber-500/10 to-neutral-900 border-amber-500/40 shadow-[0_0_40px_rgba(245,158,11,0.1)]" 
+                                : "bg-neutral-900 border-white/10"
+                            }`}
+                            style={{ width: 'calc(100vw - 48px)', minHeight: '520px' }}
+                          >
+                            {plan.isPromo && (
+                              <div className="absolute top-0 right-6 -translate-y-1/2 bg-gradient-to-r from-amber-400 to-orange-500 text-black text-[10px] font-black uppercase tracking-wider py-1.5 px-3 rounded-full shadow-lg flex items-center gap-1">
+                                <Clock size={10} />
+                                <span>Jusqu'au 15/04</span>
+                              </div>
+                            )}
+
+                            <div className="mb-5 mt-2">
+                              <h4 className={`text-xl font-black mb-2 ${plan.isPromo ? "text-amber-400" : plan.name === "Pack Plus" ? "text-blue-400" : "text-white"}`}>
+                                {plan.name}
+                              </h4>
+                              <p className="text-sm text-gray-400 min-h-[40px]">
+                                {plan.target}
+                              </p>
+                            </div>
+
+                            <div className="mb-6">
+                              <div className="flex items-end gap-1.5 mb-1">
+                                {plan.prefix && (
+                                  <span className="text-sm font-medium text-gray-500 mb-2 mr-1">{plan.prefix}</span>
+                                )}
+                                {isNaN(Number(plan.price.replace(/\s/g, ''))) ? (
+                                  <span className="text-3xl font-black text-white">{plan.price}</span>
+                                ) : (
+                                  <>
+                                    <span className="text-4xl font-black text-white">{plan.price}</span>
+                                    <span className="text-base text-gray-500 font-medium pb-1">DH</span>
+                                  </>
+                                )}
+                              </div>
+                              {plan.isPromo && plan.originalPrice && plan.promoPrice && (
+                                <div className="text-sm text-gray-500 line-through">
+                                  {plan.originalPrice} DH
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="flex-1">
+                              <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-4">
+                                {lang === 'fr' ? "Inclus:" : "Included:"}
+                              </p>
+                              <ul className="space-y-3">
+                                {plan.features.map((feature: string, fIdx: number) => (
+                                  <li key={fIdx} className="flex items-start gap-2.5">
+                                    <div className={`mt-0.5 rounded-full p-0.5 min-w-fit flex-shrink-0 ${plan.isPromo ? "bg-amber-500/20 text-amber-400" : "bg-white/10 text-white"}`}>
+                                      <Check size={13} strokeWidth={3} />
+                                    </div>
+                                    <span className="text-sm text-gray-300 leading-snug">{feature}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="mt-7 pt-6 border-t border-white/5">
+                              <button className={`w-full py-3.5 rounded-xl text-sm font-bold transition-all active:scale-95 ${
+                                plan.isPromo 
+                                  ? "bg-amber-500 active:bg-amber-400 text-black shadow-[0_0_20px_rgba(245,158,11,0.3)]" 
+                                  : plan.name === "Pack Plus"
+                                    ? "bg-white active:bg-gray-200 text-black"
+                                    : "bg-white/10 active:bg-white/20 text-white"
+                              }`}>
+                                {lang === 'fr' ? "Choisir" : "Choose"}
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Active pagination dots */}
+                    <div className="flex justify-center gap-2 mt-6">
+                      {service.plans.map((_: any, idx: number) => (
+                        <div 
+                          key={idx} 
+                          className="w-2 h-2 rounded-full bg-white/30 transition-all"
+                        />
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               ))

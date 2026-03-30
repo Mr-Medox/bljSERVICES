@@ -53,9 +53,9 @@ export default function Contact() {
     }
   };
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-neutral-950 text-white relative">
-      <div className="container px-6 max-w-7xl mx-auto space-y-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section id="contact" className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative scroll-mt-20">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-12 md:space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
           {/* Left Text */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -64,15 +64,15 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
             className="space-y-6 max-w-xl"
           >
-            <span className="text-gray-400 font-medium tracking-widest uppercase text-sm">{t('contact.title')}</span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">{t('contact.titleAccent')}</h2>
-            <p className="text-gray-400 text-lg leading-relaxed">
+            <span className="text-gray-400 font-medium tracking-widest uppercase text-xs md:text-sm">{t('contact.title')}</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">{t('contact.titleAccent')}</h2>
+            <p className="text-gray-400 text-base md:text-lg leading-relaxed">
               {t('contact.desc')}
             </p>
             
-            <div className="pt-8 space-y-4">
-              <h3 className="text-xl font-semibold mb-4 text-white">{language === 'fr' ? 'Réservation directe' : 'Direct Booking'}</h3>
-              <p className="text-sm text-gray-400 mb-6">{language === 'fr' ? 'Préférez-vous parler face à face ou sur Google Meet ? Accédez directement à notre calendrier.' : 'Prefer speaking face-to-face or on Google Meet? Jump directly to our scheduling calendar.'}</p>
+            <div className="pt-6 md:pt-8 space-y-4">
+              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-white">{language === 'fr' ? 'Réservation directe' : 'Direct Booking'}</h3>
+              <p className="text-xs md:text-sm text-gray-400 mb-4 md:mb-6">{language === 'fr' ? 'Préférez-vous parler face à face ou sur Google Meet ? Accédez directement à notre calendrier.' : 'Prefer speaking face-to-face or on Google Meet? Jump directly to our scheduling calendar.'}</p>
               <MeetingModal buttonText={t('nav.talk')} variant="outline" />
             </div>
           </motion.div>
@@ -83,19 +83,20 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="bg-black border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden"
+            className="bg-black border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12 shadow-2xl relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-[80px]" />
-            <h3 className="text-2xl font-bold mb-8 text-white relative z-10">{language === 'fr' ? 'Envoyez-nous un message' : 'Send us a message'}</h3>
+            <div className="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-white/5 rounded-full blur-[80px]" />
+            <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-white relative z-10">{language === 'fr' ? 'Envoyez-nous un message' : 'Send us a message'}</h3>
             
-            <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <form className="space-y-5 md:space-y-6 relative z-10" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
                 <div className="space-y-2">
                   <Input 
                     name="firstName" 
                     placeholder={language === 'fr' ? 'Prénom' : 'First Name'} 
                     required 
-                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                    autoComplete="given-name"
+                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-5 md:py-6 text-base" 
                   />
                 </div>
                 <div className="space-y-2">
@@ -103,26 +104,31 @@ export default function Contact() {
                     name="lastName" 
                     placeholder={language === 'fr' ? 'Nom' : 'Last Name'} 
                     required 
-                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                    autoComplete="family-name"
+                    className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-5 md:py-6 text-base" 
                   />
                 </div>
               </div>
               <div className="space-y-2">
                 <Input 
                   name="email" 
-                  type="email" 
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder={language === 'fr' ? 'Adresse Email' : 'Email Address'} 
                   required 
-                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-5 md:py-6 text-base" 
                 />
               </div>
               <div className="space-y-2">
                 <Input 
                   name="phone" 
-                  type="tel" 
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder={language === 'fr' ? 'Téléphone' : 'Phone Number'} 
                   required 
-                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-6" 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 rounded-xl px-4 py-5 md:py-6 text-base" 
                 />
               </div>
               <div className="space-y-2">
@@ -130,14 +136,14 @@ export default function Contact() {
                   name="message" 
                   placeholder={language === 'fr' ? 'Parlez-nous de votre projet' : 'Tell us about your project'} 
                   required 
-                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 min-h-[140px] rounded-xl px-4 py-4" 
+                  className="bg-white/5 border-white/10 text-white focus-visible:ring-1 focus-visible:ring-white/30 min-h-[120px] md:min-h-[140px] rounded-xl px-4 py-4 text-base" 
                 />
               </div>
               <Button 
                 type="submit" 
                 size="lg" 
                 disabled={isSubmitting}
-                className="w-full rounded-xl bg-white text-black hover:bg-gray-200 font-semibold py-6 text-base tracking-wide transition-transform hover:scale-[1.02] active:scale-[0.98] duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-xl bg-white text-black hover:bg-gray-200 font-semibold py-5 md:py-6 text-sm md:text-base tracking-wide transition-transform hover:scale-[1.02] active:scale-[0.98] duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 {isSubmitting 

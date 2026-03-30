@@ -15,6 +15,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const translations: Record<Language, any> = {
   fr: {
     nav: {
+      home: "Accueil",
       services: "Services",
       portfolio: "Portfolio",
       about: "À Propos",
@@ -147,6 +148,7 @@ export const translations: Record<Language, any> = {
   },
   en: {
     nav: {
+      home: "Home",
       services: "Services",
       portfolio: "Portfolio",
       about: "About",

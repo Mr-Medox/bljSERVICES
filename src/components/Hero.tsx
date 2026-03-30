@@ -15,7 +15,7 @@ export default function Hero() {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <section className="relative min-h-[100vh] flex items-center justify-center pt-32 pb-20 overflow-hidden bg-black selection:bg-white/20">
+    <section className="relative min-h-[100vh] flex items-center justify-center pt-24 md:pt-32 pb-8 md:pb-20 overflow-hidden bg-black selection:bg-white/20">
       {/* Dynamic Background Noise / Gradient */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_#222_0%,_transparent_50%)]" />
@@ -23,41 +23,44 @@ export default function Hero() {
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] mix-blend-screen mix-blend-screen" />
       </div>
 
-      <div className="container relative z-10 px-4 sm:px-6 max-w-7xl">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 mt-8 lg:mt-0">
+      <div className="container relative z-10 px-4 sm:px-6 max-w-7xl w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-12 lg:gap-8 h-full mt-8 md:mt-0">
           
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left mt-4 lg:mt-8"
+            className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left"
           >
-            <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white flex flex-col">
+            {/* Title - Always visible */}
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white flex flex-col leading-tight">
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
                 {t('hero.title').split(',')[0]}
               </span>
               {t('hero.title').split(',')[1] && <span>{t('hero.title').split(',')[1]}</span>}
-              <span className="block italic font-light text-gray-400 mt-3 lg:mt-5 text-3xl sm:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
+              <span className="block italic font-light text-gray-400 mt-2 md:mt-3 lg:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
             </h1>
 
-            <p className="text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-base sm:text-lg lg:text-xl">
+            {/* Description - Hidden on mobile */}
+            <p className="hidden md:block text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-sm sm:text-base md:text-lg lg:text-xl">
               {t('hero.description')}
             </p>
 
+            {/* Desktop CTAs - Hidden on mobile */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 !mt-4 lg:!mt-6"
+              className="hidden md:flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 !mt-4 lg:!mt-6"
             >
               <a
                 href="#services"
-                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-12 px-8 sm:px-10 text-sm font-bold bg-white text-black hover:bg-gray-200 transition-all hover:scale-105"
+                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-11 md:h-12 px-6 sm:px-8 md:px-10 text-sm font-bold bg-white text-black hover:bg-gray-200 transition-all hover:scale-105 active:scale-95"
               >
                 {t('hero.cta_explorer')}
               </a>
-              <div className="w-full sm:w-auto scale-100 sm:scale-100 relative z-50">
+              <div className="w-full sm:w-auto relative z-50">
                 <MeetingModal buttonText={t('hero.cta_talk')} variant="outline" />
               </div>
             </motion.div>
@@ -68,10 +71,10 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[40%] relative flex justify-center items-center min-h-[380px] md:h-[460px]"
+            className="w-full lg:w-[40%] relative flex justify-center items-center min-h-[360px] md:min-h-[380px] lg:h-[460px]"
           >
             <div 
-              className="relative w-full max-w-[320px] sm:max-w-[380px] h-[380px] sm:h-[450px] cursor-pointer group"
+              className="relative w-full max-w-[320px] sm:max-w-[320px] md:max-w-[380px] h-[360px] sm:h-[380px] md:h-[450px] cursor-pointer group"
               style={{ perspective: 1200 }}
               onMouseEnter={() => setIsFlipped(true)}
               onMouseLeave={() => setIsFlipped(false)}
@@ -189,11 +192,26 @@ export default function Hero() {
             </div>
           </motion.div>
 
+          {/* Mobile CTA - Below image, only visible on mobile */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+            className="md:hidden w-full px-4"
+          >
+            <a
+              href="#services"
+              className="flex items-center justify-center w-full rounded-2xl h-12 text-sm font-bold bg-white text-black shadow-xl transition-all active:scale-95"
+            >
+              {t('hero.cta_explorer')}
+            </a>
+          </motion.div>
+
         </div>
       </div>
 
-      {/* Scrolling Text Marquee */}
-      <div className="absolute bottom-0 w-full overflow-hidden border-y border-white/5 py-4 bg-black/50 backdrop-blur-sm z-20">
+      {/* Scrolling Text Marquee - Hidden on mobile */}
+      <div className="hidden md:block absolute bottom-0 w-full overflow-hidden border-y border-white/5 py-4 bg-black/50 backdrop-blur-sm z-20">
         <motion.div
           animate={{ x: [0, -1035] }}
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}

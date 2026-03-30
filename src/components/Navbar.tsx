@@ -55,21 +55,21 @@ export default function Navbar() {
               animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
               exit={{ y: -10, opacity: 0, filter: "blur(2px)", transition: { duration: 0.2, ease: "easeInOut" } }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="container mx-auto px-4 py-2.5 flex items-center justify-center relative"
+              className="container mx-auto px-4 py-2 md:py-2.5 flex items-center justify-center relative"
             >
-              <div className="flex items-center gap-3 text-center">
+              <div className="flex items-center gap-2 md:gap-3 text-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse hidden md:block" />
-                <span className="text-gray-400 text-[10px] md:text-[11px] font-medium tracking-[0.15em] uppercase flex items-center flex-wrap justify-center">
+                <span className="text-gray-400 text-[9px] md:text-[11px] font-medium tracking-[0.12em] md:tracking-[0.15em] uppercase flex items-center flex-wrap justify-center">
                   <span 
                     className="glitch-pro inline-block"
                     data-text={language === 'fr' 
-                      ? "Offre Limitée : Jusqu'à -40% sur nos Packs Normal avant le " 
-                      : "Limited Offer : Up to -40% on our Normal Packs before "
+                      ? "Offre : -40% Packs Normal avant le " 
+                      : "Offer : -40% Normal Packs before "
                     }
                   >
                     {language === 'fr' 
-                      ? "Offre Limitée : Jusqu'à -40% sur nos Packs Normal avant le " 
-                      : "Limited Offer : Up to -40% on our Normal Packs before "
+                      ? "Offre : -40% Packs Normal avant le " 
+                      : "Offer : -40% Normal Packs before "
                     }
                   </span>
                   <strong className="text-white font-bold ml-1">15/04/2026</strong>
@@ -86,10 +86,10 @@ export default function Navbar() {
 
               <button 
                 onClick={() => setIsBannerVisible(false)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
+                className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
                 aria-label="Close banner"
               >
-                <X size={14} />
+                <X size={12} className="md:w-[14px] md:h-[14px]" />
               </button>
             </motion.div>
           </motion.div>
@@ -103,9 +103,9 @@ export default function Navbar() {
             : "bg-transparent py-4"
         }`}
       >
-      <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
+      <div className="container mx-auto px-4 md:px-6 max-w-7xl flex items-center justify-between">
         <Link href="/" className="relative z-50">
-          <Image src="/logo.png" alt="BLJ Services Logo" width={350} height={80} className="object-contain h-14 md:h-20 w-auto pl-2" priority />
+          <Image src="/logo.png" alt="BLJ Services Logo" width={350} height={80} className="object-contain h-[58px] md:h-14 lg:h-20 w-auto pl-1 md:pl-2" priority />
         </Link>
 
         {/* Desktop Nav */}
@@ -155,53 +155,114 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden relative z-50 text-white p-2"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-
-        {/* Mobile Menu Overlay */}
-        <div
-          className={`fixed inset-0 bg-black z-40 flex flex-col items-center justify-center transition-all duration-500 ease-[0.16,1,0.3,1] ${
-            mobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-          }`}
-        >
-          <ul className="flex flex-col items-center gap-8 mb-12">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className="text-4xl font-black text-white hover:text-gray-400 transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col items-center gap-8">
-            <div className="flex items-center gap-4 p-1.5 bg-white/5 rounded-full border border-white/10">
-              <button 
-                onClick={() => setLanguage('fr')}
-                className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all ${language === 'fr' ? 'bg-white text-black' : 'text-gray-400 hover:text-white'}`}
-              >
-                FR
-              </button>
-              <button 
-                onClick={() => setLanguage('en')}
-                className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all ${language === 'en' ? 'bg-white text-black' : 'text-gray-400 hover:text-white'}`}
-              >
-                EN
-              </button>
-            </div>
-            <MeetingModal buttonText={t('nav.talk')} />
-          </div>
+        {/* Mobile - Hamburger */}
+        <div className="md:hidden flex items-center gap-3 relative z-50">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-white active:bg-white/10 transition-all"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
     </nav>
+
+      {/* Mobile Dropdown Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-[95]"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+
+            {/* Dropdown Menu Panel */}
+            <motion.div
+              initial={{ y: "-100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-100%", opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="md:hidden fixed left-0 right-0 top-[72px] z-[96] max-h-[80vh] overflow-y-auto"
+            >
+              <div className="container mx-auto px-4">
+                <div className="bg-neutral-950 border border-white/10 rounded-b-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden">
+                  <div className="p-6 space-y-6">
+                    {/* Main Navigation Links */}
+                    <nav className="space-y-2">
+                      {navLinks.map((link, idx) => (
+                        <motion.div
+                          key={link.name}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3, delay: idx * 0.05 }}
+                        >
+                          <Link
+                            href={link.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center justify-between px-5 py-4 rounded-2xl text-white active:bg-white/10 transition-all group"
+                          >
+                            <span className="text-lg font-bold tracking-tight">{link.name}</span>
+                            <ArrowRight 
+                              size={20} 
+                              className="text-gray-500 group-active:text-white group-active:translate-x-1 transition-all" 
+                            />
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </nav>
+
+                    {/* Bottom Section */}
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.3 }}
+                      className="space-y-3 pt-4 border-t border-white/10"
+                    >
+                      {/* Language Switcher - Unified Design */}
+                      <div className="w-full h-12 bg-neutral-900/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden flex items-center p-1">
+                        <button
+                          onClick={() => setLanguage('fr')}
+                          className={`flex-1 h-full rounded-xl text-sm font-bold transition-all duration-300 ${
+                            language === 'fr'
+                              ? 'bg-white/10 text-white shadow-lg'
+                              : 'text-gray-400 hover:text-white'
+                          }`}
+                        >
+                          Français
+                        </button>
+                        <div className="w-px h-6 bg-white/10" />
+                        <button
+                          onClick={() => setLanguage('en')}
+                          className={`flex-1 h-full rounded-xl text-sm font-bold transition-all duration-300 ${
+                            language === 'en'
+                              ? 'bg-white/10 text-white shadow-lg'
+                              : 'text-gray-400 hover:text-white'
+                          }`}
+                        >
+                          English
+                        </button>
+                      </div>
+
+                      {/* CTA Button - Unified Design */}
+                      <MeetingModal 
+                        buttonText={t('nav.talk')} 
+                        className="w-full h-12 relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black rounded-2xl shadow-xl font-black transition-all hover:scale-[1.02] active:scale-[0.98] duration-300"
+                        fullWidth 
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
