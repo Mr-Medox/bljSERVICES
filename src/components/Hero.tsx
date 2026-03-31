@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import MeetingModal from "./MeetingModal";
 import { 
@@ -13,6 +13,15 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function Hero() {
   const { t } = useLanguage();
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile viewport
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center pt-24 md:pt-32 pb-8 md:pb-20 overflow-hidden bg-black selection:bg-white/20">
@@ -76,9 +85,9 @@ export default function Hero() {
             <div 
               className="relative w-full max-w-[320px] sm:max-w-[320px] md:max-w-[380px] h-[360px] sm:h-[380px] md:h-[450px] cursor-pointer group"
               style={{ perspective: 1200 }}
-              onMouseEnter={() => setIsFlipped(true)}
-              onMouseLeave={() => setIsFlipped(false)}
-              onClick={() => setIsFlipped(!isFlipped)}
+              onMouseEnter={!isMobile ? () => setIsFlipped(true) : undefined}
+              onMouseLeave={!isMobile ? () => setIsFlipped(false) : undefined}
+              onClick={isMobile ? () => setIsFlipped(!isFlipped) : undefined}
             >
               <motion.div 
                 className="w-full h-full relative"

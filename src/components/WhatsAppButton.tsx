@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function WhatsAppButton() {
   const [showButton, setShowButton] = useState(false);
-  const phoneNumber = ""; // Remplacez par votre numéro WhatsApp, ex: +33600000000
+  const phoneNumber = "212663342036"; // Morocco WhatsApp number
   const message = "Bonjour BLJ Services, je souhaite avoir plus d'informations.";
 
   useEffect(() => {
