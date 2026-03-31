@@ -9,6 +9,7 @@ export default function Services() {
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
 
   const services = [
     {
@@ -56,6 +57,25 @@ export default function Services() {
     return () => window.removeEventListener("resize", check);
   }, []);
 
+  // Track active card on scroll for pagination dots
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const handleScroll = (e: Event) => {
+      const container = e.target as HTMLElement;
+      const cardWidth = container.scrollWidth / services.length;
+      const scrollPosition = container.scrollLeft;
+      const index = Math.round(scrollPosition / cardWidth);
+      setActiveCardIndex(Math.min(Math.max(0, index), services.length - 1));
+    };
+
+    const scrollContainer = document.querySelector('.services-scroll-container');
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll, { passive: true });
+      return () => scrollContainer.removeEventListener('scroll', handleScroll);
+    }
+  }, [isMobile, services.length]);
+
   if (!mounted) return null;
 
   return (
@@ -76,7 +96,7 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row justify-between items-end gap-8"
+          className="flex flex-col gap-8"
         >
           <div className="space-y-3 md:space-y-4 max-w-2xl">
             <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-2">
@@ -158,12 +178,18 @@ export default function Services() {
         -------------------------------------------------- */}
         {isMobile && (
           <div className="relative -mx-6">
+            {/* Left fade edge indicator */}
+            <div className="absolute left-0 top-0 bottom-12 w-8 bg-gradient-to-r from-neutral-950 to-transparent z-10 pointer-events-none" />
+            
+            {/* Right fade edge indicator */}
+            <div className="absolute right-0 top-0 bottom-12 w-8 bg-gradient-to-l from-neutral-950 to-transparent z-10 pointer-events-none" />
+
             {/* Scroll container with snap points */}
             <div 
-              className="overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
+              className="services-scroll-container overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
               style={{ scrollPaddingLeft: '24px' }}
             >
-              <div className="flex gap-6 w-max">
+              <div className="flex gap-4 w-max">
                 {services.map((service, idx) => (
                   <motion.div
                     key={idx}
@@ -175,8 +201,9 @@ export default function Services() {
                       delay: idx * 0.07,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="relative flex flex-col overflow-hidden rounded-[2rem] h-[380px] flex-shrink-0 snap-center snap-always"
-                    style={{ width: 'calc(100vw - 48px)' }}
+                    whileTap={{ scale: 0.98 }}
+                    className="relative flex flex-col overflow-hidden rounded-[2rem] h-[380px] flex-shrink-0 snap-center snap-always active:scale-[0.98] transition-transform"
+                    style={{ width: '85vw', maxWidth: '380px' }}
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center scale-105"
@@ -207,7 +234,11 @@ export default function Services() {
               {services.map((_, idx) => (
                 <div 
                   key={idx} 
-                  className="w-2 h-2 rounded-full bg-white/30 transition-all"
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === activeCardIndex 
+                      ? 'w-8 bg-white' 
+                      : 'w-2 bg-white/30'
+                  }`}
                 />
               ))}
             </div>
