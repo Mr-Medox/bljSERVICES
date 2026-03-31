@@ -54,7 +54,6 @@ export async function updateMessage(id: string, data: Partial<Message>): Promise
   
   if (data.status !== undefined) backendData.status = data.status;
   if (data.priority !== undefined) backendData.priority = data.priority;
-  if (data.adminNotes !== undefined) backendData.admin_notes = data.adminNotes;
   
   const response = await authApiClient.put(`/messages/${id}`, backendData);
   return transformMessage(response.data.data);

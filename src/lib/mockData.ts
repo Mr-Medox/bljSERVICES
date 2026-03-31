@@ -651,6 +651,9 @@ export const mockPacks: Pack[] = [
       {
         name: 'Pack Normal',
         price: '1799',
+        originalPrice: '1799',
+        promoPrice: '',
+        discountPercentage: '',
         isPromo: false,
         target: {
           fr: 'Petites entreprises, artisans, indépendants',

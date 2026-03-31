@@ -88,6 +88,9 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
       {
         name: `Pack ${plans.length + 1}`,
         price: "0",
+        originalPrice: "0",
+        promoPrice: "",
+        discountPercentage: "",
         isPromo: false,
         target: { en: "", fr: "" },
         features: { en: [], fr: [] },
