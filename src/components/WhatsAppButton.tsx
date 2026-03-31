@@ -1,17 +1,52 @@
-import React from "react";
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function WhatsAppButton() {
+  const [showButton, setShowButton] = useState(false);
   const phoneNumber = ""; // Remplacez par votre numéro WhatsApp, ex: +33600000000
   const message = "Bonjour BLJ Services, je souhaite avoir plus d'informations.";
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroHeight = window.innerHeight; // 100vh
+      const scrollPosition = window.scrollY;
+      
+      // Show button after scrolling past 50% of hero section on mobile/tablet
+      // Always show on desktop (md breakpoint)
+      const isMobile = window.innerWidth < 768;
+      if (isMobile) {
+        setShowButton(scrollPosition > heroHeight * 0.5);
+      } else {
+        setShowButton(true);
+      }
+    };
+
+    handleScroll(); // Check initial position
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
+
   return (
-    <a
-      href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group fixed bottom-24 md:bottom-6 right-4 md:right-6 z-50 flex h-12 w-12 md:h-14 md:w-14 items-center rounded-full bg-black text-white transition-all duration-500 overflow-hidden hover:w-[150px] hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
-      aria-label="Contactez-nous sur WhatsApp"
-    >
+    <AnimatePresence>
+      {showButton && (
+        <motion.a
+          initial={{ opacity: 0, y: 20, scale: 0.8 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.8 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group fixed bottom-16 sm:bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex h-12 w-12 md:h-14 md:w-14 items-center rounded-full bg-black text-white transition-all duration-500 overflow-hidden hover:w-[150px] hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
+          aria-label="Contactez-nous sur WhatsApp"
+        >
       {/* Effet Néon Tournant (Spinning Gradient) - Visible en continu */}
       <div 
         className="absolute left-1/2 top-1/2 h-[400%] w-[400%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] opacity-60 transition-opacity duration-500 group-hover:opacity-100"
@@ -37,6 +72,8 @@ export default function WhatsAppButton() {
           Discutons
         </span>
       </div>
-    </a>
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 }
