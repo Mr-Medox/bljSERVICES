@@ -101,47 +101,151 @@ export default function ProjectFormModal({
           <div className="w-[60%] overflow-y-auto p-6 space-y-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Deployment Type Selector */}
-              <div className="p-4 bg-neutral-800 rounded-xl border border-white/10">
-                <Label className="text-white text-sm font-semibold mb-3 block">
-                  🚀 Project Deployment Type <span className="text-red-400">*</span>
-                </Label>
-                <div className="space-y-3">
-                  <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-white/10 hover:border-white/30 cursor-pointer transition-colors">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <Label className="text-white text-sm font-semibold">
+                    Project Deployment Type
+                  </Label>
+                  <span className="px-2 py-0.5 text-xs font-medium bg-red-500/10 text-red-400 rounded">
+                    Required
+                  </span>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Offline Option */}
+                  <label
+                    className={`relative flex flex-col p-5 rounded-xl cursor-pointer transition-all duration-200 ${
+                      formData.deployment_type === "offline"
+                        ? "border-2 border-blue-500 bg-blue-500/5 ring-2 ring-blue-500/20"
+                        : "border border-white/10 hover:border-white/30 hover:bg-white/5"
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="deployment_type"
                       value="offline"
                       checked={formData.deployment_type === "offline"}
-                      onChange={(e) =>
+                      onChange={() =>
                         setFormData({ ...formData, deployment_type: "offline" })
                       }
-                      className="mt-1 w-4 h-4"
+                      className="sr-only"
                     />
+                    
+                    {/* Icon */}
+                    <div className="mb-3">
+                      <svg
+                        className={`w-6 h-6 ${
+                          formData.deployment_type === "offline"
+                            ? "text-blue-400"
+                            : "text-gray-400"
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
+                        />
+                      </svg>
+                    </div>
+
+                    {/* Content */}
                     <div className="flex-1">
-                      <div className="text-white font-medium">📦 Offline Project (Upload ZIP)</div>
-                      <div className="text-sm text-gray-400 mt-1">
-                        Host the project on your portfolio by uploading a ZIP file
+                      <div className="text-white font-semibold text-sm mb-1">
+                        Offline Project
+                      </div>
+                      <div className="text-xs text-gray-400 leading-relaxed">
+                        Upload ZIP file to host on your portfolio
                       </div>
                     </div>
+
+                    {/* Selected Indicator */}
+                    {formData.deployment_type === "offline" && (
+                      <div className="absolute top-3 right-3">
+                        <svg
+                          className="w-5 h-5 text-blue-400"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                    )}
                   </label>
 
-                  <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-white/10 hover:border-white/30 cursor-pointer transition-colors">
+                  {/* Online Option */}
+                  <label
+                    className={`relative flex flex-col p-5 rounded-xl cursor-pointer transition-all duration-200 ${
+                      formData.deployment_type === "online"
+                        ? "border-2 border-blue-500 bg-blue-500/5 ring-2 ring-blue-500/20"
+                        : "border border-white/10 hover:border-white/30 hover:bg-white/5"
+                    }`}
+                  >
                     <input
                       type="radio"
                       name="deployment_type"
                       value="online"
                       checked={formData.deployment_type === "online"}
-                      onChange={(e) =>
+                      onChange={() =>
                         setFormData({ ...formData, deployment_type: "online" })
                       }
-                      className="mt-1 w-4 h-4"
+                      className="sr-only"
                     />
+                    
+                    {/* Icon */}
+                    <div className="mb-3">
+                      <svg
+                        className={`w-6 h-6 ${
+                          formData.deployment_type === "online"
+                            ? "text-blue-400"
+                            : "text-gray-400"
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                        />
+                      </svg>
+                    </div>
+
+                    {/* Content */}
                     <div className="flex-1">
-                      <div className="text-white font-medium">🌐 Online Project (External Link)</div>
-                      <div className="text-sm text-gray-400 mt-1">
-                        Link to a project that's already deployed elsewhere
+                      <div className="text-white font-semibold text-sm mb-1">
+                        Online Project
+                      </div>
+                      <div className="text-xs text-gray-400 leading-relaxed">
+                        Link to already deployed project
                       </div>
                     </div>
+
+                    {/* Selected Indicator */}
+                    {formData.deployment_type === "online" && (
+                      <div className="absolute top-3 right-3">
+                        <svg
+                          className="w-5 h-5 text-blue-400"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </div>
+                    )}
                   </label>
                 </div>
               </div>
