@@ -205,9 +205,9 @@ export default function Navbar() {
                     <X size={18} strokeWidth={2.5} />
                   </motion.button>
 
-                  <div className="pt-16 px-6 pb-6 space-y-6">
+                  <div className="pt-14 px-6 pb-5 space-y-4">
                     {/* Main Navigation Links */}
-                    <nav className="space-y-2">
+                    <nav className="space-y-1">
                       {navLinks.map((link, idx) => (
                         <motion.div
                           key={link.name}
@@ -218,7 +218,7 @@ export default function Navbar() {
                           <Link
                             href={link.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between px-5 py-4 rounded-2xl text-white active:bg-white/10 transition-all group"
+                            className="flex items-center justify-between px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group"
                           >
                             <span className="text-lg font-bold tracking-tight">{link.name}</span>
                             <ArrowRight 
@@ -235,7 +235,7 @@ export default function Navbar() {
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: 0.3 }}
-                      className="space-y-3 pt-4 border-t border-white/10"
+                      className="space-y-2.5 pt-3 border-t border-white/10"
                     >
                       {/* Language Switcher - Unified Design */}
                       <div className="w-full h-12 bg-neutral-900/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden flex items-center p-1">
