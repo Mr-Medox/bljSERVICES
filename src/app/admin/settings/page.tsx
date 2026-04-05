@@ -51,18 +51,18 @@ export default function SettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Page Header - Outside columns for proper alignment */}
+      <div className="mb-0">
+        <h1 className="text-3xl font-black text-white mb-2">
+          Settings {useMock && <span className="text-amber-500 text-lg">(Demo)</span>}
+        </h1>
+        <p className="text-gray-400 text-sm">Manage your account settings</p>
+      </div>
+
       {/* Top Section: Sidebar + Right Content Area */}
       <div className="flex gap-6">
         {/* Sidebar - Sticky */}
         <aside className="w-80 flex-shrink-0 space-y-4 sticky top-6 self-start">
-        {/* Page Header */}
-        <div className="mb-6">
-          <h1 className="text-3xl font-black text-white mb-2">
-            Settings {useMock && <span className="text-amber-500 text-lg">(Demo)</span>}
-          </h1>
-          <p className="text-gray-400 text-sm">Manage your account settings</p>
-        </div>
-
         {/* Profile Info Card */}
         <div className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl p-5 hover:border-white/20 transition-colors">
           <div className="flex items-center gap-3 mb-4">
