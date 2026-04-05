@@ -14,6 +14,8 @@ export default function Hero() {
   const { t } = useLanguage();
   const [isFlipped, setIsFlipped] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [hasAutoFlipped, setHasAutoFlipped] = useState(false);
+  const [userHasInteracted, setUserHasInteracted] = useState(false);
 
   // Detect mobile viewport
   useEffect(() => {
@@ -22,6 +24,25 @@ export default function Hero() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Auto-flip sequence (once only)
+  useEffect(() => {
+    if (hasAutoFlipped || userHasInteracted) return;
+
+    const initialDelay = setTimeout(() => {
+      setIsFlipped(true);
+      setHasAutoFlipped(true);
+
+      // Flip back after 4 seconds
+      const flipBackDelay = setTimeout(() => {
+        setIsFlipped(false);
+      }, 4000);
+
+      return () => clearTimeout(flipBackDelay);
+    }, 3000);
+
+    return () => clearTimeout(initialDelay);
+  }, [hasAutoFlipped, userHasInteracted]);
 
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center pt-24 md:pt-32 pb-8 md:pb-20 overflow-hidden bg-black selection:bg-white/20">
@@ -85,20 +106,40 @@ export default function Hero() {
             <div 
               className="relative w-full max-w-[320px] sm:max-w-[320px] md:max-w-[380px] h-[360px] sm:h-[380px] md:h-[450px] cursor-pointer group"
               style={{ perspective: 1200 }}
-              onMouseEnter={!isMobile ? () => setIsFlipped(true) : undefined}
+              onMouseEnter={!isMobile ? () => {
+                setUserHasInteracted(true);
+                setIsFlipped(true);
+              } : undefined}
               onMouseLeave={!isMobile ? () => setIsFlipped(false) : undefined}
-              onClick={isMobile ? () => setIsFlipped(!isFlipped) : undefined}
+              onClick={isMobile ? () => {
+                setUserHasInteracted(true);
+                setIsFlipped(!isFlipped);
+              } : undefined}
             >
               <motion.div 
                 className="w-full h-full relative"
                 style={{ transformStyle: "preserve-3d" }}
-                animate={{ rotateY: isFlipped ? 180 : 0 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ 
+                  rotateY: isFlipped ? 180 : 0,
+                  scale: isFlipped ? 1 : 1
+                }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                whileTap={{ scale: 0.98 }}
               >
                 {/* Front Side */}
-                <div 
-                  className="absolute inset-0 bg-black backdrop-blur-3xl border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden shadow-2xl"
+                <motion.div 
+                  className="absolute inset-0 bg-black backdrop-blur-3xl rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden shadow-2xl"
                   style={{ backfaceVisibility: "hidden" }}
+                  animate={{
+                    borderColor: hasAutoFlipped 
+                      ? ["rgba(255,255,255,0.1)", "rgba(255,255,255,0.15)", "rgba(255,255,255,0.1)"]
+                      : "rgba(255,255,255,0.1)"
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: hasAutoFlipped && !userHasInteracted ? Infinity : 0,
+                    ease: "easeInOut"
+                  }}
                 >
                   {/* Creative Battery/Energy Image Background */}
                   <div 
@@ -107,12 +148,32 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 pointer-events-none" />
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay pointer-events-none" />
                   
-                  {/* Hover/Tap indicator */}
-                  <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10">
-                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white/60 font-bold bg-white/5 border border-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full backdrop-blur-md">
-                      {t('hero.hover_reveal')}
-                    </span>
-                  </div>
+                  {/* Minimal rotation indicator */}
+                  <motion.div 
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: hasAutoFlipped ? 0.3 : 0 }}
+                    whileHover={{ opacity: 0.6 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      className="text-white"
+                      animate={{ rotate: hasAutoFlipped ? 0 : 360 }}
+                      transition={{ 
+                        duration: 2, 
+                        repeat: hasAutoFlipped ? 0 : Infinity,
+                        ease: "linear" 
+                      }}
+                    >
+                      <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                    </motion.svg>
+                  </motion.div>
                   
                   <div className="relative z-10 flex flex-col items-center justify-center text-center p-6 sm:p-8 -translate-y-12 sm:-translate-y-16">
                     <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.1] mb-4 sm:mb-6 tracking-tight uppercase drop-shadow-2xl whitespace-pre-line">
@@ -120,7 +181,7 @@ export default function Hero() {
                     </h3>
                     <div className="w-12 sm:w-16 h-1 sm:h-1.5 bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.8)]" />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Back Side (Enriched with User Content) */}
                 <div 
