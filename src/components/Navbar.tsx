@@ -191,8 +191,21 @@ export default function Navbar() {
               className="md:hidden fixed left-0 right-0 top-[72px] z-[96] max-h-[80vh] overflow-y-auto"
             >
               <div className="container mx-auto px-4">
-                <div className="bg-neutral-950 border border-white/10 rounded-b-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden">
-                  <div className="p-6 space-y-6">
+                <div className="bg-neutral-950 border border-white/10 rounded-b-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden relative">
+                  
+                  {/* Close Button - Modern Luxury Style */}
+                  <motion.button
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 active:scale-95 transition-all duration-200 backdrop-blur-sm"
+                    aria-label="Close menu"
+                  >
+                    <X size={18} strokeWidth={2.5} />
+                  </motion.button>
+
+                  <div className="pt-16 px-6 pb-6 space-y-6">
                     {/* Main Navigation Links */}
                     <nav className="space-y-2">
                       {navLinks.map((link, idx) => (
