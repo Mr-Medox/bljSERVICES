@@ -13,7 +13,10 @@ import {
   useSensors,
   DragEndEvent,
   DragOverlay,
+  defaultDropAnimationSideEffects,
 } from '@dnd-kit/core';
+import type { DropAnimation } from '@dnd-kit/core';
+import { restrictToParentElement } from '@dnd-kit/modifiers';
 import {
   arrayMove,
   SortableContext,
@@ -24,7 +27,7 @@ import { Button } from '@/components/ui/button';
 import { getDashboardSettings, updateDashboardSettings, resetDashboardSettings } from '@/lib/api/dashboard';
 import { DashboardWidget } from '@/lib/types/admin';
 import DashboardWidgetItem from './DashboardWidgetItem';
-import { RotateCcw, Save, HelpCircle, Eye, Layout } from 'lucide-react';
+import { RotateCcw, Save, HelpCircle, Eye, Layout, GripVertical, BarChart3, TrendingUp, Calendar, Zap, Pin } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -210,6 +213,26 @@ export default function DashboardCustomization() {
 
   const activeWidget = activeId ? widgets.find(w => w.id === activeId) : null;
 
+  // Icon mapping for drag overlay
+  const iconMap: Record<string, any> = {
+    BarChart3,
+    TrendingUp,
+    Calendar,
+    Zap,
+    Pin,
+  };
+
+  // Configure drop animation for smooth cursor-aligned dragging
+  const dropAnimation: DropAnimation = {
+    sideEffects: defaultDropAnimationSideEffects({
+      styles: {
+        active: {
+          opacity: '0.5',
+        },
+      },
+    }),
+  };
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -313,45 +336,78 @@ export default function DashboardCustomization() {
       </motion.div>
 
       {/* Widget List */}
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext
-          items={widgets.map(w => w.id)}
-          strategy={verticalListSortingStrategy}
+      <div className="relative">
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+          modifiers={[restrictToParentElement]}
         >
-          <AnimatePresence>
-            <div className="space-y-3" role="list" aria-label="Dashboard widgets">
-              {widgets.map((widget) => (
-                <DashboardWidgetItem
-                  key={widget.id}
-                  widget={widget}
-                  onToggleVisibility={handleToggleVisibility}
-                />
-              ))}
-            </div>
-          </AnimatePresence>
-        </SortableContext>
-        
-        <DragOverlay>
-          {activeWidget ? (
-            <div className="bg-neutral-900 border-2 border-cyan-500 rounded-xl p-4 shadow-2xl opacity-90">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
-                  <Layout className="w-5 h-5 text-white" />
+          <SortableContext
+            items={widgets.map(w => w.id)}
+            strategy={verticalListSortingStrategy}
+          >
+            <AnimatePresence>
+              <div className="space-y-3" role="list" aria-label="Dashboard widgets">
+                {widgets.map((widget) => (
+                  <DashboardWidgetItem
+                    key={widget.id}
+                    widget={widget}
+                    onToggleVisibility={handleToggleVisibility}
+                  />
+                ))}
+              </div>
+            </AnimatePresence>
+          </SortableContext>
+          
+          <DragOverlay dropAnimation={dropAnimation}>
+            {activeWidget ? (
+              <div className="bg-neutral-900 border-2 border-cyan-500 rounded-xl p-4 shadow-2xl cursor-grabbing flex items-center gap-4">
+                {/* Drag Handle - Match original */}
+                <div className="text-gray-300">
+                  <GripVertical className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white">{activeWidget.name}</h3>
-                  <p className="text-xs text-gray-400">{activeWidget.description}</p>
+
+                {/* Widget Icon - Match original */}
+                <div className={`
+                  w-10 h-10 rounded-lg flex items-center justify-center
+                  ${activeWidget.isVisible ? 'bg-gradient-to-br from-cyan-500 to-blue-500' : 'bg-gray-700'}
+                `}>
+                  {(() => {
+                    const IconComponent = iconMap[activeWidget.icon] || BarChart3;
+                    return <IconComponent className="w-5 h-5 text-white" />;
+                  })()}
+                </div>
+
+                {/* Widget Info - Match original */}
+                <div className="flex-1 min-w-0">
+                  <h3 className={`text-sm font-bold ${activeWidget.isVisible ? 'text-white' : 'text-gray-500'}`}>
+                    {activeWidget.name}
+                  </h3>
+                  <p className="text-xs text-gray-400 truncate">{activeWidget.description}</p>
+                </div>
+
+                {/* Order Badge - Match original */}
+                <div className="w-8 h-8 rounded-full bg-black/50 border border-white/10 flex items-center justify-center">
+                  <span className="text-xs font-bold text-gray-400">{activeWidget.order}</span>
+                </div>
+
+                {/* Visibility Toggle - Match original */}
+                <div className={`
+                  p-2 rounded-lg
+                  ${activeWidget.isVisible 
+                    ? 'bg-cyan-500/20 text-cyan-400' 
+                    : 'bg-gray-700/50 text-gray-500'
+                  }
+                `}>
+                  <Eye className="w-4 h-4" />
                 </div>
               </div>
-            </div>
-          ) : null}
-        </DragOverlay>
-      </DndContext>
+            ) : null}
+          </DragOverlay>
+        </DndContext>
+      </div>
 
       {/* Action Buttons */}
       <motion.div

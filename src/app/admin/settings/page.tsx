@@ -50,9 +50,11 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="flex gap-6 h-full">
-      {/* Sidebar - Sticky */}
-      <aside className="w-80 flex-shrink-0 space-y-4 sticky top-6 self-start">
+    <div className="flex flex-col gap-6">
+      {/* Top Section: Sidebar + Right Content Area */}
+      <div className="flex gap-6">
+        {/* Sidebar - Sticky */}
+        <aside className="w-80 flex-shrink-0 space-y-4 sticky top-6 self-start">
         {/* Page Header */}
         <div className="mb-6">
           <h1 className="text-3xl font-black text-white mb-2">
@@ -162,40 +164,45 @@ export default function SettingsPage() {
           )}
         </div>
 
-        {/* Dashboard Layout Card */}
-        <div className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-colors">
-          <button
-            onClick={() => setIsDashboardExpanded(!isDashboardExpanded)}
-            className="w-full p-5 flex items-center justify-between hover:bg-white/5 transition-colors"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                <Layout className="w-5 h-5 text-white" />
+        </aside>
+
+        {/* Right Column: Dashboard Layout */}
+        <div className="flex-1 min-w-0 sticky top-6 self-start">
+          {/* Dashboard Layout Card */}
+          <div className="bg-neutral-900/50 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-colors">
+            <button
+              onClick={() => setIsDashboardExpanded(!isDashboardExpanded)}
+              className="w-full p-5 flex items-center justify-between hover:bg-white/5 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                  <Layout className="w-5 h-5 text-white" />
+                </div>
+                <div className="text-left">
+                  <h2 className="text-base font-bold text-white">Dashboard Layout</h2>
+                  <p className="text-xs text-gray-400">Customize widgets</p>
+                </div>
               </div>
-              <div className="text-left">
-                <h2 className="text-base font-bold text-white">Dashboard Layout</h2>
-                <p className="text-xs text-gray-400">Customize widgets</p>
+              {isDashboardExpanded ? (
+                <ChevronUp className="w-5 h-5 text-gray-400" />
+              ) : (
+                <ChevronDown className="w-5 h-5 text-gray-400" />
+              )}
+            </button>
+
+            {isDashboardExpanded && (
+              <div className="px-5 pb-5 border-t border-white/5 pt-4">
+                <DashboardCustomization />
               </div>
-            </div>
-            {isDashboardExpanded ? (
-              <ChevronUp className="w-5 h-5 text-gray-400" />
-            ) : (
-              <ChevronDown className="w-5 h-5 text-gray-400" />
             )}
-          </button>
-
-          {isDashboardExpanded && (
-            <div className="px-5 pb-5 border-t border-white/5 pt-4">
-              <DashboardCustomization />
-            </div>
-          )}
+          </div>
         </div>
-      </aside>
+      </div>
 
-      {/* Main Content Area */}
-      <main className="flex-1 min-w-0">
+      {/* Bottom Section: WhatsApp Templates (Full Width) */}
+      <section className="w-full">
         <TemplateManagement />
-      </main>
+      </section>
     </div>
   );
 }
