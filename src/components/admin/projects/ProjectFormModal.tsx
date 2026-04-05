@@ -35,6 +35,7 @@ export default function ProjectFormModal({
     title: "",
     category: { fr: "", en: "" },
     type: "website",
+    deployment_type: "offline",
     image: "",
     description: { fr: "", en: "" },
     url: "",
@@ -54,6 +55,7 @@ export default function ProjectFormModal({
         title: "",
         category: { fr: "", en: "" },
         type: "website",
+        deployment_type: "offline",
         image: "",
         description: { fr: "", en: "" },
         url: "",
@@ -98,17 +100,65 @@ export default function ProjectFormModal({
           {/* Form Section - 60% */}
           <div className="w-[60%] overflow-y-auto p-6 space-y-6">
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* ZIP Upload */}
-              <div>
+              {/* Deployment Type Selector */}
+              <div className="p-4 bg-neutral-800 rounded-xl border border-white/10">
                 <Label className="text-white text-sm font-semibold mb-3 block">
-                  📦 Project ZIP File {!project && <span className="text-red-400">*</span>}
+                  🚀 Project Deployment Type <span className="text-red-400">*</span>
                 </Label>
-                <ZipUpload
-                  value={zipFile}
-                  onChange={setZipFile}
-                  onRemove={() => setZipFile(null)}
-                />
+                <div className="space-y-3">
+                  <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-white/10 hover:border-white/30 cursor-pointer transition-colors">
+                    <input
+                      type="radio"
+                      name="deployment_type"
+                      value="offline"
+                      checked={formData.deployment_type === "offline"}
+                      onChange={(e) =>
+                        setFormData({ ...formData, deployment_type: "offline" })
+                      }
+                      className="mt-1 w-4 h-4"
+                    />
+                    <div className="flex-1">
+                      <div className="text-white font-medium">📦 Offline Project (Upload ZIP)</div>
+                      <div className="text-sm text-gray-400 mt-1">
+                        Host the project on your portfolio by uploading a ZIP file
+                      </div>
+                    </div>
+                  </label>
+
+                  <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-white/10 hover:border-white/30 cursor-pointer transition-colors">
+                    <input
+                      type="radio"
+                      name="deployment_type"
+                      value="online"
+                      checked={formData.deployment_type === "online"}
+                      onChange={(e) =>
+                        setFormData({ ...formData, deployment_type: "online" })
+                      }
+                      className="mt-1 w-4 h-4"
+                    />
+                    <div className="flex-1">
+                      <div className="text-white font-medium">🌐 Online Project (External Link)</div>
+                      <div className="text-sm text-gray-400 mt-1">
+                        Link to a project that's already deployed elsewhere
+                      </div>
+                    </div>
+                  </label>
+                </div>
               </div>
+
+              {/* ZIP Upload - Only show for offline projects */}
+              {formData.deployment_type === "offline" && (
+                <div>
+                  <Label className="text-white text-sm font-semibold mb-3 block">
+                    📦 Project ZIP File {!project && <span className="text-red-400">*</span>}
+                  </Label>
+                  <ZipUpload
+                    value={zipFile}
+                    onChange={setZipFile}
+                    onRemove={() => setZipFile(null)}
+                  />
+                </div>
+              )}
 
               {/* Image Upload */}
               <div>
@@ -236,7 +286,7 @@ export default function ProjectFormModal({
               {/* Project URL */}
               <div>
                 <Label className="text-white text-sm font-semibold mb-3 block">
-                  🔗 External Project URL (Optional)
+                  🔗 External Project URL {formData.deployment_type === "online" && <span className="text-red-400">*</span>}
                 </Label>
                 <Input
                   type="url"
@@ -244,9 +294,12 @@ export default function ProjectFormModal({
                   value={formData.url || ""}
                   onChange={(e) => setFormData({ ...formData, url: e.target.value })}
                   className="bg-neutral-800 border-white/10 text-white"
+                  required={formData.deployment_type === "online"}
                 />
                 <p className="text-xs text-gray-400 mt-1">
-                  Leave empty to use the uploaded ZIP project
+                  {formData.deployment_type === "online" 
+                    ? "Required: The live URL where your project is deployed"
+                    : "Optional: Link to external URL (overrides ZIP project)"}
                 </p>
               </div>
 

@@ -17,6 +17,7 @@ export interface ProjectFormData {
   category_fr: string;
   category_en: string;
   type: 'website' | 'e-commerce' | 'app' | 'other';
+  deployment_type?: 'offline' | 'online';
   description_fr?: string;
   description_en?: string;
   url?: string;
@@ -65,6 +66,7 @@ export const projectsApi = {
     formData.append('category_fr', data.category_fr);
     formData.append('category_en', data.category_en);
     formData.append('type', data.type);
+    formData.append('deployment_type', data.deployment_type || 'offline');
     
     if (data.description_fr) formData.append('description_fr', data.description_fr);
     if (data.description_en) formData.append('description_en', data.description_en);
@@ -104,6 +106,7 @@ export const projectsApi = {
     if (data.category_fr) formData.append('category_fr', data.category_fr);
     if (data.category_en) formData.append('category_en', data.category_en);
     if (data.type) formData.append('type', data.type);
+    if (data.deployment_type) formData.append('deployment_type', data.deployment_type);
     if (data.description_fr !== undefined) formData.append('description_fr', data.description_fr);
     if (data.description_en !== undefined) formData.append('description_en', data.description_en);
     if (data.url !== undefined) formData.append('url', data.url || '');

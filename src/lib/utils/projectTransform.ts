@@ -13,6 +13,7 @@ export function transformProjectFromBackend(backendProject: any): Project {
       en: backendProject.category_en,
     },
     type: backendProject.type,
+    deployment_type: backendProject.deployment_type || 'offline',
     image: backendProject.image_url || backendProject.image_path || '',
     description: {
       fr: backendProject.description_fr || '',
@@ -41,6 +42,7 @@ export function transformProjectToBackend(frontendProject: Partial<Project>): an
     category_fr: frontendProject.category?.fr,
     category_en: frontendProject.category?.en,
     type: frontendProject.type,
+    deployment_type: frontendProject.deployment_type || 'offline',
     description_fr: frontendProject.description?.fr || '',
     description_en: frontendProject.description?.en || '',
     url: frontendProject.url,

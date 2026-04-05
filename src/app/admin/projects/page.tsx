@@ -119,6 +119,7 @@ export default function ProjectsPage() {
         category_fr: projectData.category?.fr || '',
         category_en: projectData.category?.en || '',
         type: projectData.type || 'website',
+        deployment_type: projectData.deployment_type || 'offline',
         description_fr: projectData.description?.fr,
         description_en: projectData.description?.en,
         url: projectData.url,

@@ -20,6 +20,7 @@ export interface Project {
   category_fr?: string; // Backend format
   category_en?: string; // Backend format
   type: 'website' | 'e-commerce' | 'app' | 'other';
+  deployment_type?: 'offline' | 'online';
   image: string;
   image_path?: string; // Backend format
   image_url?: string; // Backend format
