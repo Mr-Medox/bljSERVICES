@@ -8,12 +8,13 @@ import {
   FolderKanban,
   Package,
   MessageSquare,
+  ListTodo,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
-  { name: "Planning", href: "/admin/planning", icon: Calendar },
+  { name: "Tasks", href: "/admin/tasks", icon: ListTodo },
   { name: "Projects", href: "/admin/projects", icon: FolderKanban },
   { name: "Packs", href: "/admin/packs", icon: Package },
   { name: "Messages", href: "/admin/messages", icon: MessageSquare },

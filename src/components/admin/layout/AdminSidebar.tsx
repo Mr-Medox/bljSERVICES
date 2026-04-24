@@ -17,6 +17,7 @@ import {
   X,
   StickyNote,
   Target,
+  ListTodo,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthStore } from "@/lib/store/authStore";
@@ -27,6 +28,7 @@ import LogoutConfirmModal from "./LogoutConfirmModal";
 
 const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { name: "Tasks", href: "/admin/tasks", icon: ListTodo },
   { name: "Notes", href: "/admin/notes", icon: StickyNote },
   { name: "Objectives", href: "/admin/objectives", icon: Target },
   { name: "Reservations", href: "/admin/reservations", icon: CalendarCheck },
