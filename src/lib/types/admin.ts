@@ -216,8 +216,65 @@ export interface Offer {
 
 export interface Banner {
   id: string;
-  location: 'top' | 'pricing';
-  content: {
+  location: 'top' | 'pricing'; // Backward compatibility
+  banner_type: 'top' | 'section';
+  position: number;
+  
+  // Badge fields (for section banners)
+  badge_primary_fr?: string;
+  badge_primary_en?: string;
+  badge_secondary_fr?: string;
+  badge_secondary_en?: string;
+  
+  // Heading fields (for section banners)
+  heading_text_fr?: string;
+  heading_text_en?: string;
+  heading_highlight_fr?: string;
+  heading_highlight_en?: string;
+  
+  // Description fields (for section banners)
+  description_fr?: string;
+  description_en?: string;
+  
+  // Message fields (for top banners)
+  message_fr: string;
+  message_en: string;
+  highlight_fr?: string;
+  highlight_en?: string;
+  cta_fr?: string;
+  cta_en?: string;
+  
+  // Link fields (for top banners)
+  link_url?: string;
+  link_text_fr?: string;
+  link_text_en?: string;
+  
+  // Styling
+  background_color: string;
+  text_color: string;
+  highlight_color: string;
+  
+  // Behavior
+  dismissible: boolean;
+  animation: 'slide' | 'fade' | 'none';
+  
+  // Schedule
+  start_date?: string;
+  end_date?: string;
+  expiration_date?: string;
+  show_countdown: boolean;
+  countdown_display_type: 'timer' | 'date';
+  
+  // Icon (for section banners)
+  icon_type: 'trophy' | 'none' | 'custom';
+  custom_icon_url?: string;
+  
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+  
+  // Legacy format support
+  content?: {
     fr: {
       message: string;
       highlight: string;
@@ -229,22 +286,21 @@ export interface Banner {
       cta: string;
     };
   };
-  styling: {
+  styling?: {
     backgroundColor: string;
     textColor: string;
     highlightColor: string;
   };
-  behavior: {
+  behavior?: {
     dismissible: boolean;
     animation: 'slide' | 'fade' | 'none';
   };
-  schedule: {
+  schedule?: {
     startDate: string;
     endDate: string;
   };
-  active: boolean;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Objective {

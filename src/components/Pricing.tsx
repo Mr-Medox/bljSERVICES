@@ -11,6 +11,7 @@ import { offersApi } from "@/lib/api/offers";
 import { bannersApi } from "@/lib/api/banners";
 import { isMockMode } from "@/lib/mockData";
 import { format } from "date-fns";
+import BannerContainer from "./banners/BannerContainer";
 
 export default function Pricing() {
   const { t, language } = useLanguage();
@@ -596,35 +597,10 @@ export default function Pricing() {
   };
 
   // Get banner content from API or use default
-  const getBannerContent = (banners: any[], language: string) => {
-    if (!banners || banners.length === 0 || useMock) {
-      return {
-        message: language === 'fr' ? "Célébrez votre croissance" : "Celebrate your growth",
-        highlight: "-40% sur les Packs Normal",
-        endDate: "2026-04-15T23:59:59Z",
-        styling: {
-          backgroundColor: "#000000",
-          textColor: "#ffffff",
-          highlightColor: "#fbbf24"
-        }
-      };
-    }
-
-    const banner = banners[0];
-    return {
-      message: banner.content[language].message,
-      highlight: banner.content[language].highlight,
-      endDate: banner.schedule.endDate,
-      styling: banner.styling
-    };
-  };
-
   // Use API data if available, fallback to hardcoded
   const finalPricingData = useMock || isLoading
     ? pricingData
     : transformApiDataToPricingFormat(apiPacks, lang);
-
-  const bannerContent = getBannerContent(apiBanners, lang);
 
   const activeData = (finalPricingData[activeFilter] || []).filter(service => {
     if (activeFilter === "web") return service.id === activeWebType;
@@ -661,80 +637,7 @@ export default function Pricing() {
         </motion.div>
 
         {/* Promo Banner */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative group block"
-        >
-          <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 rounded-[2rem] blur-xl opacity-50 group-hover:opacity-100 transition duration-1000" />
-          
-          <div className="relative bg-neutral-900/50 backdrop-blur-2xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 md:p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 overflow-hidden">
-            {/* Background Accents */}
-            <div className="absolute top-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-[80px] translate-x-1/2 translate-y-1/2 pointer-events-none" />
-
-            <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-8 z-10 text-center md:text-left">
-              <div className="relative">
-                <div className="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_10px_30px_rgba(245,158,11,0.3)] rotate-3 group-hover:rotate-0 transition-transform duration-500 bg-neutral-800 border border-white/10">
-                  <img src="/premium_promo_icon.png" alt="Premium Promo Icon" className="w-full h-full object-cover" />
-                </div>
-                <div className="absolute -top-1 -right-1 md:-top-2 md:-right-2 w-5 h-5 md:w-6 md:h-6 rounded-full bg-white flex items-center justify-center animate-bounce">
-                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-amber-500" />
-                </div>
-              </div>
-
-              <div className="space-y-1.5 md:space-y-2">
-                <div className="flex items-center justify-center md:justify-start gap-2 md:gap-3 flex-wrap">
-                  <span className="px-2.5 md:px-3 py-0.5 md:py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[9px] md:text-[10px] font-black uppercase tracking-[0.15em] md:tracking-[0.2em]">
-                    {lang === 'fr' ? "Offre Limitée" : "Limited Offer"}
-                  </span>
-                  <div className="flex items-center gap-1 md:gap-1.5 text-gray-500 text-[9px] md:text-[10px] font-bold uppercase tracking-wider md:tracking-widest">
-                    <Clock size={10} className="md:w-3 md:h-3" />
-                    <span>Expire bientôt</span>
-                  </div>
-                </div>
-                <h3 className="text-xl md:text-2xl lg:text-3xl font-black text-white tracking-tight leading-tight">
-                  {bannerContent.message}
-                  <span 
-                    className="ml-1.5 md:ml-2 block sm:inline mt-1 sm:mt-0"
-                    style={{ color: bannerContent.styling.highlightColor }}
-                  >
-                    {bannerContent.highlight}
-                  </span>
-                </h3>
-                <p className="text-gray-400 text-xs md:text-sm lg:text-base max-w-xl leading-relaxed">
-                  {lang === 'fr' 
-                    ? "Profitez de nos tarifs promotionnels exceptionnels pour digitaliser votre business avant le" 
-                    : "Take advantage of our exceptional promotional rates to digitize your business before"} 
-                  <strong className="text-white ml-1 md:ml-1.5 font-bold underline decoration-amber-500/50 underline-offset-2 md:underline-offset-4">
-                    {format(new Date(bannerContent.endDate), 'dd/MM/yyyy')}
-                  </strong>.
-                </p>
-              </div>
-            </div>
-
-            <div className="z-10 w-full md:w-auto">
-              <div className="bg-white/5 border border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 flex items-center justify-center gap-3 md:gap-4 group/timer transition-colors hover:bg-white/10">
-                <div className="text-center">
-                  <span className="block text-xl md:text-2xl font-black text-white tabular-nums">
-                    {format(new Date(bannerContent.endDate), 'dd')}
-                  </span>
-                  <span className="text-[9px] md:text-[10px] text-gray-500 font-bold uppercase tracking-widest">
-                    {format(new Date(bannerContent.endDate), 'MMM')}
-                  </span>
-                </div>
-                <div className="h-6 md:h-8 w-px bg-white/10" />
-                <div className="text-center">
-                  <span className="block text-xl md:text-2xl font-black text-white tabular-nums">
-                    {format(new Date(bannerContent.endDate), 'yyyy')}
-                  </span>
-                  <span className="text-[9px] md:text-[10px] text-gray-500 font-bold uppercase tracking-widest">Date limite</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <BannerContainer type="section" language={lang} />
 
         {/* Filter tabs - Horizontal scroll on mobile */}
         <div className="relative -mx-6 md:mx-0">
