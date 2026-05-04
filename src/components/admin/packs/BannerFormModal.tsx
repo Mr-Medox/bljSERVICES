@@ -59,6 +59,23 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
 
   const [showPreview, setShowPreview] = useState(false);
 
+  // Character limits
+  const CHAR_LIMITS = {
+    message: 200,
+    heading: 100,
+    description: 500,
+    badge: 50,
+    link_text: 50,
+  };
+
+  // Helper function to get character count color
+  const getCharCountColor = (current: number, max: number) => {
+    const percentage = (current / max) * 100;
+    if (percentage >= 100) return 'text-red-500';
+    if (percentage >= 80) return 'text-amber-500';
+    return 'text-gray-500';
+  };
+
   // Update form when banner changes
   useEffect(() => {
     if (banner) {
@@ -394,8 +411,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           onChange={(e) => setFormData({ ...formData, message_en: e.target.value })}
                           className="bg-black/50 border-white/10 text-white"
                           required
+                          maxLength={CHAR_LIMITS.message}
                         />
-                        <span className="text-xs text-gray-500 mt-1">English</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">English</span>
+                          <span className={`text-xs ${getCharCountColor(formData.message_en.length, CHAR_LIMITS.message)}`}>
+                            {formData.message_en.length}/{CHAR_LIMITS.message}
+                          </span>
+                        </div>
                       </div>
                       <div>
                         <Input
@@ -404,8 +427,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           onChange={(e) => setFormData({ ...formData, message_fr: e.target.value })}
                           className="bg-black/50 border-white/10 text-white"
                           required
+                          maxLength={CHAR_LIMITS.message}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Français</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Français</span>
+                          <span className={`text-xs ${getCharCountColor(formData.message_fr.length, CHAR_LIMITS.message)}`}>
+                            {formData.message_fr.length}/{CHAR_LIMITS.message}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -423,18 +452,30 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                         className="bg-black/50 border-white/10 text-white"
                       />
                       <div className="grid grid-cols-2 gap-3">
-                        <Input
-                          placeholder="LEARN MORE"
-                          value={formData.link_text_en}
-                          onChange={(e) => setFormData({ ...formData, link_text_en: e.target.value })}
-                          className="bg-black/50 border-white/10 text-white text-sm"
-                        />
-                        <Input
-                          placeholder="EN SAVOIR PLUS"
-                          value={formData.link_text_fr}
-                          onChange={(e) => setFormData({ ...formData, link_text_fr: e.target.value })}
-                          className="bg-black/50 border-white/10 text-white text-sm"
-                        />
+                        <div>
+                          <Input
+                            placeholder="LEARN MORE"
+                            value={formData.link_text_en}
+                            onChange={(e) => setFormData({ ...formData, link_text_en: e.target.value })}
+                            className="bg-black/50 border-white/10 text-white text-sm"
+                            maxLength={CHAR_LIMITS.link_text}
+                          />
+                          <span className={`text-xs ${getCharCountColor(formData.link_text_en.length, CHAR_LIMITS.link_text)}`}>
+                            {formData.link_text_en.length}/{CHAR_LIMITS.link_text}
+                          </span>
+                        </div>
+                        <div>
+                          <Input
+                            placeholder="EN SAVOIR PLUS"
+                            value={formData.link_text_fr}
+                            onChange={(e) => setFormData({ ...formData, link_text_fr: e.target.value })}
+                            className="bg-black/50 border-white/10 text-white text-sm"
+                            maxLength={CHAR_LIMITS.link_text}
+                          />
+                          <span className={`text-xs ${getCharCountColor(formData.link_text_fr.length, CHAR_LIMITS.link_text)}`}>
+                            {formData.link_text_fr.length}/{CHAR_LIMITS.link_text}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -451,8 +492,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           value={formData.badge_primary_en}
                           onChange={(e) => setFormData({ ...formData, badge_primary_en: e.target.value })}
                           className="bg-black/50 border-white/10 text-white text-sm"
+                          maxLength={CHAR_LIMITS.badge}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Primary (EN)</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Primary (EN)</span>
+                          <span className={`text-xs ${getCharCountColor(formData.badge_primary_en.length, CHAR_LIMITS.badge)}`}>
+                            {formData.badge_primary_en.length}/{CHAR_LIMITS.badge}
+                          </span>
+                        </div>
                       </div>
                       <div>
                         <Input
@@ -460,8 +507,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           value={formData.badge_primary_fr}
                           onChange={(e) => setFormData({ ...formData, badge_primary_fr: e.target.value })}
                           className="bg-black/50 border-white/10 text-white text-sm"
+                          maxLength={CHAR_LIMITS.badge}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Primary (FR)</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Primary (FR)</span>
+                          <span className={`text-xs ${getCharCountColor(formData.badge_primary_fr.length, CHAR_LIMITS.badge)}`}>
+                            {formData.badge_primary_fr.length}/{CHAR_LIMITS.badge}
+                          </span>
+                        </div>
                       </div>
                       <div>
                         <Input
@@ -469,8 +522,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           value={formData.badge_secondary_en}
                           onChange={(e) => setFormData({ ...formData, badge_secondary_en: e.target.value })}
                           className="bg-black/50 border-white/10 text-white text-sm"
+                          maxLength={CHAR_LIMITS.badge}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Secondary (EN)</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Secondary (EN)</span>
+                          <span className={`text-xs ${getCharCountColor(formData.badge_secondary_en.length, CHAR_LIMITS.badge)}`}>
+                            {formData.badge_secondary_en.length}/{CHAR_LIMITS.badge}
+                          </span>
+                        </div>
                       </div>
                       <div>
                         <Input
@@ -478,8 +537,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           value={formData.badge_secondary_fr}
                           onChange={(e) => setFormData({ ...formData, badge_secondary_fr: e.target.value })}
                           className="bg-black/50 border-white/10 text-white text-sm"
+                          maxLength={CHAR_LIMITS.badge}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Secondary (FR)</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Secondary (FR)</span>
+                          <span className={`text-xs ${getCharCountColor(formData.badge_secondary_fr.length, CHAR_LIMITS.badge)}`}>
+                            {formData.badge_secondary_fr.length}/{CHAR_LIMITS.badge}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -495,8 +560,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                             onChange={(e) => setFormData({ ...formData, heading_text_en: e.target.value })}
                             className="bg-black/50 border-white/10 text-white"
                             required
+                            maxLength={CHAR_LIMITS.heading}
                           />
-                          <span className="text-xs text-gray-500 mt-1">Text (EN)</span>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-gray-500">Text (EN)</span>
+                            <span className={`text-xs ${getCharCountColor(formData.heading_text_en.length, CHAR_LIMITS.heading)}`}>
+                              {formData.heading_text_en.length}/{CHAR_LIMITS.heading}
+                            </span>
+                          </div>
                         </div>
                         <div>
                           <Input
@@ -505,8 +576,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                             onChange={(e) => setFormData({ ...formData, heading_text_fr: e.target.value })}
                             className="bg-black/50 border-white/10 text-white"
                             required
+                            maxLength={CHAR_LIMITS.heading}
                           />
-                          <span className="text-xs text-gray-500 mt-1">Text (FR)</span>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-gray-500">Text (FR)</span>
+                            <span className={`text-xs ${getCharCountColor(formData.heading_text_fr.length, CHAR_LIMITS.heading)}`}>
+                              {formData.heading_text_fr.length}/{CHAR_LIMITS.heading}
+                            </span>
+                          </div>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -517,8 +594,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                             onChange={(e) => setFormData({ ...formData, heading_highlight_en: e.target.value })}
                             className="bg-black/50 border-white/10 text-white"
                             required
+                            maxLength={CHAR_LIMITS.heading}
                           />
-                          <span className="text-xs text-gray-500 mt-1">Highlight (EN)</span>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-gray-500">Highlight (EN)</span>
+                            <span className={`text-xs ${getCharCountColor(formData.heading_highlight_en.length, CHAR_LIMITS.heading)}`}>
+                              {formData.heading_highlight_en.length}/{CHAR_LIMITS.heading}
+                            </span>
+                          </div>
                         </div>
                         <div>
                           <Input
@@ -527,8 +610,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                             onChange={(e) => setFormData({ ...formData, heading_highlight_fr: e.target.value })}
                             className="bg-black/50 border-white/10 text-white"
                             required
+                            maxLength={CHAR_LIMITS.heading}
                           />
-                          <span className="text-xs text-gray-500 mt-1">Highlight (FR)</span>
+                          <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-gray-500">Highlight (FR)</span>
+                            <span className={`text-xs ${getCharCountColor(formData.heading_highlight_fr.length, CHAR_LIMITS.heading)}`}>
+                              {formData.heading_highlight_fr.length}/{CHAR_LIMITS.heading}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -544,8 +633,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           onChange={(e) => setFormData({ ...formData, description_en: e.target.value })}
                           className="bg-black/50 border-white/10 text-white min-h-[80px]"
                           rows={3}
+                          maxLength={CHAR_LIMITS.description}
                         />
-                        <span className="text-xs text-gray-500 mt-1">English</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">English</span>
+                          <span className={`text-xs ${getCharCountColor(formData.description_en.length, CHAR_LIMITS.description)}`}>
+                            {formData.description_en.length}/{CHAR_LIMITS.description}
+                          </span>
+                        </div>
                       </div>
                       <div>
                         <Textarea
@@ -554,8 +649,14 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
                           onChange={(e) => setFormData({ ...formData, description_fr: e.target.value })}
                           className="bg-black/50 border-white/10 text-white min-h-[80px]"
                           rows={3}
+                          maxLength={CHAR_LIMITS.description}
                         />
-                        <span className="text-xs text-gray-500 mt-1">Français</span>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-xs text-gray-500">Français</span>
+                          <span className={`text-xs ${getCharCountColor(formData.description_fr.length, CHAR_LIMITS.description)}`}>
+                            {formData.description_fr.length}/{CHAR_LIMITS.description}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>

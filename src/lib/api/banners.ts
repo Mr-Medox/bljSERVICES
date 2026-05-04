@@ -35,6 +35,7 @@ interface BackendBanner {
   end_date: string | null;
   expiration_date?: string | null;
   show_countdown: boolean;
+  countdown_display_type?: string | null;
   icon_type: string;
   custom_icon_url?: string | null;
   active: boolean;
@@ -77,6 +78,7 @@ function transformBanner(banner: BackendBanner): Banner {
     end_date: banner.end_date || undefined,
     expiration_date: banner.expiration_date || undefined,
     show_countdown: banner.show_countdown,
+    countdown_display_type: (banner.countdown_display_type || 'timer') as Banner['countdown_display_type'],
     icon_type: banner.icon_type as Banner['icon_type'],
     custom_icon_url: banner.custom_icon_url || undefined,
     active: banner.active,
@@ -119,6 +121,7 @@ function transformToBackend(banner: Partial<Banner>): any {
   if (banner.end_date) data.end_date = banner.end_date;
   if (banner.expiration_date) data.expiration_date = banner.expiration_date;
   if (banner.show_countdown !== undefined) data.show_countdown = banner.show_countdown;
+  if (banner.countdown_display_type) data.countdown_display_type = banner.countdown_display_type;
   if (banner.icon_type) data.icon_type = banner.icon_type;
   if (banner.custom_icon_url) data.custom_icon_url = banner.custom_icon_url;
   if (banner.active !== undefined) data.active = banner.active;
