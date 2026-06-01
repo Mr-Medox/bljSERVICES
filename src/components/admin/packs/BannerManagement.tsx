@@ -18,66 +18,61 @@ const mockBanners: Banner[] = [
   {
     id: '1',
     location: 'top',
-    content: {
-      fr: {
-        message: 'Offre Limitée: Jusqu\'à',
-        highlight: '-40% sur les Packs Normal avant le',
-        cta: '',
-      },
-      en: {
-        message: 'Limited Offer: Up to',
-        highlight: '-40% on Normal Packs before',
-        cta: '',
-      },
-    },
-    styling: {
-      backgroundColor: '#000000',
-      textColor: '#ffffff',
-      highlightColor: '#fbbf24',
-    },
-    behavior: {
-      dismissible: true,
-      animation: 'slide',
-    },
-    schedule: {
-      startDate: '2026-03-01T00:00:00Z',
-      endDate: '2026-04-15T23:59:59Z',
-    },
+    banner_type: 'top',
+    position: 0,
+    message_fr: 'OFFRE -40% PACKS NORMAL AVANT LE 16/06/2026',
+    message_en: 'OFFER -40% NORMAL PACKS BEFORE 16/06/2026',
+    link_url: '#pricing',
+    link_text_fr: 'EN SAVOIR PLUS',
+    link_text_en: 'LEARN MORE',
+    background_color: '#C41E3A',
+    text_color: '#ffffff',
+    highlight_color: '#f59e0b',
+    dismissible: true,
+    animation: 'slide',
+    start_date: '2026-05-01T00:00:00Z',
+    end_date: '2026-06-16T23:59:59Z',
+    expiration_date: '2026-06-16T23:59:59Z',
+    show_countdown: false,
+    countdown_display_type: 'timer',
+    icon_type: 'none',
     active: true,
-    createdAt: '2026-03-01T00:00:00Z',
-    updatedAt: '2026-03-01T00:00:00Z',
+    created_at: '2026-05-01T00:00:00Z',
+    updated_at: '2026-05-01T00:00:00Z',
   },
   {
     id: '2',
     location: 'pricing',
-    content: {
-      fr: {
-        message: 'Célébrez votre croissance',
-        highlight: '-40% sur les Packs Normal',
-        cta: '',
-      },
-      en: {
-        message: 'Celebrate your growth',
-        highlight: '-40% on Normal Packs',
-        cta: '',
-      },
-    },
-    styling: {
-      backgroundColor: '#000000',
-      textColor: '#ffffff',
-      highlightColor: '#fbbf24',
-    },
-    behavior: {
-      dismissible: true,
-      animation: 'fade',
-    },
-    schedule: {
-      startDate: '2026-03-01T00:00:00Z',
-      endDate: '2026-04-15T23:59:59Z',
-    },
+    banner_type: 'section',
+    position: 0,
+    badge_primary_fr: 'OFFRE LIMITÉE',
+    badge_primary_en: 'LIMITED OFFER',
+    badge_secondary_fr: 'EXPIRE BIENTÔT',
+    badge_secondary_en: 'EXPIRES SOON',
+    heading_text_fr: 'Célébrez votre croissance',
+    heading_text_en: 'Celebrate your growth',
+    heading_highlight_fr: '-40% sur les Packs Normal',
+    heading_highlight_en: '-40% on Normal Packs',
+    description_fr: 'Profitez de nos tarifs promotionnels exceptionnels pour digitaliser votre business avant le 16/06/2026',
+    description_en: 'Take advantage of our exceptional promotional rates to digitize your business before 16/06/2026',
+    message_fr: 'Célébrez votre croissance -40% sur les Packs Normal',
+    message_en: 'Celebrate your growth -40% on Normal Packs',
+    highlight_fr: '-40%',
+    highlight_en: '-40%',
+    background_color: '#1a1a1a',
+    text_color: '#ffffff',
+    highlight_color: '#f59e0b',
+    dismissible: false,
+    animation: 'fade',
+    start_date: '2026-05-01T00:00:00Z',
+    end_date: '2026-06-16T23:59:59Z',
+    expiration_date: '2026-06-16T23:59:59Z',
+    show_countdown: true,
+    countdown_display_type: 'date',
+    icon_type: 'trophy',
     active: true,
-    createdAt: '2026-03-01T00:00:00Z',
-    updatedAt: '2026-03-01T00:00:00Z',
+    created_at: '2026-05-01T00:00:00Z',
+    updated_at: '2026-05-01T00:00:00Z',
   },
 ];
 
@@ -245,7 +240,7 @@ export default function BannerManagement() {
                       variant="outline"
                       className="capitalize text-xs"
                     >
-                      {banner.location === 'top' ? 'Top Banner' : 'Pricing Banner'}
+                      {banner.banner_type === 'top' ? 'Top Banner' : 'Section Banner'}
                     </Badge>
                     <Badge 
                       className={`text-xs cursor-pointer transition-colors ${
@@ -268,11 +263,16 @@ export default function BannerManagement() {
                       )}
                     </Badge>
                   </div>
-                  <p className="text-white font-medium mb-2">{banner.content.en.message}</p>
-                  {banner.schedule.endDate && (
+                  <p className="text-white font-medium mb-2">
+                    {banner.banner_type === 'section' && banner.heading_text_en 
+                      ? `${banner.heading_text_en} ${banner.heading_highlight_en || ''}`
+                      : banner.message_en
+                    }
+                  </p>
+                  {banner.end_date && (
                     <div className="flex items-center gap-2 text-amber-400 text-xs">
                       <Clock size={12} />
-                      <span>Expires: {format(new Date(banner.schedule.endDate), 'MMM dd, yyyy')}</span>
+                      <span>Expires: {format(new Date(banner.end_date), 'MMM dd, yyyy')}</span>
                     </div>
                   )}
                 </div>
