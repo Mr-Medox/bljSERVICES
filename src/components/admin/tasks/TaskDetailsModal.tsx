@@ -28,7 +28,7 @@ interface TaskDetailsModalProps {
 }
 
 export default function TaskDetailsModal({ task, open, onClose }: TaskDetailsModalProps) {
-  const { updateTask, deleteTask } = useTaskStore();
+  const { updateTask, deleteTask, updateTaskStatus } = useTaskStore();
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Task>>({});
 
@@ -276,20 +276,39 @@ export default function TaskDetailsModal({ task, open, onClose }: TaskDetailsMod
               </div>
 
               {/* Actions */}
-              <div className="flex gap-3 pt-4">
-                <Button
-                  onClick={handleEdit}
-                  className="flex-1 bg-white text-black hover:bg-white/90"
-                >
-                  Modifier
-                </Button>
-                <Button
-                  onClick={handleDelete}
-                  variant="outline"
-                  className="bg-red-500/10 border-red-500/20 text-red-400 hover:bg-red-500/20"
-                >
-                  <Trash2 size={16} />
-                </Button>
+              <div className="flex flex-col gap-3 pt-4">
+                {/* Validate button — only shown if not already validated */}
+                {task.status !== 'validated' && (
+                  <Button
+                    onClick={async () => {
+                      try {
+                        await updateTaskStatus(task.id, 'validated');
+                        toast.success('Tâche validée ✅ — déplacée dans Tâches Validées');
+                        onClose();
+                      } catch {
+                        toast.error('Erreur lors de la validation');
+                      }
+                    }}
+                    className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold"
+                  >
+                    ✅ Valider cette tâche
+                  </Button>
+                )}
+                <div className="flex gap-3">
+                  <Button
+                    onClick={handleEdit}
+                    className="flex-1 bg-white text-black hover:bg-white/90"
+                  >
+                    Modifier
+                  </Button>
+                  <Button
+                    onClick={handleDelete}
+                    variant="outline"
+                    className="bg-red-500/10 border-red-500/20 text-red-400 hover:bg-red-500/20"
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
               </div>
             </div>
           )}
