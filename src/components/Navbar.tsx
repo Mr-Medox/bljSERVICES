@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Globe, Sparkles, ArrowRight } from "lucide-react";
@@ -9,25 +10,27 @@ import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "Portfolio", href: "#portfolio" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Services", href: "/#services" },
+  { name: "Portfolio", href: "/#portfolio" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isBannerVisible, setIsBannerVisible] = useState(true);
 
   const navLinks = [
-    { name: t('nav.services'), href: "#services" },
-    { name: t('nav.portfolio'), href: "#portfolio" },
-    { name: t('nav.pricing'), href: "#pricing" },
-    { name: t('nav.about'), href: "#about" },
-    { name: t('nav.contact'), href: "#contact" },
+    { name: t('nav.services'), href: "/#services" },
+    { name: t('nav.portfolio'), href: "/#portfolio" },
+    { name: t('nav.pricing'), href: "/#pricing" },
+    { name: t('nav.about'), href: "/#about" },
+    { name: t('nav.contact'), href: "/#contact" },
   ];
 
   useEffect(() => {
@@ -37,6 +40,32 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Dynamically scroll to a section accounting for the real header height
+  const scrollToSection = (sectionId: string) => {
+    if (pathname !== '/') {
+      router.push(`/#${sectionId}`);
+      setMobileMenuOpen(false);
+      return;
+    }
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+    const headerEl = document.querySelector('header');
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 100;
+    const elementTop = element.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: elementTop - headerHeight, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (pathname !== '/') {
+      router.push('/');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setMobileMenuOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100] flex flex-col">
@@ -104,7 +133,7 @@ export default function Navbar() {
         }`}
       >
       <div className="container mx-auto px-4 md:px-6 max-w-7xl flex items-center justify-between">
-        <Link href="/" className="relative z-50">
+        <Link href="/" onClick={handleLogoClick} className="relative z-50 cursor-pointer">
           <Image src="/logo.png" alt="BLJ Services Logo" width={350} height={80} className="object-contain h-[58px] md:h-14 lg:h-20 w-auto pl-1 md:pl-2" priority />
         </Link>
 
@@ -113,12 +142,12 @@ export default function Navbar() {
           <ul className="flex items-center gap-8 mr-20 lg:mr-40">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className="text-sm font-medium text-gray-400 hover:text-white transition-colors tracking-wide"
+                <button
+                  onClick={() => scrollToSection(link.href.replace('/#', ''))}
+                  className="text-[15px] font-semibold text-gray-300 hover:text-white transition-colors tracking-wide bg-transparent border-none cursor-pointer"
                 >
                   {link.name}
-                </Link>
+                </button>
               </li>
             ))}
           </ul>
@@ -215,17 +244,16 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.3, delay: idx * 0.05 }}
                         >
-                          <Link
-                            href={link.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group"
+                          <button
+                            onClick={() => scrollToSection(link.href.replace('/#', ''))}
+                            className="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group bg-transparent border-none cursor-pointer"
                           >
                             <span className="text-lg font-bold tracking-tight">{link.name}</span>
                             <ArrowRight 
                               size={20} 
                               className="text-gray-500 group-active:text-white group-active:translate-x-1 transition-all" 
                             />
-                          </Link>
+                          </button>
                         </motion.div>
                       ))}
                     </nav>

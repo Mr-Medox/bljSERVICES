@@ -7,15 +7,15 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function About() {
   const { t, language } = useLanguage();
   return (
-    <section id="about" className="py-20 md:py-32 lg:py-48 bg-black text-white relative overflow-hidden scroll-mt-20">
+    <section id="about" className="pt-0 pb-8 md:pb-12 bg-black text-white relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full text-center pointer-events-none opacity-[0.03] md:opacity-[0.05] select-none mix-blend-overlay overflow-hidden">
         <h2 className="text-[6rem] md:text-[10rem] lg:text-[16rem] xl:text-[22rem] font-black leading-[0.8] tracking-tighter whitespace-nowrap">
           {language === 'fr' ? 'VISION' : 'VISION'}
         </h2>
       </div>
 
-      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-12 md:space-y-16 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-12 md:gap-16 lg:gap-20 items-center justify-between">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-6 md:space-y-8 relative z-10">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-10 lg:gap-14 items-center justify-between">
           
           {/* Left Text */}
           <motion.div
@@ -25,15 +25,15 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="w-full lg:w-[45%] space-y-8"
           >
-            <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-4">
-              {language === 'fr' ? 'Notre Mission' : 'Our Mission'}
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight leading-tight">
               {t('about.title')} <br className="hidden md:block"/>
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-600">
                 {t('about.titleAccent')}
               </span>
             </h2>
+            <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase">
+              {language === 'fr' ? 'Notre Mission' : 'Our Mission'}
+            </span>
             <div className="space-y-4 md:space-y-6 text-gray-400 text-base md:text-lg lg:text-xl leading-relaxed font-light">
               <p>
                 {language === 'fr' 
@@ -74,7 +74,7 @@ export default function About() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="w-full lg:w-[50%] relative h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center pointer-events-none"
+            className="w-full lg:w-[50%] relative h-[280px] md:h-[360px] lg:h-[440px] flex items-center justify-center pointer-events-none"
           >
             <div className="absolute inset-0 bg-white/5 rounded-[30px] md:rounded-[40px] blur-3xl mix-blend-screen -z-10" />
 

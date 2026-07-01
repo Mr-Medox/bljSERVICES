@@ -53,8 +53,8 @@ export default function Contact() {
     }
   };
   return (
-    <section id="contact" className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative scroll-mt-20">
-      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-12 md:space-y-16">
+    <section id="contact" className="pt-0 pb-12 md:pb-16 bg-neutral-950 text-white relative">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-6 md:space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
           {/* Left Text */}
           <motion.div
@@ -62,10 +62,10 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
-            className="space-y-6 max-w-xl"
+            className="space-y-4 md:space-y-6 max-w-xl"
           >
-            <span className="text-gray-400 font-medium tracking-widest uppercase text-xs md:text-sm">{t('contact.title')}</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">{t('contact.titleAccent')}</h2>
+            <span className="inline-block text-gray-400 font-medium tracking-widest uppercase text-xs md:text-sm">{t('contact.title')}</span>
             <p className="text-gray-400 text-base md:text-lg leading-relaxed">
               {t('contact.desc')}
             </p>

@@ -50,8 +50,8 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
   const hasProjects = filteredProjects.length > 0;
 
   return (
-    <section id="portfolio" className="py-20 md:py-24 lg:py-32 bg-black text-white relative scroll-mt-20">
-      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-12 md:space-y-16">
+    <section id="portfolio" className="py-6 md:py-8 bg-black text-white relative scroll-mt-[72px]">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-4 md:space-y-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -60,11 +60,11 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           transition={{ duration: 0.8 }}
           className="flex flex-col items-start gap-8"
         >
-          <div className="space-y-3 md:space-y-4 max-w-2xl">
-            <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-2 md:mb-4">
+          <div className="space-y-1 md:space-y-2 max-w-2xl">
+            <span className="inline-block py-0.5 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase">
               {t('portfolio.title')}
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight leading-tight">
               {t('language') === 'fr' ? 'Nos Récentes' : 'Our Recent'} <br className="hidden md:block"/>{t('portfolio.titleAccent')}
             </h2>
           </div>
@@ -92,9 +92,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
         </motion.div>
 
         {/* Desktop Grid */}
-        <motion.div layout className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 min-h-[500px]">
+        <motion.div layout className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6" style={{ minHeight: '55vh', maxHeight: '65vh' }}>
           {!hasProjects ? (
-            <div className="col-span-full flex items-center justify-center min-h-[400px]">
+            <div className="col-span-full flex items-center justify-center" style={{ minHeight: '45vh' }}>
               <p className="text-gray-400 text-lg">
                 {t('language') === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
               </p>
@@ -115,7 +115,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                   transition={{ duration: 0.4 }}
                   className="group cursor-pointer relative"
                 >
-                  <div className="relative h-[450px] w-full overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all">
+                  <div className="relative overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all" style={{ height: '45vh', maxHeight: '420px', minHeight: '280px' }}>
                     <Image
                       src={project.image}
                       alt={project.title}

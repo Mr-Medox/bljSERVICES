@@ -81,14 +81,14 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative border-t border-white/5 scroll-mt-20 overflow-hidden"
+      className="py-6 md:py-8 bg-neutral-950 text-white relative border-t border-white/5 scroll-mt-[72px] overflow-hidden"
     >
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px] rounded-full bg-white/[0.025] blur-[130px]" />
       </div>
 
-      <div className="container px-4 md:px-6 max-w-[1400px] mx-auto space-y-12 md:space-y-16 relative z-10">
+      <div className="container px-4 md:px-6 max-w-[1400px] mx-auto space-y-4 md:space-y-6 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -98,11 +98,11 @@ export default function Services() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col gap-8"
         >
-          <div className="space-y-3 md:space-y-4 max-w-2xl">
-            <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase mb-2">
+          <div className="space-y-1 md:space-y-2 max-w-2xl">
+            <span className="inline-block py-0.5 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase">
               Expertises
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-7xl font-black tracking-tight leading-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight leading-tight">
               {t('services.title')} <br className="hidden md:block" />
               {t('services.titleAccent')}
             </h2>
@@ -113,7 +113,7 @@ export default function Services() {
             DESKTOP - Pure CSS accordion, ZERO JS on hover
         -------------------------------------------------- */}
         {!isMobile && (
-          <div className="srv-track w-full flex flex-row gap-4 h-[650px] rounded-[3.5rem] overflow-hidden bg-black border border-white/10 p-4 shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
+          <div className="srv-track w-full flex flex-row gap-3 h-[55vh] min-h-[380px] max-h-[580px] rounded-[3rem] overflow-hidden bg-black border border-white/10 p-3 shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
             {services.map((service, idx) => (
               <div
                 key={idx}

@@ -608,11 +608,11 @@ export default function Pricing() {
   });
 
   return (
-    <section id="pricing" className="py-20 md:py-24 lg:py-32 bg-neutral-950 text-white relative border-t border-white/5 overflow-hidden scroll-mt-20">
+    <section id="pricing" className="py-6 md:py-8 bg-neutral-950 text-white relative border-t border-white/5 overflow-hidden scroll-mt-[108px]">
       {/* Ambient */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] rounded-full bg-white/[0.025] blur-[120px] pointer-events-none" />
 
-      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-10 md:space-y-14 relative z-10">
+      <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-4 md:space-y-6 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -622,17 +622,16 @@ export default function Pricing() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-4"
         >
-          <span className="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-gray-300 font-medium text-xs tracking-widest uppercase">
-            {t('nav.pricing')}
-          </span>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-tight">
+          <div className="space-y-1 md:space-y-2">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 md:gap-4">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight leading-tight">
               {t('pricing.title')} <br className="hidden md:block"/>
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-600">{t('pricing.titleAccent')}</span>
             </h2>
-            <p className="text-gray-400 text-sm md:text-base max-w-sm leading-relaxed">
+            <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
               {t('pricing.desc')}
             </p>
+          </div>
           </div>
         </motion.div>
 

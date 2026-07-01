@@ -47,10 +47,14 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center pt-24 md:pt-32 pb-8 md:pb-20 overflow-hidden bg-black selection:bg-white/20">
       {/* Dynamic Background Noise / Gradient */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_#222_0%,_transparent_50%)]" />
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-white/5 rounded-full blur-[120px] mix-blend-screen" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px] mix-blend-screen mix-blend-screen" />
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_#171717_0%,_transparent_65%)]" />
+        {/* Soft Golden/Amber Glow for premium touch */}
+        <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-amber-500/[0.03] rounded-full blur-[150px] mix-blend-screen" />
+        {/* Deep Indigo Glow */}
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-indigo-600/[0.04] rounded-full blur-[120px] mix-blend-screen" />
+        {/* Soft Emerald accent */}
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-emerald-500/[0.03] rounded-full blur-[150px] mix-blend-screen" />
       </div>
 
       <div className="container relative z-10 px-4 sm:px-6 max-w-7xl w-full">
@@ -69,11 +73,13 @@ export default function Hero() {
                 {t('hero.title').split(',')[0]}
               </span>
               {t('hero.title').split(',')[1] && <span>{t('hero.title').split(',')[1]}</span>}
-              <span className="block italic font-light text-gray-400 mt-2 md:mt-3 lg:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl">{t('hero.titleAccent')}</span>
+              <span className="block italic font-light text-transparent bg-clip-text bg-gradient-to-r from-white/95 to-white/40 mt-2 md:mt-3 lg:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl drop-shadow-[0_2px_10px_rgba(255,255,255,0.05)]">
+                {t('hero.titleAccent')}
+              </span>
             </h1>
 
-            {/* Description - Hidden on mobile */}
-            <p className="hidden md:block text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-sm sm:text-base md:text-lg lg:text-xl">
+            {/* Description - Responsive & legible on mobile */}
+            <p className="text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-0 lg:border-l-[3px] border-white/20 pl-0 lg:pl-6 text-xs sm:text-sm md:text-base lg:text-lg">
               {t('hero.description')}
             </p>
 
@@ -86,12 +92,15 @@ export default function Hero() {
             >
               <a
                 href="#services"
-                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-11 md:h-12 px-6 sm:px-8 md:px-10 text-sm font-bold bg-white text-black hover:bg-gray-200 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full h-11 md:h-12 px-6 sm:px-8 md:px-10 text-sm font-bold bg-transparent text-white border border-white/20 hover:bg-white/5 transition-all hover:scale-105 active:scale-95 duration-300"
               >
                 {t('hero.cta_explorer')}
               </a>
               <div className="w-full sm:w-auto relative z-50">
-                <MeetingModal buttonText={t('hero.cta_talk')} variant="outline" />
+                <MeetingModal 
+                  buttonText={t('hero.cta_talk')} 
+                  className="relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-100 h-11 md:h-12 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.15)] font-bold px-8 md:px-10 transition-all hover:scale-105 active:scale-95 duration-300 w-full sm:w-auto"
+                />
               </div>
             </motion.div>
           </motion.div>
@@ -128,7 +137,7 @@ export default function Hero() {
               >
                 {/* Front Side */}
                 <motion.div 
-                  className="absolute inset-0 bg-black backdrop-blur-3xl rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden shadow-2xl"
+                  className="absolute inset-0 bg-black backdrop-blur-3xl rounded-[2rem] sm:rounded-[2.5rem] flex items-center justify-center overflow-hidden border border-white/10 group-hover:border-white/20 transition-colors duration-500 shadow-2xl"
                   style={{ backfaceVisibility: "hidden" }}
                   animate={{
                     borderColor: hasAutoFlipped 
@@ -147,6 +156,9 @@ export default function Hero() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 pointer-events-none" />
                   <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay pointer-events-none" />
+                  
+                  {/* Glass Shine Effect */}
+                  <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shine pointer-events-none" />
                   
                   {/* Minimal rotation indicator */}
                   <motion.div 
@@ -262,16 +274,22 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Mobile CTA - Below image, only visible on mobile */}
+          {/* Mobile CTAs - Stacked beautifully on mobile, giving direct access to booking */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.4 }}
-            className="md:hidden w-full px-4"
+            className="md:hidden w-full px-4 flex flex-col gap-3 z-20"
           >
+            <div className="w-full relative z-50">
+              <MeetingModal 
+                buttonText={t('hero.cta_talk')} 
+                className="relative overflow-hidden group flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-100 h-12 rounded-full shadow-[0_0_20px_rgba(255,255,255,0.15)] font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300 w-full"
+              />
+            </div>
             <a
               href="#services"
-              className="flex items-center justify-center w-full rounded-2xl h-12 text-sm font-bold bg-white text-black shadow-xl transition-all active:scale-95"
+              className="flex items-center justify-center w-full rounded-full h-12 text-sm font-bold bg-transparent text-white border border-white/20 hover:bg-white/5 shadow-xl transition-all active:scale-95 duration-300"
             >
               {t('hero.cta_explorer')}
             </a>
@@ -280,8 +298,14 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scrolling Text Marquee - Hidden on mobile */}
-      <div className="hidden md:block absolute bottom-0 w-full overflow-hidden border-y border-white/5 py-4 bg-black/50 backdrop-blur-sm z-20">
+      {/* Scrolling Text Marquee - Hidden on mobile, now with beautiful edge fading mask */}
+      <div 
+        className="hidden md:block absolute bottom-0 w-full overflow-hidden border-y border-white/5 py-4 bg-black/50 backdrop-blur-sm z-20"
+        style={{
+          maskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)"
+        }}
+      >
         <motion.div
           animate={{ x: [0, -1035] }}
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
@@ -299,6 +323,14 @@ export default function Hero() {
         .custom-stroke {
           -webkit-text-stroke: 1px rgba(255,255,255,0.4);
           color: transparent;
+        }
+        @keyframes shine {
+          100% {
+            transform: translateX(100%);
+          }
+        }
+        .animate-shine {
+          animation: shine 1.2s ease-in-out;
         }
       `}} />
     </section>
