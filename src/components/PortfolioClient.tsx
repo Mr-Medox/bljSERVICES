@@ -17,6 +17,8 @@ interface Project {
   type: string;
   image: string;
   slug?: string;
+  url?: string;
+  deployment_type?: string;
 }
 
 interface PortfolioClientProps {
@@ -39,7 +41,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
     category: t('language') === 'fr' ? project.category.fr : project.category.en,
     type: project.type,
     image: project.image,
-    slug: project.slug
+    slug: project.slug,
+    url: project.url,
+    deployment_type: project.deployment_type
   }));
 
   const filteredProjects = transformedProjects.filter(
@@ -104,7 +108,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
               {filteredProjects.map((project, idx) => (
               <Link
                 key={project.title}
-                href={`/portfolio/${project.slug || 'project'}`}
+                href={project.deployment_type === 'online' && project.url ? project.url : `/portfolio/${project.slug || 'project'}`}
+                target={project.deployment_type === 'online' && project.url ? "_blank" : "_self"}
+                rel={project.deployment_type === 'online' && project.url ? "noopener noreferrer" : ""}
                 className="block"
               >
                 <motion.div
@@ -164,7 +170,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                     {filteredProjects.map((project, idx) => (
                       <Link
                         key={project.title}
-                        href={`/portfolio/${project.slug || 'project'}`}
+                        href={project.deployment_type === 'online' && project.url ? project.url : `/portfolio/${project.slug || 'project'}`}
+                        target={project.deployment_type === 'online' && project.url ? "_blank" : "_self"}
+                        rel={project.deployment_type === 'online' && project.url ? "noopener noreferrer" : ""}
                         className="block snap-center snap-always"
                         style={{ width: 'calc(100vw - 48px)' }}
                       >
