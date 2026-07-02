@@ -126,7 +126,9 @@ export default function BannerFormModal({ open, onClose, banner, onSave }: Banne
       animation: formData.animation as 'slide' | 'fade' | 'none',
       start_date: formData.start_date ? `${formData.start_date}T00:00:00Z` : undefined,
       end_date: formData.end_date ? `${formData.end_date}T23:59:59Z` : undefined,
-      expiration_date: formData.expiration_date ? `${formData.expiration_date}T23:59:59Z` : undefined,
+      expiration_date: bannerType === 'section' && formData.expiration_date 
+        ? `${formData.expiration_date}T23:59:59Z` 
+        : (formData.end_date ? `${formData.end_date}T23:59:59Z` : undefined),
       show_countdown: formData.show_countdown,
       countdown_display_type: formData.countdown_display_type as 'timer' | 'date',
       icon_type: formData.icon_type as 'trophy' | 'none' | 'custom',

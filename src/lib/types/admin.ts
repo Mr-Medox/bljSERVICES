@@ -219,6 +219,8 @@ export interface Banner {
   location: 'top' | 'pricing'; // Backward compatibility
   banner_type: 'top' | 'section';
   position: number;
+  offer_id?: number | null;
+  offer?: Offer;
   
   // Badge fields (for section banners)
   badge_primary_fr?: string;

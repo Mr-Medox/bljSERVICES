@@ -9,7 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { packsApi } from "@/lib/api/packs";
 import { offersApi } from "@/lib/api/offers";
 import { bannersApi } from "@/lib/api/banners";
-import { isMockMode } from "@/lib/mockData";
+import { isMockMode, mockOffers } from "@/lib/mockData";
 import { format } from "date-fns";
 import BannerContainer from "./banners/BannerContainer";
 
@@ -100,19 +100,6 @@ export default function Pricing() {
               "Larger site structure (more pages)",
               "Custom advanced features",
             ]
-          },
-          {
-            name: "Promo",
-            price: "1 199",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre valable jusqu'au 15/04/2026" : "Offer valid until 15/04/2026",
-            features: lang === 'fr' ? [
-              "Toutes les fonctionnalités du Pack Normal",
-              "Prix réduit exceptionnel"
-            ] : [
-              "All features from Normal Pack",
-              "Exceptional discounted price"
-            ]
           }
         ]
       },
@@ -156,19 +143,6 @@ export default function Pricing() {
               "Marketing tools integration (newsletter, pixels, Google Analytics)",
               "Advanced order management",
               "Comprehensive training",
-            ]
-          },
-          {
-            name: "Promo",
-            price: "1 799",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre valable jusqu'au 15/04/2026" : "Offer valid until 15/04/2026",
-            features: lang === 'fr' ? [
-              "Toutes les fonctionnalités du Pack Normal",
-              "Prix réduit exceptionnel"
-            ] : [
-              "All features from Normal Pack",
-              "Exceptional discounted price"
             ]
           }
         ]
@@ -214,19 +188,6 @@ export default function Pricing() {
               "Tracking & analytical integration (Analytics, Pixel, GTM)",
               "Professional persuasive copywriting",
             ]
-          },
-          {
-            name: "Promo",
-            price: "699",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre valable jusqu'au 15/04/2026" : "Offer valid until 15/04/2026",
-            features: lang === 'fr' ? [
-              "Toutes les fonctionnalités du Pack Normal",
-              "Prix réduit exceptionnel"
-            ] : [
-              "All features from Normal Pack",
-              "Exceptional discounted price"
-            ]
           }
         ]
       },
@@ -261,19 +222,6 @@ export default function Pricing() {
               "Advanced features",
               "Cutting edge tech stack",
             ]
-          },
-          {
-            name: "Promo",
-            price: lang === 'fr' ? "Sur mesure" : "Custom",
-            isPromo: true,
-            target: lang === 'fr' ? "Contactez-nous pour une offre spéciale" : "Contact us for a special offer",
-            features: lang === 'fr' ? [
-              "Évaluation gratuite de votre projet",
-              "Réduction applicable sur devis"
-            ] : [
-              "Free evaluation of your project",
-              "Discount applicable on quote"
-            ]
           }
         ]
       },
@@ -307,19 +255,6 @@ export default function Pricing() {
               "Complete redesign of asset",
               "UI/UX Upgrade",
               "Extended functionality"
-            ]
-          },
-          {
-            name: "Promo",
-            price: lang === 'fr' ? "Selon besoin" : "Based on needs",
-            isPromo: true,
-            target: lang === 'fr' ? "Contactez-nous pour une offre spéciale" : "Contact us for a special offer",
-            features: lang === 'fr' ? [
-              "Évaluation gratuite",
-              "Réduction applicable sur devis"
-            ] : [
-              "Free audit",
-              "Discount applicable on quote"
             ]
           }
         ]
@@ -361,19 +296,6 @@ export default function Pricing() {
               "Multi-channel strategy (Retargeting, A/B testing)",
               "Broad and lookalike audience targeting",
               "Detailed reports (Weekly/Real-time)"
-            ]
-          },
-          {
-            name: "Promo",
-            price: lang === 'fr' ? "Selon l'audience" : "Based on audience",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre spéciale jusqu'au 15/04/2026" : "Special offer until 15/04/2026",
-            features: lang === 'fr' ? [
-              "Frais de gestion réduits",
-              "Audit gratuit de vos campagnes actuelles"
-            ] : [
-              "Reduced management fees",
-              "Free audit of your current campaigns"
             ]
           }
         ]
@@ -468,19 +390,6 @@ export default function Pricing() {
               "Complete visual identity creation",
               "Brand guidelines and variations"
             ]
-          },
-          {
-            name: "Promo",
-            price: lang === 'fr' ? "Selon besoin" : "Based on needs",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre personnalisée" : "Custom offer",
-            features: lang === 'fr' ? [
-              "Évaluation gratuite",
-              "Devis avec réduction applicable"
-            ] : [
-              "Free assessment",
-              "Quote with applicable discount"
-            ]
           }
         ]
       }
@@ -523,19 +432,6 @@ export default function Pricing() {
               "Color Grading",
               "Advanced Sound Design",
               "Cinema / Premium format"
-            ]
-          },
-          {
-            name: "Promo",
-            price: "2 099",
-            isPromo: true,
-            target: lang === 'fr' ? "Offre spéciale jusqu'au 15/04/2026" : "Special offer until 15/04/2026",
-            features: lang === 'fr' ? [
-              "Toutes les fonctionnalités du Pack Normal",
-              "Réduction exceptionnelle"
-            ] : [
-              "All features from Normal Pack",
-              "Exceptional discount"
             ]
           }
         ]
@@ -602,9 +498,116 @@ export default function Pricing() {
     ? pricingData
     : transformApiDataToPricingFormat(apiPacks, lang);
 
-  const activeData = (finalPricingData[activeFilter] || []).filter(service => {
+  const rawActiveData = (finalPricingData[activeFilter] || []).filter(service => {
     if (activeFilter === "web") return service.id === activeWebType;
     return true;
+  });
+
+  const offersToUse = useMock || isLoading ? mockOffers : apiOffers;
+  
+  const activeData = rawActiveData.map(service => {
+    const validOffer = offersToUse.find((offer: any) => {
+      if (!offer.active) return false;
+      const now = new Date();
+      if (offer.validUntil && new Date(offer.validUntil) < now) return false;
+      
+      if (offer.scope === 'global') return true;
+      if (offer.scope === 'service' && offer.targetIds.includes(activeFilter)) return true;
+      if (offer.scope === 'pack' && service.id && offer.targetIds.includes(service.id)) return true;
+      if (offer.scope === 'plan' && offer.targetIds.includes('Pack Normal')) return true;
+
+      return false;
+    });
+
+    let finalPlans: any[] = [];
+    let promoPlans: any[] = [];
+
+    // Helper to format prices like '1 799'
+    const formatPrice = (val: string) => {
+      const num = parseFloat(val.toString().replace(/\s/g, ''));
+      if (isNaN(num)) return val;
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    };
+
+    service.plans.forEach((plan: any) => {
+      // Get the standard price string safely and format it
+      const standardPriceStr = formatPrice(plan.originalPrice || plan.price || "");
+      const promoPriceStr = formatPrice(plan.promoPrice || plan.price || "");
+
+      if (plan.isPromo && validOffer) {
+        // 1. Keep the original card displayed standard
+        finalPlans.push({
+          ...plan,
+          isPromo: false,
+          price: standardPriceStr,
+          originalPrice: undefined, // Remove crossed-out price for standard view
+        });
+
+        // 2. Create the promo version of the card
+        const formattedDate = validOffer.validUntil ? format(new Date(validOffer.validUntil), 'dd/MM/yyyy') : '';
+        const targetText = lang === 'fr' ? `Offre valable jusqu'au ${formattedDate}` : `Offer valid until ${formattedDate}`;
+
+        const numPrice = parseFloat(standardPriceStr.replace(/\s/g, ''));
+        const isSurMesure = isNaN(numPrice);
+
+        promoPlans.push({
+          ...plan,
+          name: "Promo " + plan.name,
+          price: promoPriceStr,
+          originalPrice: standardPriceStr,
+          isPromo: true,
+          promoDate: formattedDate,
+          features: isSurMesure ? (
+            activeFilter === 'marketing' ? (
+              lang === 'fr' ? [
+                "Frais de gestion réduits",
+                "Audit gratuit de vos campagnes actuelles"
+              ] : [
+                "Reduced management fees",
+                "Free audit of your current campaigns"
+              ]
+            ) : activeFilter === 'design' ? (
+              lang === 'fr' ? [
+                "Évaluation gratuite",
+                "Devis avec réduction applicable"
+              ] : [
+                "Free evaluation",
+                "Quote with applicable discount"
+              ]
+            ) : (
+              lang === 'fr' ? [
+                "Évaluation gratuite",
+                "Réduction applicable sur devis"
+              ] : [
+                "Free evaluation",
+                "Discount applicable on quote"
+              ]
+            )
+          ) : (
+            lang === 'fr' ? [
+              `Toutes les fonctionnalités du ${plan.name}`,
+              "Prix réduit exceptionnel"
+            ] : [
+              `All features from ${plan.name}`,
+              "Exceptional discounted price"
+            ]
+          )
+        });
+      } else {
+        // No active global offer or plan is not promo, render as standard
+        finalPlans.push({
+          ...plan,
+          isPromo: false,
+          price: standardPriceStr,
+          originalPrice: undefined,
+        });
+      }
+    });
+
+    return {
+      ...service,
+      plans: [...finalPlans, ...promoPlans]
+    };
   });
 
   return (
@@ -741,7 +744,7 @@ export default function Pricing() {
                         {plan.isPromo && (
                           <div className="absolute top-0 right-8 -translate-y-1/2 bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-black uppercase tracking-wider py-1.5 px-4 rounded-full shadow-lg flex items-center gap-1.5">
                             <Clock size={12} />
-                            Jusqu'au 15/04/2026
+                            {lang === 'fr' ? "Jusqu'au " : "Until "}{plan.promoDate || "15/04/2026"}
                           </div>
                         )}
 
@@ -826,7 +829,7 @@ export default function Pricing() {
                             {plan.isPromo && (
                               <div className="absolute top-0 right-6 -translate-y-1/2 bg-gradient-to-r from-amber-400 to-orange-500 text-black text-[10px] font-black uppercase tracking-wider py-1.5 px-3 rounded-full shadow-lg flex items-center gap-1">
                                 <Clock size={10} />
-                                <span>Jusqu'au 15/04</span>
+                                <span>{lang === 'fr' ? "Jusqu'au " : "Until "}{plan.promoShortDate || "15/04"}</span>
                               </div>
                             )}
 

@@ -343,7 +343,7 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                       <Input
                         type="number"
                         placeholder="1799"
-                        value={plan.originalPrice}
+                        value={plan.originalPrice ?? ""}
                         onChange={(e) => handleOriginalPrice(index, e.target.value)}
                         className="bg-black/50 border-white/10 text-white"
                         required
@@ -366,7 +366,7 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                           <Input
                             type="number"
                             placeholder="1499"
-                            value={plan.promoPrice}
+                            value={plan.promoPrice ?? ""}
                             onChange={(e) => handlePromoPrice(index, e.target.value)}
                             className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500"
                             min="0"
@@ -386,7 +386,7 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                             <Input
                               type="number"
                               placeholder="16.67"
-                              value={plan.discountPercentage}
+                              value={plan.discountPercentage ?? ""}
                               onChange={(e) => handleDiscountPercentage(index, e.target.value)}
                               className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500 pr-8"
                               min="0"

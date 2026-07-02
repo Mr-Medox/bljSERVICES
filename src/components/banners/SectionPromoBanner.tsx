@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Banner } from "@/lib/types/admin";
 import { format } from "date-fns";
 import { fr, enUS } from "date-fns/locale";
+import { parseDynamicBannerText } from "@/lib/utils/bannerUtils";
 
 interface SectionPromoBannerProps {
   banner: Banner;
@@ -45,9 +46,11 @@ export default function SectionPromoBanner({ banner, language = 'en' }: SectionP
 
   const badgePrimary = language === 'fr' ? banner.badge_primary_fr : banner.badge_primary_en;
   const badgeSecondary = language === 'fr' ? banner.badge_secondary_fr : banner.badge_secondary_en;
-  const headingText = language === 'fr' ? banner.heading_text_fr : banner.heading_text_en;
+  const rawHeadingText = language === 'fr' ? banner.heading_text_fr : banner.heading_text_en;
+  const headingText = parseDynamicBannerText(rawHeadingText, banner, language);
   const headingHighlight = language === 'fr' ? banner.heading_highlight_fr : banner.heading_highlight_en;
-  const description = language === 'fr' ? banner.description_fr : banner.description_en;
+  const rawDescription = language === 'fr' ? banner.description_fr : banner.description_en;
+  const description = parseDynamicBannerText(rawDescription, banner, language);
 
   // Get static date display values
   const expirationDate = banner.expiration_date ? new Date(banner.expiration_date) : null;

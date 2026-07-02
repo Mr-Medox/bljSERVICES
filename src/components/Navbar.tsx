@@ -8,6 +8,11 @@ import { Menu, X, Globe, Sparkles, ArrowRight } from "lucide-react";
 import MeetingModal from "./MeetingModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
+import { bannersApi } from "@/lib/api/banners";
+import { Banner } from "@/lib/types/admin";
+import { format } from "date-fns";
+import { fr, enUS } from "date-fns/locale";
+import { parseDynamicBannerText } from "@/lib/utils/bannerUtils";
 
 const navLinks = [
   { name: "Services", href: "/#services" },
@@ -23,7 +28,36 @@ export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isBannerVisible, setIsBannerVisible] = useState(true);
+  const [isBannerVisible, setIsBannerVisible] = useState(false);
+  const [topBanner, setTopBanner] = useState<Banner | null>(null);
+
+  useEffect(() => {
+    const fetchTopBanner = async () => {
+      try {
+        const banners = await bannersApi.getActive({ banner_type: 'top' });
+        // Get the first active top banner
+        if (banners.length > 0) {
+          // Sort by position just in case
+          const sorted = [...banners].sort((a, b) => a.position - b.position);
+          setTopBanner(sorted[0]);
+          
+          // Check if previously dismissed
+          if (sorted[0].dismissible) {
+            const dismissed = localStorage.getItem(`banner-dismissed-${sorted[0].id}`);
+            if (!dismissed) {
+              setIsBannerVisible(true);
+            }
+          } else {
+            setIsBannerVisible(true);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to fetch top banner:', error);
+      }
+    };
+    
+    fetchTopBanner();
+  }, []);
 
   const navLinks = [
     { name: t('nav.services'), href: "/#services" },
@@ -89,37 +123,66 @@ export default function Navbar() {
               <div className="flex items-center gap-2 md:gap-3 text-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse hidden md:block" />
                 <span className="text-gray-400 text-[9px] md:text-[11px] font-medium tracking-[0.12em] md:tracking-[0.15em] uppercase flex items-center flex-wrap justify-center">
-                  <span 
-                    className="glitch-pro inline-block"
-                    data-text={language === 'fr' 
-                      ? "Offre : -40% Packs Normal avant le " 
-                      : "Offer : -40% Normal Packs before "
+                  {(() => {
+                    if (!topBanner) return null;
+                    const rawMessage = language === 'fr' ? topBanner.message_fr : topBanner.message_en;
+                    if (!rawMessage) return null;
+                    
+                    // Parse the discount but KEEP the {date} placeholder to style it differently
+                    let messageWithoutDate = rawMessage;
+                    if (topBanner.offer && messageWithoutDate.includes('{discount}')) {
+                      const discount = topBanner.offer.discountValue ?? topBanner.offer.discount_value ?? 0;
+                      messageWithoutDate = messageWithoutDate.replace(/{discount}/g, discount.toString());
                     }
-                  >
-                    {language === 'fr' 
-                      ? "Offre : -40% Packs Normal avant le " 
-                      : "Offer : -40% Normal Packs before "
+                    
+                    // If it contains {date}, split it to bold the date
+                    if (messageWithoutDate.includes('{date}')) {
+                      const parts = messageWithoutDate.split('{date}');
+                      const locale = language === 'fr' ? fr : enUS;
+                      const offerEndDate = topBanner.offer?.validUntil ?? topBanner.offer?.end_date;
+                      let formattedDate = offerEndDate 
+                        ? format(new Date(offerEndDate), 'dd/MM/yyyy', { locale }) 
+                        : "15/04/2026";
+                      
+                      return (
+                        <>
+                          <span className="glitch-pro inline-block" data-text={parts[0]}>{parts[0]}</span>
+                          <strong className="text-white font-bold ml-1 mr-1">{formattedDate}</strong>
+                          {parts[1] && <span className="glitch-pro inline-block" data-text={parts[1]}>{parts[1]}</span>}
+                        </>
+                      );
                     }
-                  </span>
-                  <strong className="text-white font-bold ml-1">15/04/2026</strong>
+                    
+                    // Fallback: just parse everything normally
+                    const fullParsed = parseDynamicBannerText(rawMessage, topBanner, language);
+                    return <span className="glitch-pro inline-block" data-text={fullParsed}>{fullParsed}</span>;
+                  })()}
                 </span>
-                <Link 
-                  href="#pricing"
-                  onClick={() => setIsBannerVisible(false)}
-                  className="hidden md:flex items-center gap-1.5 ml-2 text-amber-500 hover:text-amber-400 text-[10px] font-bold tracking-[0.15em] uppercase transition-all group"
-                >
-                  {language === 'fr' ? "En savoir plus" : "Learn more"}
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
+                
+                {topBanner?.link_url && (
+                  <Link 
+                    href={topBanner.link_url}
+                    onClick={() => setIsBannerVisible(false)}
+                    className="hidden md:flex items-center gap-1.5 ml-2 text-amber-500 hover:text-amber-400 text-[10px] font-bold tracking-[0.15em] uppercase transition-all group"
+                  >
+                    {language === 'fr' ? (topBanner.link_text_fr || "En savoir plus") : (topBanner.link_text_en || "Learn more")}
+                    <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                )}
               </div>
 
-              <button 
-                onClick={() => setIsBannerVisible(false)}
-                className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
-                aria-label="Close banner"
-              >
-                <X size={12} className="md:w-[14px] md:h-[14px]" />
-              </button>
+              {topBanner?.dismissible && (
+                <button 
+                  onClick={() => {
+                    setIsBannerVisible(false);
+                    localStorage.setItem(`banner-dismissed-${topBanner.id}`, 'true');
+                  }}
+                  className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
+                  aria-label="Close banner"
+                >
+                  <X size={12} className="md:w-[14px] md:h-[14px]" />
+                </button>
+              )}
             </motion.div>
           </motion.div>
         )}
