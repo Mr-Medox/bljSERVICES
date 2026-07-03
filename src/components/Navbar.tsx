@@ -131,7 +131,7 @@ export default function Navbar() {
                     // Parse the discount but KEEP the {date} placeholder to style it differently
                     let messageWithoutDate = rawMessage;
                     if (topBanner.offer && messageWithoutDate.includes('{discount}')) {
-                      const discount = topBanner.offer.discountValue ?? topBanner.offer.discount_value ?? 0;
+                      const discount = topBanner.offer.discountValue ?? (topBanner.offer as any).discount_value ?? 0;
                       messageWithoutDate = messageWithoutDate.replace(/{discount}/g, discount.toString());
                     }
                     
@@ -139,7 +139,7 @@ export default function Navbar() {
                     if (messageWithoutDate.includes('{date}')) {
                       const parts = messageWithoutDate.split('{date}');
                       const locale = language === 'fr' ? fr : enUS;
-                      const offerEndDate = topBanner.offer?.validUntil ?? topBanner.offer?.end_date;
+                      const offerEndDate = topBanner.offer?.validUntil ?? (topBanner.offer as any)?.end_date;
                       let formattedDate = offerEndDate 
                         ? format(new Date(offerEndDate), 'dd/MM/yyyy', { locale }) 
                         : "15/04/2026";

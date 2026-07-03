@@ -10,7 +10,7 @@ export function parseDynamicBannerText(text: string | undefined, banner: Banner,
 
   // Replace {discount}
   if (banner.offer && parsedText.includes('{discount}')) {
-    const discount = banner.offer.discountValue ?? banner.offer.discount_value ?? 0;
+    const discount = banner.offer.discountValue ?? (banner.offer as any).discount_value ?? 0;
     parsedText = parsedText.replace(/{discount}/g, discount.toString());
   }
 
@@ -19,7 +19,7 @@ export function parseDynamicBannerText(text: string | undefined, banner: Banner,
     const locale = language === 'fr' ? fr : enUS;
     let formattedDate = "";
     
-    const offerEndDate = banner.offer.validUntil ?? banner.offer.end_date;
+    const offerEndDate = banner.offer.validUntil ?? (banner.offer as any).end_date;
     if (offerEndDate) {
       formattedDate = format(new Date(offerEndDate), 'dd/MM/yyyy', { locale });
     }
