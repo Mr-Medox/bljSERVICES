@@ -25,6 +25,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/projects/:slug/index.html',
+        destination: '/projects/:slug/',
+        permanent: true,
+      },
+    ];
+  },
   // Proxy project files from Laravel storage
   async rewrites() {
     return [
