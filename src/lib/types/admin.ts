@@ -179,6 +179,10 @@ export interface PackPlan {
     fr: string[];
     en: string[];
   };
+  promoFeatures?: {
+    fr: string[];
+    en: string[];
+  };
 }
 
 export interface Offer {

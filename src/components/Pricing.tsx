@@ -480,7 +480,8 @@ export default function Pricing() {
           prefix: plan.prefix,
           isPromo: plan.isPromo,
           target: plan.target[language],
-          features: plan.features[language]
+          features: plan.features[language],
+          promoFeatures: plan[`promo_features_${language}`] || undefined
         }))
       };
 
@@ -547,9 +548,6 @@ export default function Pricing() {
         const formattedDate = validOffer.validUntil ? format(new Date(validOffer.validUntil), 'dd/MM/yyyy') : '';
         const targetText = lang === 'fr' ? `Offre valable jusqu'au ${formattedDate}` : `Offer valid until ${formattedDate}`;
 
-        const numPrice = parseFloat(standardPriceStr.replace(/\s/g, ''));
-        const isSurMesure = isNaN(numPrice);
-
         promoPlans.push({
           ...plan,
           name: "Promo " + plan.name,
@@ -557,41 +555,9 @@ export default function Pricing() {
           originalPrice: standardPriceStr,
           isPromo: true,
           promoDate: formattedDate,
-          features: isSurMesure ? (
-            activeFilter === 'marketing' ? (
-              lang === 'fr' ? [
-                "Frais de gestion réduits",
-                "Audit gratuit de vos campagnes actuelles"
-              ] : [
-                "Reduced management fees",
-                "Free audit of your current campaigns"
-              ]
-            ) : activeFilter === 'design' ? (
-              lang === 'fr' ? [
-                "Évaluation gratuite",
-                "Devis avec réduction applicable"
-              ] : [
-                "Free evaluation",
-                "Quote with applicable discount"
-              ]
-            ) : (
-              lang === 'fr' ? [
-                "Évaluation gratuite",
-                "Réduction applicable sur devis"
-              ] : [
-                "Free evaluation",
-                "Discount applicable on quote"
-              ]
-            )
-          ) : (
-            lang === 'fr' ? [
-              `Toutes les fonctionnalités du ${plan.name}`,
-              "Prix réduit exceptionnel"
-            ] : [
-              `All features from ${plan.name}`,
-              "Exceptional discounted price"
-            ]
-          )
+          features: plan.promoFeatures && plan.promoFeatures.length > 0 
+            ? plan.promoFeatures 
+            : plan.features
         });
       } else {
         // No active global offer or plan is not promo, render as standard
