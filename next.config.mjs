@@ -38,8 +38,19 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: '/projects/:slug/:path*',
-        destination: 'https://public.api.bljservices.com/storage/projects/:slug/:path*',
+        // Explicitly match the root folder to force a trailing slash on the destination
+        source: '/projects/:slug',
+        destination: 'https://public.api.bljservices.com/storage/projects/:slug/',
+      },
+      {
+        // Match explicit trailing slash just in case
+        source: '/projects/:slug/',
+        destination: 'https://public.api.bljservices.com/storage/projects/:slug/',
+      },
+      {
+        // Match all other files (like css, js, images)
+        source: '/projects/:slug/:path+',
+        destination: 'https://public.api.bljservices.com/storage/projects/:slug/:path+',
       },
     ];
   },
