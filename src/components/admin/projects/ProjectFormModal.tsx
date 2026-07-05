@@ -67,6 +67,24 @@ export default function ProjectFormModal({
     }
   }, [project, isOpen]);
 
+  useEffect(() => {
+    if (formData.deployment_type === "offline" && formData.title) {
+      const slug = formData.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)+/g, '');
+      
+      const expectedUrl = `https://www.bljservices.com/projects/${slug}/index.html`;
+      
+      if (formData.url !== expectedUrl) {
+        setFormData(prev => ({
+          ...prev,
+          url: expectedUrl
+        }));
+      }
+    }
+  }, [formData.title, formData.deployment_type, formData.url]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSave(formData, zipFile, imageFile);
@@ -399,11 +417,12 @@ export default function ProjectFormModal({
                   onChange={(e) => setFormData({ ...formData, url: e.target.value })}
                   className="bg-neutral-800 border-white/10 text-white"
                   required={formData.deployment_type === "online"}
+                  disabled={formData.deployment_type === "offline"}
                 />
                 <p className="text-xs text-gray-400 mt-1">
                   {formData.deployment_type === "online" 
                     ? "Required: The live URL where your project is deployed"
-                    : "Optional: Link to external URL (overrides ZIP project)"}
+                    : "Auto-generated URL for offline projects"}
                 </p>
               </div>
 
