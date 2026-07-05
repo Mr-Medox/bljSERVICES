@@ -25,16 +25,6 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: '/projects/:slug/index.html',
-        destination: '/projects/:slug/',
-        permanent: true,
-      },
-    ];
-  },
-
 };
 
 export default nextConfig;

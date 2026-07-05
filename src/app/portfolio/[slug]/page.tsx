@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PortfolioProjectPageProps) {
 export default async function PortfolioProjectPage({ params }: PortfolioProjectPageProps) {
   const { slug } = await params;
   
-  // Redirect to the static HTML file
+  // Redirect to the static HTML file served via symlink
   // Laravel has already injected the base tag during upload
-  redirect(`/projects/${slug}/`);
+  redirect(`/projects/${slug}/index.html`);
 }
