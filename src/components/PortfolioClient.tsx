@@ -96,9 +96,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
         </motion.div>
 
         {/* Desktop Grid */}
-        <motion.div layout className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6" style={{ minHeight: '55vh', maxHeight: '65vh' }}>
+        <motion.div layout className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full">
           {!hasProjects ? (
-            <div className="col-span-full flex items-center justify-center" style={{ minHeight: '45vh' }}>
+            <div className="col-span-full flex items-center justify-center min-h-[40vh]">
               <p className="text-gray-400 text-lg">
                 {t('language') === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
               </p>
@@ -119,9 +119,9 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 20 }}
                   transition={{ duration: 0.4 }}
-                  className="group cursor-pointer relative"
+                  className="group cursor-pointer relative h-full"
                 >
-                  <div className="relative overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all" style={{ height: '45vh', maxHeight: '420px', minHeight: '280px' }}>
+                  <div className="relative overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all h-[400px] xl:h-[450px]">
                     <Image
                       src={project.image}
                       alt={project.title}
