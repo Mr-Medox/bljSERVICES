@@ -20,5 +20,5 @@ export default async function PortfolioProjectPage({ params }: PortfolioProjectP
   
   // Redirect to the static HTML file
   // Laravel has already injected the base tag during upload
-  redirect(`/projects/${slug}/index.html`);
+  redirect(`/projects/${slug}/`);
 }
