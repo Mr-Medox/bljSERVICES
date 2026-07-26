@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import ProjectCard, { ProjectCardData } from "@/components/ProjectCard";
 
-interface Project {
+interface ProjectRaw {
   id: number | string;
   title: string;
   category: {
@@ -19,36 +19,69 @@ interface Project {
   slug?: string;
   url?: string;
   deployment_type?: string;
+  featured?: boolean;
 }
 
 interface PortfolioClientProps {
-  projects: Project[];
+  projects: ProjectRaw[];
 }
 
 export default function PortfolioClient({ projects }: PortfolioClientProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("all");
+
+  // Scroll state for filter fade indicators
+  const filterScrollRef = useRef<HTMLDivElement>(null);
+  const [scrollState, setScrollState] = useState({ canScrollLeft: false, canScrollRight: true });
+
+  const updateScrollState = useCallback(() => {
+    const el = filterScrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setScrollState({
+      canScrollLeft: scrollLeft > 4,
+      canScrollRight: scrollLeft + clientWidth < scrollWidth - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    // Re-check on resize (e.g. orientation change)
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
+  }, [updateScrollState]);
+
+  const handleFilterScroll = useCallback(() => {
+    updateScrollState();
+  }, [updateScrollState]);
 
   const filterOptions = [
     { id: "all", label: t('portfolio.filter.all') },
     { id: "website", label: t('portfolio.filter.website') },
-    { id: "e-commerce", label: t('portfolio.filter.ecommerce') }
+    { id: "e-commerce", label: t('portfolio.filter.ecommerce') },
+    { id: "app", label: t('portfolio.filter.app') },
+    { id: "other", label: t('portfolio.filter.other') }
   ];
 
-  // Transform projects to match the expected format for filtering
-  const transformedProjects = projects.map(project => ({
+  // Transform projects to match ProjectCardData with both category languages
+  const transformedProjects: ProjectCardData[] = projects.map(project => ({
     title: project.title,
-    category: t('language') === 'fr' ? project.category.fr : project.category.en,
+    category: language === 'fr' ? project.category.fr : project.category.en,
+    category_fr: project.category.fr,
+    category_en: project.category.en,
     type: project.type,
     image: project.image,
     slug: project.slug,
     url: project.url,
-    deployment_type: project.deployment_type
+    deployment_type: project.deployment_type,
+    featured: project.featured,
   }));
 
-  const filteredProjects = transformedProjects.filter(
-    (project) => activeFilter === "all" || project.type === activeFilter
-  );
+  const MAX_HOMEPAGE_PROJECTS = 6;
+
+  const filteredProjects = transformedProjects
+    .filter((project) => activeFilter === "all" || project.type === activeFilter)
+    .slice(0, MAX_HOMEPAGE_PROJECTS);
 
   // Show message if no projects
   const hasProjects = filteredProjects.length > 0;
@@ -73,15 +106,32 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
             </h2>
           </div>
 
-          {/* Filter Buttons - Horizontal scroll on mobile */}
+          {/* Filter Buttons - Horizontal scroll with fade indicators on mobile */}
           <div className="relative -mx-4 md:mx-0 mt-6 md:mt-0">
-            <div className="overflow-x-auto scrollbar-hide px-4 md:px-0">
+            {/* Left fade indicator */}
+            <div
+              className={`absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none md:hidden transition-opacity duration-300 ${
+                scrollState.canScrollLeft ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+            {/* Right fade indicator */}
+            <div
+              className={`absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none md:hidden transition-opacity duration-300 ${
+                scrollState.canScrollRight ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+
+            <div
+              ref={filterScrollRef}
+              onScroll={handleFilterScroll}
+              className="overflow-x-auto scrollbar-hide px-4 md:px-0"
+            >
               <div className="flex items-center gap-2 w-max md:w-auto">
                 {filterOptions.map((filter) => (
                   <button
                     key={filter.id}
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap ${
+                    className={`px-3 md:px-5 py-1.5 md:py-2.5 rounded-full text-[11px] md:text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap ${
                       activeFilter === filter.id
                         ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-105"
                         : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
@@ -100,53 +150,20 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           {!hasProjects ? (
             <div className="col-span-full flex items-center justify-center min-h-[40vh]">
               <p className="text-gray-400 text-lg">
-                {t('language') === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
+                {language === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
               </p>
             </div>
           ) : (
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
-              <Link
-                key={project.title}
-                href={project.deployment_type === 'online' && project.url ? project.url : `/portfolio/${project.slug || 'project'}`}
-                target={project.deployment_type === 'online' && project.url ? "_blank" : "_self"}
-                rel={project.deployment_type === 'online' && project.url ? "noopener noreferrer" : ""}
-                className="block"
-              >
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                  transition={{ duration: 0.4 }}
-                  className="group cursor-pointer relative h-full"
-                >
-                  <div className="relative overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 group-hover:border-white/30 transition-all h-[400px] xl:h-[450px]">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      unoptimized
-                      className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-100 grayscale group-hover:grayscale-0"
-                    />
-                    
-                    <div className="absolute inset-0 bg-gradient-to-t from-black flex justify-end via-black/40 to-transparent opacity-90 transition-opacity" />
-                    
-                    <div className="absolute inset-0 flex flex-col justify-end p-8 lg:p-10">
-                      <div className="flex justify-between items-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <div>
-                          <span className="text-sm font-medium text-gray-300 mb-3 block tracking-widest uppercase">{project.category}</span>
-                          <h3 className="text-2xl lg:text-3xl font-bold text-white tracking-tight">{project.title}</h3>
-                        </div>
-                        <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 shadow-xl flex-shrink-0">
-                          <ArrowUpRight size={20} className="lg:w-[24px] lg:h-[24px]" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </Link>
-            ))}
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  index={idx}
+                  height="h-[400px] xl:h-[450px]"
+                  lang={language as "fr" | "en"}
+                />
+              ))}
             </AnimatePresence>
           )}
         </motion.div>
@@ -156,69 +173,40 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           {!hasProjects ? (
             <div className="flex items-center justify-center min-h-[400px] px-6">
               <p className="text-gray-400 text-base">
-                {t('language') === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
+                {language === 'fr' ? 'Aucun projet disponible pour le moment' : 'No projects available at the moment'}
               </p>
             </div>
           ) : (
             <>
-              <div 
+              <div
                 className="overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
                 style={{ scrollPaddingLeft: '24px' }}
               >
                 <div className="flex gap-6 w-max">
                   <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project, idx) => (
-                      <Link
+                      <div
                         key={project.title}
-                        href={project.deployment_type === 'online' && project.url ? project.url : `/portfolio/${project.slug || 'project'}`}
-                        target={project.deployment_type === 'online' && project.url ? "_blank" : "_self"}
-                        rel={project.deployment_type === 'online' && project.url ? "noopener noreferrer" : ""}
-                        className="block snap-center snap-always"
+                        className="snap-center snap-always block"
                         style={{ width: 'calc(100vw - 48px)' }}
                       >
-                        <motion.div
-                          layout
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.95 }}
-                          transition={{ duration: 0.4 }}
-                          className="group cursor-pointer relative h-full"
-                        >
-                          <div className="relative h-[420px] w-full overflow-hidden rounded-[2rem] bg-neutral-900 border border-white/10 active:border-white/30 transition-all">
-                            <Image
-                              src={project.image}
-                              alt={project.title}
-                              fill
-                              unoptimized
-                              className="object-cover transition-transform duration-700 group-active:scale-105 opacity-90 group-active:opacity-100"
-                            />
-                            
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
-                            
-                            <div className="absolute inset-0 flex flex-col justify-end p-7">
-                              <div className="flex justify-between items-end">
-                                <div>
-                                  <span className="text-xs font-medium text-gray-300 mb-3 block tracking-widest uppercase">{project.category}</span>
-                                  <h3 className="text-2xl font-bold text-white tracking-tight">{project.title}</h3>
-                                </div>
-                                <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl flex-shrink-0">
-                                  <ArrowUpRight size={20} />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      </Link>
+                        <ProjectCard
+                          project={project}
+                          index={idx}
+                          height="h-[420px]"
+                          lang={language as "fr" | "en"}
+                        />
+                      </div>
                     ))}
                   </AnimatePresence>
                 </div>
               </div>
 
-              {/* Active pagination dots */}
+              {/* Pagination dots */}
               <div className="flex justify-center gap-2 mt-6">
                 {filteredProjects.map((_, idx) => (
-                  <div 
-                    key={idx} 
+                  <div
+                    key={idx}
                     className="w-2 h-2 rounded-full bg-white/30 transition-all"
                   />
                 ))}
@@ -226,6 +214,47 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
             </>
           )}
         </div>
+
+        {/* View All link — responsive */}
+        {hasProjects && (
+          <>
+            {/* Desktop version */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="hidden md:flex justify-center mt-10"
+            >
+              <Link
+                href="/portfolio"
+                id="portfolio-view-all"
+                className="flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-sm font-semibold text-gray-300 hover:text-white hover:border-white/50 transition-all duration-300 group"
+              >
+                {language === 'fr' ? 'Voir tous les projets' : 'View all projects'}
+                <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            </motion.div>
+
+            {/* Mobile version — full-width prominent CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="md:hidden flex justify-center mt-8 px-2"
+            >
+              <Link
+                href="/portfolio"
+                id="portfolio-view-all-mobile"
+                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full border border-white/15 bg-white/5 text-sm font-semibold text-gray-300 active:bg-white/10 transition-all duration-300 group"
+              >
+                {language === 'fr' ? 'Voir tous les projets' : 'View all projects'}
+                <ArrowUpRight size={16} />
+              </Link>
+            </motion.div>
+          </>
+        )}
       </div>
     </section>
   );
