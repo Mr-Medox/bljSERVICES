@@ -102,7 +102,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
               {t('portfolio.title')}
             </span>
             <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight leading-tight">
-              {t('language') === 'fr' ? 'Nos Récentes' : 'Our Recent'} <br className="hidden md:block"/>{t('portfolio.titleAccent')}
+              {language === 'fr' ? 'Nos Récentes' : 'Our Recent'} <br className="hidden md:block"/>{t('portfolio.titleAccent')}
             </h2>
           </div>
 
@@ -157,7 +157,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <ProjectCard
-                  key={project.title}
+                  key={`${project.title}-${idx}`}
                   project={project}
                   index={idx}
                   height="h-[400px] xl:h-[450px]"
@@ -186,7 +186,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
                   <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project, idx) => (
                       <div
-                        key={project.title}
+                        key={`${project.title}-${idx}`}
                         className="snap-center snap-always block"
                         style={{ width: 'calc(100vw - 48px)' }}
                       >
