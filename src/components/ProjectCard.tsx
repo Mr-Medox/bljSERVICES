@@ -34,7 +34,8 @@ function getProjectHref(project: ProjectCardData): { href: string; external: boo
   if (project.deployment_type === "online" && project.url) {
     return { href: project.url, external: true };
   }
-  return { href: `/portfolio/${project.slug || "project"}`, external: false };
+  // Offline projects: serve the original HTML via symlink (public/projects/slug/)
+  return { href: `/projects/${project.slug || "project"}/index.html`, external: true };
 }
 
 /** Generate a consistent gradient from project title for fallback */
