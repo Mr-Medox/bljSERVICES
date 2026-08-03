@@ -34,7 +34,11 @@ function getProjectHref(project: ProjectCardData): { href: string; external: boo
   if (project.deployment_type === "online" && project.url) {
     return { href: project.url, external: true };
   }
-  // Offline projects: serve the original HTML via symlink (public/projects/slug/)
+  if (project.deployment_type === "offline") {
+    // For local development, replace the production API domain with localhost
+    const url = project.url?.replace("https://public.api.bljservices.com/storage", "http://localhost:8000/storage");
+    return { href: url || `/projects/${project.slug || "project"}/index.html`, external: true };
+  }
   return { href: `/projects/${project.slug || "project"}/index.html`, external: true };
 }
 

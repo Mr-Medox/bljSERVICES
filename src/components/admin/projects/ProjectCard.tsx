@@ -124,7 +124,7 @@ export default function ProjectCard({
                 onClick={() => {
                   let url = project.url;
                   if (project.deployment_type === "offline" && url) {
-                    url = url.replace("https://www.bljservices.com", window.location.origin);
+                    url = url.replace("https://public.api.bljservices.com/storage", "http://localhost:8000/storage");
                   }
                   window.open(url, "_blank");
                 }}

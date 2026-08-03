@@ -74,7 +74,7 @@ export default function ProjectFormModal({
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)+/g, '');
       
-      const expectedUrl = `https://www.bljservices.com/projects/${slug}/index.html`;
+      const expectedUrl = `https://public.api.bljservices.com/storage/projects/${slug}/index.html`;
       
       if (formData.url !== expectedUrl) {
         setFormData(prev => ({
