@@ -121,13 +121,7 @@ export default function ProjectCard({
                 size="sm"
                 variant="ghost"
                 className="text-gray-400 hover:text-white"
-                onClick={() => {
-                  let url = project.url;
-                  if (project.deployment_type === "offline" && url) {
-                    url = url.replace("https://public.api.bljservices.com/storage", "http://localhost:8000/storage");
-                  }
-                  window.open(url, "_blank");
-                }}
+                onClick={() => window.open(project.url, "_blank")}
               >
                 <Eye size={16} />
               </Button>

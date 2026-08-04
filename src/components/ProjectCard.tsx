@@ -31,13 +31,8 @@ interface ProjectCardProps {
 }
 
 function getProjectHref(project: ProjectCardData): { href: string; external: boolean } {
-  if (project.deployment_type === "online" && project.url) {
+  if (project.url) {
     return { href: project.url, external: true };
-  }
-  if (project.deployment_type === "offline") {
-    // For local development, replace the production API domain with localhost
-    const url = project.url?.replace("https://public.api.bljservices.com/storage", "http://localhost:8000/storage");
-    return { href: url || `/projects/${project.slug || "project"}/index.html`, external: true };
   }
   return { href: `/projects/${project.slug || "project"}/index.html`, external: true };
 }
