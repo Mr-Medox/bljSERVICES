@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Package, Plus, Trash2 } from "lucide-react";
+import { Package, Plus, Trash2, Copy } from "lucide-react";
 import { Pack, PackPlan } from "@/lib/types/admin";
 
 interface PackFormModalProps {
@@ -15,7 +15,7 @@ interface PackFormModalProps {
   onSave: (pack: Partial<Pack>) => void;
 }
 
-const defaultPlan: PackPlan = {
+const defaultPlan: PackPlan & { priceType?: 'numeric' | 'text' } = {
   name: "Pack Normal",
   price: "1799",
   originalPrice: "1799",
@@ -24,6 +24,8 @@ const defaultPlan: PackPlan = {
   isPromo: false,
   target: { en: "", fr: "" },
   features: { en: [] as string[], fr: [] as string[] },
+  promoFeatures: { en: [] as string[], fr: [] as string[] },
+  priceType: 'numeric',
 };
 
 export default function PackFormModal({ open, onClose, pack, onSave }: PackFormModalProps) {
@@ -35,19 +37,30 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
     active: true,
   });
 
-  const [plans, setPlans] = useState<PackPlan[]>([defaultPlan]);
+  const [plans, setPlans] = useState<(PackPlan & { priceType?: 'numeric' | 'text' })[]>([defaultPlan]);
 
   // Update form data when pack prop changes
   useEffect(() => {
     if (pack) {
       setFormData({
-        titleEn: pack.title.en || "",
-        titleFr: pack.title.fr || "",
+        titleEn: pack.title?.en || "",
+        titleFr: pack.title?.fr || "",
         serviceCategory: pack.serviceCategory || "web",
         webType: pack.webType || "vitrine",
         active: pack.active ?? true,
       });
-      setPlans(pack.plans && pack.plans.length > 0 ? pack.plans : [defaultPlan]);
+      
+      const mappedPlans = (pack.plans || []).map(p => {
+        const isNum = !isNaN(parseFloat(p.price)) && !isNaN(Number(p.price.replace(/\s/g, '')));
+        return {
+          ...p,
+          features: p.features || { en: [], fr: [] },
+          promoFeatures: p.promoFeatures || { en: [], fr: [] },
+          priceType: (p.originalPrice || isNum) ? 'numeric' : 'text' as 'numeric'|'text',
+        };
+      });
+      
+      setPlans(mappedPlans.length > 0 ? mappedPlans : [defaultPlan]);
     } else {
       // Reset to defaults when creating new pack
       setFormData({
@@ -64,6 +77,17 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Clean up plans before saving
+    const cleanPlans = plans.map(p => {
+      const { priceType, ...rest } = p;
+      if (priceType === 'text') {
+        rest.originalPrice = null as any;
+        rest.promoPrice = null as any;
+        rest.discountPercentage = null as any;
+      }
+      return rest;
+    });
+
     const packData: Partial<Pack> = {
       id: pack?.id || `pack-${Date.now()}`,
       serviceCategory: formData.serviceCategory as any,
@@ -72,7 +96,7 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
         en: formData.titleEn,
         fr: formData.titleFr,
       },
-      plans: plans,
+      plans: cleanPlans as PackPlan[],
       active: formData.active,
       createdAt: pack?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -94,6 +118,8 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
         isPromo: false,
         target: { en: "", fr: "" },
         features: { en: [], fr: [] },
+        promoFeatures: { en: [], fr: [] },
+        priceType: 'numeric',
       },
     ]);
   };
@@ -171,6 +197,34 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
       }
     }
     
+    setPlans(newPlans);
+  };
+
+  const addFeature = (index: number, type: 'features' | 'promoFeatures', lang: 'en' | 'fr') => {
+    const newPlans = [...plans];
+    if (!newPlans[index][type]) newPlans[index][type] = { en: [], fr: [] };
+    newPlans[index][type]![lang] = [...(newPlans[index][type]![lang] || []), ""];
+    setPlans(newPlans);
+  };
+
+  const updateFeature = (index: number, type: 'features' | 'promoFeatures', lang: 'en' | 'fr', fIndex: number, value: string) => {
+    const newPlans = [...plans];
+    newPlans[index][type]![lang][fIndex] = value;
+    setPlans(newPlans);
+  };
+
+  const removeFeature = (index: number, type: 'features' | 'promoFeatures', lang: 'en' | 'fr', fIndex: number) => {
+    const newPlans = [...plans];
+    newPlans[index][type]![lang].splice(fIndex, 1);
+    setPlans(newPlans);
+  };
+
+  const copyFeaturesToPromo = (index: number) => {
+    const newPlans = [...plans];
+    newPlans[index].promoFeatures = {
+      en: [...(newPlans[index].features?.en || [])],
+      fr: [...(newPlans[index].features?.fr || [])]
+    };
     setPlans(newPlans);
   };
 
@@ -315,6 +369,30 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                     )}
                   </div>
 
+                  {/* Pricing Type Toggle */}
+                  <div className="flex items-center gap-4 bg-black/40 p-2 rounded-lg border border-white/5">
+                    <label className={`flex-1 flex items-center justify-center gap-2 p-2 rounded-md cursor-pointer transition-colors ${plan.priceType === 'numeric' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'text-gray-400 hover:bg-white/5'}`}>
+                      <input 
+                        type="radio" 
+                        name={`priceType-${index}`} 
+                        checked={plan.priceType === 'numeric'} 
+                        onChange={() => updatePlan(index, 'priceType', 'numeric')}
+                        className="hidden"
+                      />
+                      <span className="text-xs font-semibold">Numeric Price</span>
+                    </label>
+                    <label className={`flex-1 flex items-center justify-center gap-2 p-2 rounded-md cursor-pointer transition-colors ${plan.priceType === 'text' ? 'bg-purple-500/20 text-purple-400 border border-purple-500/30' : 'text-gray-400 hover:bg-white/5'}`}>
+                      <input 
+                        type="radio" 
+                        name={`priceType-${index}`} 
+                        checked={plan.priceType === 'text'} 
+                        onChange={() => updatePlan(index, 'priceType', 'text')}
+                        className="hidden"
+                      />
+                      <span className="text-xs font-semibold">Custom Text (Sur devis)</span>
+                    </label>
+                  </div>
+
                   {/* Promotional Checkbox */}
                   <label className="flex items-center gap-2 text-sm p-3 rounded-lg bg-black/50 border border-white/10 cursor-pointer hover:border-amber-500/30 transition-colors">
                     <input
@@ -324,7 +402,6 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                         const newPlans = [...plans];
                         newPlans[index].isPromo = e.target.checked;
                         if (!e.target.checked) {
-                          // Clear promo fields when unchecked
                           newPlans[index].promoPrice = "";
                           newPlans[index].discountPercentage = "";
                         }
@@ -336,75 +413,91 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                   </label>
 
                   {/* Pricing Section */}
-                  <div className="space-y-3">
-                    {/* Original Price */}
-                    <div>
-                      <label className="text-xs text-gray-400 mb-1 block">Original Price (DH)</label>
-                      <Input
-                        type="number"
-                        placeholder="1799"
-                        value={plan.originalPrice}
-                        onChange={(e) => handleOriginalPrice(index, e.target.value)}
-                        className="bg-black/50 border-white/10 text-white"
-                        required
-                        min="0"
-                        step="0.01"
-                      />
-                    </div>
-
-                    {/* Promotional Pricing - Only show when isPromo is checked */}
-                    {plan.isPromo && (
-                      <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
-                        {/* Promo Price */}
+                  <div className="space-y-3 bg-black/20 p-3 rounded-lg border border-white/5">
+                    {plan.priceType === 'numeric' ? (
+                      <>
                         <div>
-                          <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
-                            💰 Promo Price (DH)
-                            {plan.discountPercentage && (
-                              <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
-                            )}
-                          </label>
+                          <label className="text-xs text-gray-400 mb-1 block">Original Price (DH)</label>
                           <Input
                             type="number"
-                            placeholder="1499"
-                            value={plan.promoPrice}
-                            onChange={(e) => handlePromoPrice(index, e.target.value)}
-                            className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500"
+                            placeholder="1799"
+                            value={plan.originalPrice ?? ""}
+                            onChange={(e) => handleOriginalPrice(index, e.target.value)}
+                            className="bg-black/50 border-white/10 text-white"
+                            required
                             min="0"
                             step="0.01"
                           />
                         </div>
 
-                        {/* Discount Percentage */}
-                        <div>
-                          <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
-                            📊 Discount %
-                            {plan.promoPrice && (
-                              <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
-                            )}
-                          </label>
-                          <div className="relative">
-                            <Input
-                              type="number"
-                              placeholder="16.67"
-                              value={plan.discountPercentage}
-                              onChange={(e) => handleDiscountPercentage(index, e.target.value)}
-                              className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500 pr-8"
-                              min="0"
-                              max="100"
-                              step="0.01"
-                            />
-                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">%</span>
-                          </div>
-                        </div>
+                        {/* Promotional Pricing - Only show when isPromo is checked */}
+                        {plan.isPromo && (
+                          <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20 mt-3">
+                            {/* Promo Price */}
+                            <div>
+                              <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
+                                💰 Promo Price (DH)
+                                {plan.discountPercentage && (
+                                  <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
+                                )}
+                              </label>
+                              <Input
+                                type="number"
+                                placeholder="1499"
+                                value={plan.promoPrice ?? ""}
+                                onChange={(e) => handlePromoPrice(index, e.target.value)}
+                                className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500"
+                                min="0"
+                                step="0.01"
+                              />
+                            </div>
 
-                        {/* Savings Display */}
-                        {plan.originalPrice && plan.promoPrice && parseFloat(plan.promoPrice) < parseFloat(plan.originalPrice) && (
-                          <div className="col-span-2 text-center p-2 rounded-lg bg-green-500/10 border border-green-500/20">
-                            <span className="text-green-400 text-sm font-medium">
-                              💰 Customers save {(parseFloat(plan.originalPrice) - parseFloat(plan.promoPrice)).toFixed(2)} DH
-                            </span>
+                            {/* Discount Percentage */}
+                            <div>
+                              <label className="text-xs text-amber-400 mb-1 block flex items-center gap-1">
+                                📊 Discount %
+                                {plan.promoPrice && (
+                                  <span className="text-[10px] text-gray-500">🔄 auto-calc</span>
+                                )}
+                              </label>
+                              <div className="relative">
+                                <Input
+                                  type="number"
+                                  placeholder="16.67"
+                                  value={plan.discountPercentage ?? ""}
+                                  onChange={(e) => handleDiscountPercentage(index, e.target.value)}
+                                  className="bg-black/50 border-amber-500/30 text-white focus:border-amber-500 pr-8"
+                                  min="0"
+                                  max="100"
+                                  step="0.01"
+                                />
+                                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">%</span>
+                              </div>
+                            </div>
+
+                            {/* Savings Display */}
+                            {plan.originalPrice && plan.promoPrice && parseFloat(plan.promoPrice) < parseFloat(plan.originalPrice) && (
+                              <div className="col-span-2 text-center p-2 rounded-lg bg-green-500/10 border border-green-500/20">
+                                <span className="text-green-400 text-sm font-medium">
+                                  💰 Customers save {(parseFloat(plan.originalPrice) - parseFloat(plan.promoPrice)).toFixed(2)} DH
+                                </span>
+                              </div>
+                            )}
                           </div>
                         )}
+                      </>
+                    ) : (
+                      <div>
+                        <label className="text-xs text-purple-400 mb-1 block">Custom Pricing Text</label>
+                        <Input
+                          type="text"
+                          placeholder="e.g. Sur devis, Let's Talk"
+                          value={plan.price}
+                          onChange={(e) => updatePlan(index, 'price', e.target.value)}
+                          className="bg-black/50 border-purple-500/30 text-white focus:border-purple-500"
+                          required
+                        />
+                        <p className="text-[10px] text-gray-500 mt-1">This text will be displayed exactly as typed without currency.</p>
                       </div>
                     )}
                   </div>
@@ -415,7 +508,7 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                       <label className="text-xs text-gray-400 mb-1 block">Target Audience (EN)</label>
                       <Input
                         placeholder="Small businesses"
-                        value={plan.target.en}
+                        value={plan.target?.en || ''}
                         onChange={(e) => updatePlan(index, 'target.en', e.target.value)}
                         className="bg-black/50 border-white/10 text-white text-sm"
                       />
@@ -424,12 +517,97 @@ export default function PackFormModal({ open, onClose, pack, onSave }: PackFormM
                       <label className="text-xs text-gray-400 mb-1 block">Public Cible (FR)</label>
                       <Input
                         placeholder="Petites entreprises"
-                        value={plan.target.fr}
+                        value={plan.target?.fr || ''}
                         onChange={(e) => updatePlan(index, 'target.fr', e.target.value)}
                         className="bg-black/50 border-white/10 text-white text-sm"
                       />
                     </div>
                   </div>
+
+                  {/* Features */}
+                  <div className="space-y-4 pt-4 border-t border-white/10">
+                    <h5 className="text-sm font-bold text-gray-300">Pack Features (Points)</h5>
+                    <div className="grid grid-cols-2 gap-6">
+                      {/* English Features */}
+                      <div className="space-y-2">
+                        <label className="text-xs font-semibold text-gray-400">English Points</label>
+                        {plan.features?.en.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex gap-2">
+                            <Input value={feat} onChange={(e) => updateFeature(index, 'features', 'en', fIdx, e.target.value)} className="bg-black/40 h-8 text-sm" />
+                            <Button type="button" size="icon" variant="ghost" onClick={() => removeFeature(index, 'features', 'en', fIdx)} className="h-8 w-8 text-red-400 hover:bg-red-400/10 hover:text-red-300 flex-shrink-0">
+                              <Trash2 size={12} />
+                            </Button>
+                          </div>
+                        ))}
+                        <Button type="button" size="sm" variant="outline" onClick={() => addFeature(index, 'features', 'en')} className="w-full border-dashed border-white/20 text-gray-400 hover:text-white h-8 text-xs">
+                          <Plus size={12} className="mr-1" /> Add Point (EN)
+                        </Button>
+                      </div>
+                      
+                      {/* French Features */}
+                      <div className="space-y-2">
+                        <label className="text-xs font-semibold text-gray-400">French Points</label>
+                        {plan.features?.fr.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex gap-2">
+                            <Input value={feat} onChange={(e) => updateFeature(index, 'features', 'fr', fIdx, e.target.value)} className="bg-black/40 h-8 text-sm" />
+                            <Button type="button" size="icon" variant="ghost" onClick={() => removeFeature(index, 'features', 'fr', fIdx)} className="h-8 w-8 text-red-400 hover:bg-red-400/10 hover:text-red-300 flex-shrink-0">
+                              <Trash2 size={12} />
+                            </Button>
+                          </div>
+                        ))}
+                        <Button type="button" size="sm" variant="outline" onClick={() => addFeature(index, 'features', 'fr')} className="w-full border-dashed border-white/20 text-gray-400 hover:text-white h-8 text-xs">
+                          <Plus size={12} className="mr-1" /> Add Point (FR)
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Promo Features */}
+                  {plan.isPromo && (
+                    <div className="space-y-4 pt-4 border-t border-amber-500/20 bg-amber-500/5 p-4 rounded-xl mt-4">
+                      <div className="flex justify-between items-center">
+                        <h5 className="text-sm font-bold text-amber-400">Promo Features (Points)</h5>
+                        <Button type="button" size="sm" onClick={() => copyFeaturesToPromo(index)} className="h-7 text-[10px] bg-amber-500/20 text-amber-400 hover:bg-amber-500/30">
+                          <Copy size={12} className="mr-1" /> Copy from original
+                        </Button>
+                      </div>
+                      <p className="text-[10px] text-gray-400 mb-2">Specify exact points for the promotional card. Leave empty to use the original features.</p>
+                      <div className="grid grid-cols-2 gap-6">
+                        {/* English Promo Features */}
+                        <div className="space-y-2">
+                          <label className="text-xs font-semibold text-gray-400">Promo Points (EN)</label>
+                          {plan.promoFeatures?.en.map((feat, fIdx) => (
+                            <div key={fIdx} className="flex gap-2">
+                              <Input value={feat} onChange={(e) => updateFeature(index, 'promoFeatures', 'en', fIdx, e.target.value)} className="bg-black/40 border-amber-500/20 h-8 text-sm" />
+                              <Button type="button" size="icon" variant="ghost" onClick={() => removeFeature(index, 'promoFeatures', 'en', fIdx)} className="h-8 w-8 text-red-400 hover:bg-red-400/10 hover:text-red-300 flex-shrink-0">
+                                <Trash2 size={12} />
+                              </Button>
+                            </div>
+                          ))}
+                          <Button type="button" size="sm" variant="outline" onClick={() => addFeature(index, 'promoFeatures', 'en')} className="w-full border-dashed border-amber-500/30 text-amber-500 hover:text-amber-400 hover:bg-amber-500/10 h-8 text-xs">
+                            <Plus size={12} className="mr-1" /> Add Promo Point
+                          </Button>
+                        </div>
+                        
+                        {/* French Promo Features */}
+                        <div className="space-y-2">
+                          <label className="text-xs font-semibold text-gray-400">Promo Points (FR)</label>
+                          {plan.promoFeatures?.fr.map((feat, fIdx) => (
+                            <div key={fIdx} className="flex gap-2">
+                              <Input value={feat} onChange={(e) => updateFeature(index, 'promoFeatures', 'fr', fIdx, e.target.value)} className="bg-black/40 border-amber-500/20 h-8 text-sm" />
+                              <Button type="button" size="icon" variant="ghost" onClick={() => removeFeature(index, 'promoFeatures', 'fr', fIdx)} className="h-8 w-8 text-red-400 hover:bg-red-400/10 hover:text-red-300 flex-shrink-0">
+                                <Trash2 size={12} />
+                              </Button>
+                            </div>
+                          ))}
+                          <Button type="button" size="sm" variant="outline" onClick={() => addFeature(index, 'promoFeatures', 'fr')} className="w-full border-dashed border-amber-500/30 text-amber-500 hover:text-amber-400 hover:bg-amber-500/10 h-8 text-xs">
+                            <Plus size={12} className="mr-1" /> Add Promo Point
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                 </div>
               ))}
             </div>

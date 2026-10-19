@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { Banner } from "@/lib/types/admin";
+import { parseDynamicBannerText } from "@/lib/utils/bannerUtils";
 
 interface TopBannerProps {
   banner: Banner;
@@ -33,7 +34,8 @@ export default function TopBanner({ banner, language = 'en' }: TopBannerProps) {
 
   if (!isMounted || !isVisible) return null;
 
-  const message = language === 'fr' ? banner.message_fr : banner.message_en;
+  const rawMessage = language === 'fr' ? banner.message_fr : banner.message_en;
+  const message = parseDynamicBannerText(rawMessage, banner, language);
   const linkText = language === 'fr' ? banner.link_text_fr : banner.link_text_en;
 
   const animationClass = banner.animation === 'slide' 

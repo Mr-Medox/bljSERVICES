@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +29,36 @@ export default function OfferFormModal({ open, onClose, offer, onSave }: OfferFo
     active: offer?.active ?? true,
   });
 
+  useEffect(() => {
+    if (offer) {
+      setFormData({
+        titleEn: offer.title.en || "",
+        titleFr: offer.title.fr || "",
+        descriptionEn: offer.description.en || "",
+        descriptionFr: offer.description.fr || "",
+        discountValue: offer.discountValue || 0,
+        scope: offer.scope || "plan",
+        validUntil: offer.validUntil ? offer.validUntil.split('T')[0] : "",
+        showTopBanner: offer.showTopBanner ?? true,
+        showPricingBanner: offer.showPricingBanner ?? true,
+        active: offer.active ?? true,
+      });
+    } else {
+      setFormData({
+        titleEn: "",
+        titleFr: "",
+        descriptionEn: "",
+        descriptionFr: "",
+        discountValue: 0,
+        scope: "plan",
+        validUntil: "",
+        showTopBanner: true,
+        showPricingBanner: true,
+        active: true,
+      });
+    }
+  }, [offer]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -47,7 +77,8 @@ export default function OfferFormModal({ open, onClose, offer, onSave }: OfferFo
       discountPercent: formData.discountValue,
       scope: formData.scope as any,
       targetIds: formData.scope === 'plan' ? ['Pack Normal'] : [],
-      validUntil: `${formData.validUntil}T23:59:59Z`,
+      endDate: formData.validUntil ? `${formData.validUntil}T23:59:59Z` : undefined,
+      validUntil: formData.validUntil ? `${formData.validUntil}T23:59:59Z` : "",
       showTopBanner: formData.showTopBanner,
       showPricingBanner: formData.showPricingBanner,
       badgeText: {

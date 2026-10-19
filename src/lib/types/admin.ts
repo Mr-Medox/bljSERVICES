@@ -179,6 +179,10 @@ export interface PackPlan {
     fr: string[];
     en: string[];
   };
+  promoFeatures?: {
+    fr: string[];
+    en: string[];
+  };
 }
 
 export interface Offer {
@@ -219,6 +223,8 @@ export interface Banner {
   location: 'top' | 'pricing'; // Backward compatibility
   banner_type: 'top' | 'section';
   position: number;
+  offer_id?: number | null;
+  offer?: Offer;
   
   // Badge fields (for section banners)
   badge_primary_fr?: string;

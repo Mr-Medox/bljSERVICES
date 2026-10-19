@@ -55,7 +55,7 @@ function transformPlan(plan: BackendPackPlan): PackPlan {
     id: parseInt(plan.id),
     name: plan.name,
     price: plan.price,
-    originalPrice: plan.original_price,
+    originalPrice: plan.original_price ?? plan.price,
     promoPrice: plan.promo_price || undefined,
     discountPercentage: plan.discount_percentage || undefined,
     isPromo: plan.is_promo,

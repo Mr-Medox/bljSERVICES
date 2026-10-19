@@ -39,6 +39,8 @@ interface BackendBanner {
   icon_type: string;
   custom_icon_url?: string | null;
   active: boolean;
+  offer_id?: number | null;
+  offer?: any;
   created_at: string;
   updated_at: string;
 }
@@ -84,6 +86,8 @@ function transformBanner(banner: BackendBanner): Banner {
     active: banner.active,
     created_at: banner.created_at,
     updated_at: banner.updated_at,
+    offer_id: banner.offer_id,
+    offer: banner.offer,
   };
 }
 
@@ -125,6 +129,7 @@ function transformToBackend(banner: Partial<Banner>): any {
   if (banner.icon_type) data.icon_type = banner.icon_type;
   if (banner.custom_icon_url) data.custom_icon_url = banner.custom_icon_url;
   if (banner.active !== undefined) data.active = banner.active;
+  if (banner.offer_id !== undefined) data.offer_id = banner.offer_id;
   
   return data;
 }

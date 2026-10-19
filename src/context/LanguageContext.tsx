@@ -78,8 +78,23 @@ export const translations: Record<Language, any> = {
       filter: {
         all: "Tout",
         website: "Site Web",
-        ecommerce: "Site e-commerce"
-      }
+        ecommerce: "Site e-commerce",
+        app: "Applications",
+        other: "Autres"
+      },
+      page: {
+        badge: "Notre Portfolio",
+        title: "Nos Réalisations",
+        titleAccent: "Digitales.",
+        subtitle: "Découvrez les projets qui ont transformé la présence digitale de nos clients.",
+        empty: "Aucun projet dans cette catégorie",
+        resultCount: "résultats",
+        cta: {
+          title: "Vous avez un projet ?",
+          subtitle: "Transformons votre vision en une expérience digitale mémorable."
+        }
+      },
+      viewAll: "Voir tous les projets"
     },
     pricing: {
       title: "Investissez dans",
@@ -211,8 +226,23 @@ export const translations: Record<Language, any> = {
       filter: {
         all: "All",
         website: "Website",
-        ecommerce: "E-commerce Site"
-      }
+        ecommerce: "E-commerce Site",
+        app: "Applications",
+        other: "Other"
+      },
+      page: {
+        badge: "Our Portfolio",
+        title: "Our Work",
+        titleAccent: "Showcased.",
+        subtitle: "Discover the projects that transformed our clients' digital presence.",
+        empty: "No projects in this category",
+        resultCount: "results",
+        cta: {
+          title: "Have a project in mind?",
+          subtitle: "Let's turn your vision into a memorable digital experience."
+        }
+      },
+      viewAll: "View all projects"
     },
     pricing: {
       title: "Invest in",

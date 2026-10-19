@@ -35,6 +35,11 @@ export async function getPublishedProjects(options: FetchProjectsOptions = {}): 
       params.append('limit', String(options.limit));
     }
 
+    // Fetch up to 100 projects to avoid the default 15-item pagination cutoff
+    if (!options.limit) {
+      params.append('per_page', '100');
+    }
+
     const url = `${API_URL}/projects?${params.toString()}`;
     
     const response = await fetch(url, {

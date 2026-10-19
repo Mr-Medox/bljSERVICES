@@ -25,15 +25,6 @@ const nextConfig = {
       },
     ],
   },
-  // Proxy project files from Laravel storage
-  async rewrites() {
-    return [
-      {
-        source: '/projects/:slug/:path*',
-        destination: 'https://public.api.bljservices.com/storage/projects/:slug/:path*',
-      },
-    ];
-  },
 };
 
 export default nextConfig;
