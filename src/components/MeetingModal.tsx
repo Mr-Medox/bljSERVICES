@@ -90,7 +90,10 @@ export default function MeetingModal({
       setSelectedServices([]);
       setMeetingType("google_meet");
       setIsOpen(false);
-      
+
+      if (typeof window !== "undefined") {
+        window.history.pushState(null, "", "/merci");
+      }
     } catch (error: any) {
       console.error('Reservation error:', error);
       toast({
