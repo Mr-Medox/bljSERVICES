@@ -1,33 +1,16 @@
-"use client";
-
 import Script from 'next/script';
 
-interface GoogleAnalyticsProps {
-  measurementId?: string;
-}
-
 /**
- * Google Analytics Component
- * Add this to your layout to enable Google Analytics tracking
- * 
- * Usage:
- * 1. Get your GA4 Measurement ID from Google Analytics (format: G-XXXXXXXXXX)
- * 2. Add it to your .env.local: NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
- * 3. This component will automatically load GA4 tracking
+ * Google Analytics Component — Google Tag (gtag.js)
+ * Placé juste après <head> sur toutes les pages via le layout racine.
+ * ID: G-5RZSPLFGEB
  */
-export default function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
-  const gaId = measurementId || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-
-  // Don't load GA in development or if no measurement ID
-  if (!gaId || process.env.NODE_ENV === 'development') {
-    return null;
-  }
-
+export default function GoogleAnalytics() {
   return (
     <>
-      {/* Google Analytics Script */}
+      {/* Google tag (gtag.js) */}
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+        src="https://www.googletagmanager.com/gtag/js?id=G-5RZSPLFGEB"
         strategy="afterInteractive"
       />
       <Script id="google-analytics" strategy="afterInteractive">
@@ -35,9 +18,7 @@ export default function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps)
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${gaId}', {
-            page_path: window.location.pathname,
-          });
+          gtag('config', 'G-5RZSPLFGEB');
         `}
       </Script>
     </>
