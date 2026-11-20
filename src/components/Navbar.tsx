@@ -63,7 +63,9 @@ export default function Navbar() {
     { name: t('nav.services'), href: "/#services" },
     { name: t('nav.portfolio'), href: "/#portfolio" },
     { name: t('nav.pricing'), href: "/#pricing" },
+    { name: t('nav.blog') || "Blog", href: "/blog", isDirectLink: true },
     { name: t('nav.about'), href: "/#about" },
+    { name: t('nav.faq') || "FAQ", href: "/#faq" },
     { name: t('nav.contact'), href: "/#contact" },
   ];
 
@@ -205,12 +207,21 @@ export default function Navbar() {
           <ul className="flex items-center gap-8 mr-20 lg:mr-40">
             {navLinks.map((link) => (
               <li key={link.name}>
-                <button
-                  onClick={() => scrollToSection(link.href.replace('/#', ''))}
-                  className="text-[15px] font-semibold text-gray-300 hover:text-white transition-colors tracking-wide bg-transparent border-none cursor-pointer"
-                >
-                  {link.name}
-                </button>
+                {link.isDirectLink ? (
+                  <Link
+                    href={link.href}
+                    className="text-[15px] font-semibold text-gray-300 hover:text-white transition-colors tracking-wide"
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => scrollToSection(link.href.replace('/#', ''))}
+                    className="text-[15px] font-semibold text-gray-300 hover:text-white transition-colors tracking-wide bg-transparent border-none cursor-pointer"
+                  >
+                    {link.name}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -307,16 +318,30 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.3, delay: idx * 0.05 }}
                         >
-                          <button
-                            onClick={() => scrollToSection(link.href.replace('/#', ''))}
-                            className="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group bg-transparent border-none cursor-pointer"
-                          >
-                            <span className="text-lg font-bold tracking-tight">{link.name}</span>
-                            <ArrowRight 
-                              size={20} 
-                              className="text-gray-500 group-active:text-white group-active:translate-x-1 transition-all" 
-                            />
-                          </button>
+                          {link.isDirectLink ? (
+                            <Link
+                              href={link.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group"
+                            >
+                              <span className="text-lg font-bold tracking-tight">{link.name}</span>
+                              <ArrowRight 
+                                size={20} 
+                                className="text-gray-500 group-active:text-white group-active:translate-x-1 transition-all" 
+                              />
+                            </Link>
+                          ) : (
+                            <button
+                              onClick={() => scrollToSection(link.href.replace('/#', ''))}
+                              className="flex items-center justify-between w-full px-5 py-3.5 rounded-2xl text-white active:bg-white/10 transition-all group bg-transparent border-none cursor-pointer"
+                            >
+                              <span className="text-lg font-bold tracking-tight">{link.name}</span>
+                              <ArrowRight 
+                                size={20} 
+                                className="text-gray-500 group-active:text-white group-active:translate-x-1 transition-all" 
+                              />
+                            </button>
+                          )}
                         </motion.div>
                       ))}
                     </nav>

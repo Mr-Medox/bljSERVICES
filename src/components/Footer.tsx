@@ -39,6 +39,8 @@ export default function Footer() {
               <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.social.title')}</Link></li>
               <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.design.title')}</Link></li>
               <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.content.title')}</Link></li>
+              <li><Link href="#faq" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">FAQ</Link></li>
+              <li><Link href="/blog" className="text-xs md:text-base text-amber-400/90 hover:text-amber-300 transition-colors font-medium">Blog & Guides</Link></li>
             </ul>
           </div>
           

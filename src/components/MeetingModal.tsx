@@ -108,16 +108,12 @@ export default function MeetingModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger className={className || `relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-200 h-11 rounded-full shadow-xl font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300 ${fullWidth ? 'w-full' : ''}`}>
+      <DialogTrigger className={className || `relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-white text-black hover:bg-gray-100 h-11 md:h-12 rounded-full shadow-xl font-bold px-8 transition-all hover:scale-105 active:scale-95 duration-300 ${fullWidth ? 'w-full' : ''}`}>
         <span className="relative z-10 flex items-center justify-center gap-2">
           {icon}
-          {/* Default Text (disappears up on hover) */}
-          <span className="absolute transition-all duration-300 group-hover:-translate-y-4 group-hover:opacity-0">
+          {/* Main button text keeps natural width */}
+          <span className="inline-block transition-transform duration-300 group-hover:scale-105">
             {buttonText}
-          </span>
-          {/* Hover Text (appears from bottom on hover) */}
-          <span className="opacity-0 translate-y-4 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {language === 'fr' ? 'Collaborons' : "Let's Collaborate"}
           </span>
         </span>
         <div className="absolute inset-0 bg-gradient-to-r from-gray-100 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />

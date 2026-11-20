@@ -1,0 +1,20 @@
+{
+  "name": "BLJ Services — Agence Digitale Créative à Casablanca",
+  "short_name": "BLJ Services",
+  "description": "Agence digitale créative à Casablanca spécialisée en création de sites web, marketing digital, gestion des réseaux sociaux, design graphique et production de contenu.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "web", "marketing"]
+}

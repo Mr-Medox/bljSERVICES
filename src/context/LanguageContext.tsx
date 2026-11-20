@@ -18,8 +18,10 @@ export const translations: Record<Language, any> = {
       home: "Accueil",
       services: "Services",
       portfolio: "Portfolio",
-      about: "À Propos",
       pricing: "Tarifs",
+      blog: "Blog",
+      about: "À Propos",
+      faq: "FAQ",
       contact: "Contact",
       talk: "Parlons-en"
     },
@@ -166,8 +168,10 @@ export const translations: Record<Language, any> = {
       home: "Home",
       services: "Services",
       portfolio: "Portfolio",
-      about: "About",
       pricing: "Pricing",
+      blog: "Blog",
+      about: "About",
+      faq: "FAQ",
       contact: "Contact",
       talk: "Let's Talk"
     },
