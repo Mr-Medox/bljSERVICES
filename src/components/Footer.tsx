@@ -34,9 +34,9 @@ export default function Footer() {
           <div className="space-y-3 md:space-y-6">
             <h4 className="text-sm md:text-lg font-bold">{t('footer.services_title')}</h4>
             <ul className="space-y-2 md:space-y-4">
-              <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.web.title')}</Link></li>
-              <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.marketing.title')}</Link></li>
-              <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.social.title')}</Link></li>
+              <li><Link href="/services/creation-site-web-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Création Site Web Casablanca</Link></li>
+              <li><Link href="/services/site-ecommerce-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Site E-commerce Maroc</Link></li>
+              <li><Link href="/services/marketing-digital-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Marketing Digital & Ads</Link></li>
               <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.design.title')}</Link></li>
               <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.content.title')}</Link></li>
               <li><Link href="#faq" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">FAQ</Link></li>

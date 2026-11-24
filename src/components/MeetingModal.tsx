@@ -18,6 +18,7 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { createReservation } from "@/lib/api/reservations";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/lib/gtag";
 
 export default function MeetingModal({ 
   buttonText = "Parlons-en", 
@@ -79,6 +80,16 @@ export default function MeetingModal({
         services_requested: selectedServices,
         meeting_type: meetingType,
         message: formData.get('message') as string || undefined,
+      });
+
+      trackEvent("schedule_meeting", {
+        event_category: "Booking",
+        event_label: meetingType,
+        services: selectedServices.join(", "),
+      });
+      trackEvent("generate_lead", {
+        event_category: "Booking",
+        event_label: "Meeting Reserved",
       });
 
       toast({

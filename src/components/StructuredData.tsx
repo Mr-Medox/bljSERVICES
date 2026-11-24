@@ -24,7 +24,9 @@ export default function StructuredData() {
     "sameAs": [
       "https://www.instagram.com/blj__services/",
       "https://www.facebook.com/profile.php?id=61578649290043",
-      "https://www.linkedin.com/in/blj-services-2791893b8"
+      "https://www.linkedin.com/in/blj-services-2791893b8",
+      "https://clutch.co/profile/blj-services",
+      "https://www.sortlist.fr/agency/blj-services"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
@@ -59,12 +61,80 @@ export default function StructuredData() {
       "addressLocality": "Casablanca",
       "addressCountry": "MA"
     },
+    "sameAs": [
+      "https://g.page/r/CS3vt8XpRcBVEAI/review",
+      "https://clutch.co/profile/blj-services",
+      "https://www.sortlist.fr/agency/blj-services",
+      "https://www.instagram.com/blj__services/",
+      "https://www.facebook.com/profile.php?id=61578649290043"
+    ],
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33.5731,
       "longitude": -7.5898
     },
     "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "4",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "hamza Le H"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Travail ultra professionnel du début à la fin. Planification parfaite, architecture technique et organisationnelle clean et carrée, et communication au top entre le client et l'équipe. Service 10/10."
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Ahmed Saifeddine"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Superbe travail avec l'équipe BLJ Services !"
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "J.Mohammed"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Superbe travail avec l'équipe BLJ Services !"
+      },
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Achraf Lahrouchi"
+        },
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "reviewBody": "Excellente agence digitale"
+      }
+    ],
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [

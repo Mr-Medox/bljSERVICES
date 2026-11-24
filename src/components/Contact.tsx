@@ -10,6 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { createMessage } from "@/lib/api/messages";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import { trackEvent } from "@/lib/gtag";
 
 export default function Contact() {
   const { t, language } = useLanguage();
@@ -29,6 +30,11 @@ export default function Contact() {
         email: formData.get('email') as string,
         phone: formData.get('phone') as string,
         message: formData.get('message') as string,
+      });
+
+      trackEvent("generate_lead", {
+        event_category: "Contact Form",
+        event_label: "Form Submission",
       });
 
       toast({

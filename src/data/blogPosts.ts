@@ -166,4 +166,66 @@ export const blogPosts: BlogPost[] = [
       conclusion: "Une stratégie marketing réussie repose sur la cohérence entre votre image de marque, votre site web et vos campagnes d'acquisition. BLJ Services élabore des stratégies sur-mesure pour propulser votre entreprise au rang de leader de son secteur.",
     },
   },
+  {
+    slug: "paiement-en-ligne-cmi-e-commerce-maroc-guide",
+    title: "Comment intégrer le paiement par carte CMI sur un site e-commerce au Maroc ?",
+    excerpt: "Guide pratique pour accepter les cartes bancaires marocaines et internationales (CMI, Visa, Mastercard) sur votre boutique en ligne au Maroc. Démarches, coûts, sécurité et alternatives.",
+    category: "E-commerce",
+    readTime: "8 min de lecture",
+    publishedAt: "2026-03-15",
+    author: "BLJ Services",
+    keywords: [
+      "paiement CMI Maroc",
+      "intégrer paiement en ligne Maroc",
+      "paiement carte bancaire e-commerce Maroc",
+      "passerelle paiement Maroc",
+      "créer site e-commerce CMI Casablanca",
+    ],
+    content: {
+      intro: "Bien que le paiement à la livraison (Cash on Delivery) reste très répandu au Maroc, le paiement en ligne par carte bancaire connaît une accélération sans précédent. Proposer le règlement par carte bancaire marocaine (via le Centre Monétique Interbancaire - CMI) inspire confiance, réduit drastiquement les retours de colis non livrés et attire une clientèle à plus fort pouvoir d'achat. Voici la marche à suivre complète pour intégrer le paiement en ligne en 2026.",
+      sections: [
+        {
+          heading: "1. Qu'est-ce que le CMI et pourquoi est-il incontournable au Maroc ?",
+          body: [
+            "Le Centre Monétique Interbancaire (CMI) est l'opérateur historique qui gère l'ensemble des transactions électroniques par cartes bancaires émises par les banques marocaines (Attijariwafa bank, BCP, BMCE Bank of Africa, CIH, etc.).",
+            "Intégrer le CMI sur votre boutique en ligne permet à vos clients de régler leurs achats instantanément en dirhams marocains en toute sécurité grâce au protocole 3D-Secure (validation par code SMS).",
+          ],
+          bulletPoints: [
+            "Avantage majeur : Sécurisation immédiate des fonds et réduction de 80% des annulations de commande.",
+            "Compatibilité : Cartes marocaines nationales et cartes internationales (Visa, Mastercard).",
+          ],
+        },
+        {
+          heading: "2. Quelles sont les démarches administratives et bancaires ?",
+          body: [
+            "Pour obtenir l'autorisation d'opérer un terminal de paiement virtuel (TPE virtuel CMI), votre entreprise doit posséder un statut juridique officiel au Maroc (SARL, SAS, Auto-entrepreneur avec compte professionnel) et un compte bancaire professionnel.",
+            "La banque vous délivrera un contrat de Vente à Distance (VAD). Le CMI vous fournira ensuite vos clés API de test puis de production.",
+          ],
+          bulletPoints: [
+            "Pièces requises : Registre de Commerce (RC), Statuts de société, RIB bancaire professionnel, attestation d'inscription à la taxe professionnelle.",
+            "Délai d'obtention : Comptez entre 1 et 3 semaines selon votre banque.",
+          ],
+        },
+        {
+          heading: "3. L'intégration technique sur votre site e-commerce",
+          body: [
+            "L'intégration technique consiste à connecter votre plateforme de vente (WooCommerce, Shopify, solution personnalisée Next.js) aux serveurs sécurisés du CMI.",
+            "Chez BLJ Services à Casablanca, nous prenons en charge 100% de l'intégration technique : configuration des modules sécurisés, tests de transaction en environnement sandbox (banc d'essai), et passage en production sans interruption de service.",
+          ],
+        },
+        {
+          heading: "4. Les alternatives et compléments au CMI",
+          body: [
+            "Selon votre modèle économique, il est souvent judicieux d'associer le CMI à d'autres méthodes pour offrir une flexibilité maximale à vos acheteurs :",
+          ],
+          bulletPoints: [
+            "Le Cash on Delivery (Paiement à la livraison) : Reste indispensable pour les clients méfiants ou non bancarisés au Maroc.",
+            "Stripe : Idéal si vous vendez également à des clients internationaux en devises (Euros, Dollars).",
+            "Le virement bancaire instantané : Très prisé pour les commandes de montants élevés ou B2B.",
+          ],
+        },
+      ],
+      conclusion: "Un site e-commerce combinant le paiement par carte CMI et le paiement à la livraison maximise vos taux de conversion. L'équipe de BLJ Services vous accompagne dans la conception de votre boutique en ligne et l'intégration clé en main de vos passerelles de paiement. Contactez-nous dès aujourd'hui pour concrétiser votre projet e-commerce au Maroc.",
+    },
+  },
 ];

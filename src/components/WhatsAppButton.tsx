@@ -2,11 +2,19 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { trackEvent } from "@/lib/gtag";
 
 export default function WhatsAppButton() {
   const [showButton, setShowButton] = useState(false);
   const phoneNumber = "212663342036"; // Morocco WhatsApp number
-  const message = "Bonjour BLJ Services, je souhaite avoir plus d'informations.";
+  const message = "Bonjour BLJ Services, j'ai vu votre site web et je souhaite avoir un devis / des informations pour mon projet digital à Casablanca.";
+
+  const handleClick = () => {
+    trackEvent("click_whatsapp", {
+      event_category: "Engagement",
+      event_label: "Floating WhatsApp Button",
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,6 +52,7 @@ export default function WhatsAppButton() {
           href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={handleClick}
           className="group fixed bottom-16 sm:bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex h-12 w-12 md:h-14 md:w-14 items-center rounded-full bg-black text-white transition-all duration-500 overflow-hidden hover:w-[150px] hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
           aria-label="Contactez-nous sur WhatsApp"
         >

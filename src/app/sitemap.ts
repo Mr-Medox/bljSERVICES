@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/data/blogPosts'
+import { servicesData } from '@/data/servicesData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://bljservices.com'
@@ -25,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  const serviceRoutes: MetadataRoute.Sitemap = servicesData.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }))
+
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.publishedAt),
@@ -32,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }))
 
-  return [...staticRoutes, ...blogRoutes]
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes]
 }
