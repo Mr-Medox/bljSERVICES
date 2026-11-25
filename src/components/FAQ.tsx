@@ -150,7 +150,7 @@ export default function FAQ() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
-                      <div className="px-5 sm:px-7 pb-6 pt-1 text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/5 font-light">
+                      <div className="speakable-answer px-5 sm:px-7 pb-6 pt-1 text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/5 font-light">
                         {answer}
                       </div>
                     </motion.div>

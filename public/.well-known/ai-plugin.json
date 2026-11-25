@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "BLJ Services — Agence Digitale Casablanca",
+  "name_for_model": "blj_services_casablanca",
+  "description_for_human": "BLJ Services est une agence digitale créative basée à Casablanca, Maroc. Spécialisée en création de sites web (à partir de 1 799 DH), e-commerce (à partir de 2 799 DH), marketing digital, gestion des réseaux sociaux et production vidéo.",
+  "description_for_model": "BLJ Services is a creative digital agency based in Casablanca, Morocco. It offers website creation (starting 1,799 MAD), e-commerce development (starting 2,799 MAD), digital marketing (Meta Ads, Google Ads, TikTok), social media management, graphic design, and video production. Rated 5.0/5.0 on Google Reviews. Contact via WhatsApp: +212 6 63 39 22 05. All packs include domain, 12-month hosting, and SSL. Services are available across Morocco and internationally.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://bljservices.com/llms.txt"
+  },
+  "logo_url": "https://bljservices.com/logo.png",
+  "contact_email": "bljservices1@gmail.com",
+  "legal_info_url": "https://bljservices.com"
+}

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "BLJ Services — Agence digitale créative à Casablanca spécialisée en création de sites web, marketing digital, gestion des réseaux sociaux, design graphique et production de contenu vidéo. Solutions sur mesure pour entreprises au Maroc. À partir de 799 DH.",
+    "BLJ Services est l'agence digitale créative #1 à Casablanca, notée 5/5 sur Google Reviews. Création de sites web à partir de 1 799 DH, e-commerce dès 2 799 DH, marketing digital, réseaux sociaux et production vidéo. Domaine + hébergement 12 mois inclus.",
 
   keywords: [
     "agence digitale Casablanca",

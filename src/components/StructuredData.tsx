@@ -222,7 +222,114 @@ export default function StructuredData() {
     "publisher": {
       "@type": "Organization",
       "name": "BLJ Services"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://bljservices.com/blog?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
     }
+  };
+
+  // AEO: Speakable Schema — tells voice assistants (Google Assistant, Siri, Alexa)
+  // which sections of the page to read aloud as direct answers
+  const speakableSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "BLJ Services — Agence Digitale Créative à Casablanca",
+    "url": "https://bljservices.com",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#faq", ".speakable-answer", "h1", "h2"]
+    },
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "BLJ Services"
+    }
+  };
+
+  // AEO: BreadcrumbList — helps Google show breadcrumb navigation in search results
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://bljservices.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://bljservices.com/#services"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Blog",
+        "item": "https://bljservices.com/blog"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "FAQ",
+        "item": "https://bljservices.com/#faq"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Contact",
+        "item": "https://bljservices.com/#contact"
+      }
+    ]
+  };
+
+  // AEO: HowTo Schema — appears as rich snippet "How to create a website in Casablanca"
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Comment créer un site web professionnel à Casablanca avec BLJ Services",
+    "description": "Guide étape par étape pour créer votre site web professionnel à Casablanca, du brief initial à la mise en ligne, avec l'agence BLJ Services.",
+    "totalTime": "P14D",
+    "estimatedCost": {
+      "@type": "MonetaryAmount",
+      "currency": "MAD",
+      "value": "1799"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Contactez BLJ Services pour un brief gratuit",
+        "text": "Réservez un appel gratuit de 15 minutes via WhatsApp (+212 6 63 39 22 05) ou notre formulaire de contact pour discuter de vos objectifs, votre cible à Casablanca et le type de site souhaité.",
+        "url": "https://bljservices.com/#contact"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Validation de la maquette UI/UX",
+        "text": "Notre équipe design conçoit une maquette visuelle moderne alignée avec votre identité de marque. Vous validez le rendu avant tout développement.",
+        "url": "https://bljservices.com/services/creation-site-web-casablanca"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Développement et intégration",
+        "text": "Nous développons votre site en Next.js avec un design 100% responsive mobile-first, SEO local optimisé et bouton WhatsApp intégré.",
+        "url": "https://bljservices.com/services/creation-site-web-casablanca"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Mise en ligne et formation",
+        "text": "Votre site est déployé sur votre nom de domaine avec hébergement sécurisé et SSL inclus. Vous recevez une formation complète pour gérer votre site en toute autonomie.",
+        "url": "https://bljservices.com/#pricing"
+      }
+    ]
   };
 
   const faqSchema = {
@@ -289,6 +396,18 @@ export default function StructuredData() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
     </>
   );
