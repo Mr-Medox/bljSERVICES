@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -7,7 +7,12 @@ import Providers from "@/components/Providers";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import StructuredData from "@/components/StructuredData";
 
-const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "700", "900"] });
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+});
 
 const baseUrl = "https://bljservices.com";
 
