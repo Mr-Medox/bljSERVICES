@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
-import Link from "next/link";
 import { blogPosts } from "@/data/blogPosts";
-import { ArrowUpRight, BookOpen, Clock, Calendar, Sparkles } from "lucide-react";
+import { BookOpen, Sparkles } from "lucide-react";
 import MeetingModal from "@/components/MeetingModal";
+import BlogListClient from "@/components/BlogListClient";
 
 export const metadata: Metadata = {
   title: "Blog & Guides — Conseils Web & Marketing Digital au Maroc",
@@ -58,51 +59,10 @@ export default function BlogIndexPage() {
           </p>
         </div>
 
-        {/* Blog Post Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {blogPosts.map((post) => (
-            <article
-              key={post.slug}
-              className="group flex flex-col justify-between rounded-3xl bg-neutral-950/70 border border-white/10 p-6 sm:p-7 hover:border-white/30 hover:bg-neutral-900/60 transition-all duration-300 shadow-xl hover:-translate-y-1.5"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs text-gray-400">
-                  <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-medium text-amber-300">
-                    {post.category}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-gray-500">
-                    <Clock size={12} />
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-
-                <h2 className="text-xl font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors line-clamp-2 leading-snug">
-                  <Link href={`/blog/${post.slug}`}>
-                    {post.title}
-                  </Link>
-                </h2>
-
-                <p className="text-gray-400 text-sm leading-relaxed line-clamp-3 font-light">
-                  {post.excerpt}
-                </p>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                  <Calendar size={12} />
-                  <span>{post.publishedAt}</span>
-                </div>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-bold text-white group-hover:text-amber-300 transition-colors"
-                >
-                  Lire l'article
-                  <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        {/* Blog Post Grid with Search & Category Filters */}
+        <Suspense fallback={<div className="text-center py-12 text-gray-400">Chargement des articles...</div>}>
+          <BlogListClient posts={blogPosts} />
+        </Suspense>
 
         {/* CTA Footer banner */}
         <div className="mt-16 p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-neutral-900 via-neutral-950 to-black border border-white/10 text-center space-y-6">

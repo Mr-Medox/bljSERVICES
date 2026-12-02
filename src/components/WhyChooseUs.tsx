@@ -76,12 +76,12 @@ export default function WhyChooseUs() {
                    ))}
                  </div>
                  <h4 className="text-xl md:text-2xl lg:text-3xl font-black tracking-tight leading-tight mb-4 md:mb-6">
-                   &ldquo;Une expertise rare qui a transformé notre vision en succès digital.&rdquo;
+                   &ldquo;Travail ultra professionnel du début à la fin. Service 10/10, je recommande les yeux fermés !&rdquo;
                  </h4>
                  <div className="w-10 md:w-12 h-0.5 md:h-1 bg-black/20 mb-6 md:mb-8 rounded-full" />
                  <div>
-                   <span className="block font-black text-lg md:text-xl">Client Satisfait</span>
-                   <span className="block text-gray-500 font-bold tracking-widest uppercase text-[10px] md:text-xs">Directrice de MISSPO</span>
+                   <span className="block font-black text-lg md:text-xl">hamza Le H</span>
+                   <span className="block text-gray-500 font-bold tracking-widest uppercase text-[10px] md:text-xs">Avis Google Vérifié • 5.0 / 5</span>
                  </div>
                </div>
 

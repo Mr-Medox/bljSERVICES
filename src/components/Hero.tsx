@@ -67,6 +67,16 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="w-full lg:w-[55%] space-y-6 lg:space-y-8 text-center lg:text-left"
           >
+            {/* Local SEO & Authority Badge — Premium Dark Luxury Pill */}
+            <div className="inline-flex mx-auto lg:mx-0 p-[1px] rounded-full bg-gradient-to-r from-amber-500/40 via-white/25 to-amber-500/40 shadow-[0_0_25px_rgba(245,158,11,0.12)] group/badge">
+              <div className="relative overflow-hidden inline-flex items-center py-2 px-5 rounded-full bg-neutral-950/90 backdrop-blur-xl">
+                <div className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/badge:animate-shine pointer-events-none" />
+                <span className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-amber-200">
+                  {t('hero.badge')}
+                </span>
+              </div>
+            </div>
+
             {/* Title - Always visible */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-black tracking-tighter text-white flex flex-col leading-tight">
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">

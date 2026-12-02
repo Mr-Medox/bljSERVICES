@@ -8,10 +8,10 @@
     "type": "none"
   },
   "api": {
-    "type": "openapi",
-    "url": "https://bljservices.com/llms.txt"
+    "type": "json",
+    "url": "https://bljservices.com/agency.json"
   },
   "logo_url": "https://bljservices.com/logo.png",
   "contact_email": "bljservices1@gmail.com",
-  "legal_info_url": "https://bljservices.com"
+  "legal_info_url": "https://bljservices.com/mentions-legales"
 }

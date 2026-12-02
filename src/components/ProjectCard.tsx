@@ -31,10 +31,13 @@ interface ProjectCardProps {
 }
 
 function getProjectHref(project: ProjectCardData): { href: string; external: boolean } {
+  if (project.slug) {
+    return { href: `/portfolio/${project.slug}`, external: false };
+  }
   if (project.url) {
     return { href: project.url, external: true };
   }
-  return { href: `/projects/${project.slug || "project"}/index.html`, external: true };
+  return { href: "/portfolio", external: false };
 }
 
 /** Generate a consistent gradient from project title for fallback */
@@ -92,7 +95,7 @@ export default function ProjectCard({
           {hasImage ? (
             <Image
               src={project.image}
-              alt={project.title}
+              alt={`${project.title} — Réalisation BLJ Services Agence Web Casablanca`}
               fill
               unoptimized
               onError={() => setImgError(true)}

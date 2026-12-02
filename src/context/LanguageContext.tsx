@@ -26,9 +26,10 @@ export const translations: Record<Language, any> = {
       talk: "Parlons-en"
     },
     hero: {
+      badge: "Agence Web Casablanca • Agence Digitale Maroc",
       title: "Élevez votre entreprise,",
       titleAccent: "Au-delà des limites.",
-      description: "Chaque entreprise a une histoire ; nous lui donnons la puissance digitale qu'elle mérite. En fusionnant créativité visuelle et intelligence technique, nous créons des expériences mémorables qui captivent vos prospects et accélèrent votre développement. Passez de l'ombre à l'influence.",
+      description: "BLJ Services — votre agence web à Casablanca et agence digitale au Maroc. Spécialisés en création site web Casablanca, e-commerce, marketing digital et branding, nous transformons votre présence en ligne en véritable levier de croissance.",
       cta_explorer: "Explorer Services",
       cta_talk: "Parlons-en",
       hover_reveal: "Survoler pour révéler",
@@ -176,9 +177,10 @@ export const translations: Record<Language, any> = {
       talk: "Let's Talk"
     },
     hero: {
+      badge: "Web Agency Casablanca • Digital Agency Morocco",
       title: "Elevate Your Business,",
       titleAccent: "Beyond Limits.",
-      description: "Every company has a story; we give it the digital power it deserves. By merging visual creativity with technical intelligence, we create memorable experiences that captivate your prospects and accelerate your development. Move from shadow to influence.",
+      description: "BLJ Services — your web agency in Casablanca and digital agency in Morocco. Specialized in website creation, e-commerce, digital marketing, and branding, we turn your online presence into measurable growth.",
       cta_explorer: "Explore Services",
       cta_talk: "Let's Talk",
       hover_reveal: "Hover to Reveal",

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "organization": {
+    "name": "BLJ Services",
+    "alternate_name": "BLJ Services — Agence Digitale Créative",
+    "type": "Digital Agency",
+    "location": {
+      "city": "Casablanca",
+      "country": "Morocco",
+      "area_served": ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès", "Agadir", "Maroc", "International"]
+    },
+    "website": "https://bljservices.com",
+    "contact": {
+      "email": "bljservices1@gmail.com",
+      "whatsapp": ["+212663392205", "+212663342036"],
+      "languages": ["French", "Arabic", "English"]
+    },
+    "rating": {
+      "score": 5.0,
+      "max": 5.0,
+      "review_count": 4,
+      "source": "Google Reviews",
+      "review_url": "https://g.page/r/CS3vt8XpRcBVEAI/review"
+    },
+    "profiles": {
+      "clutch": "https://clutch.co/profile/blj-services",
+      "sortlist": "https://www.sortlist.fr/agency/blj-services",
+      "instagram": "https://www.instagram.com/blj__services/",
+      "facebook": "https://www.facebook.com/profile.php?id=61578649290043",
+      "linkedin": "https://www.linkedin.com/in/blj-services-2791893b8"
+    }
+  },
+  "services": [
+    {
+      "name": "Création de Site Web Vitrine",
+      "slug": "creation-site-web-casablanca",
+      "url": "https://bljservices.com/services/creation-site-web-casablanca",
+      "starting_price_mad": 1799,
+      "packs": [
+        { "name": "Pack Normal", "price_mad": 1799, "delivery": "7-14 jours" },
+        { "name": "Pack Plus", "price_mad": 2999, "delivery": "7-14 jours" }
+      ],
+      "included": ["Nom de domaine 12 mois", "Hébergement 12 mois", "Certificat SSL", "SEO local Casablanca", "Design mobile-first"]
+    },
+    {
+      "name": "Création de Site E-commerce",
+      "slug": "site-ecommerce-casablanca",
+      "url": "https://bljservices.com/services/site-ecommerce-casablanca",
+      "starting_price_mad": 2799,
+      "packs": [
+        { "name": "Pack E-commerce Starter", "price_mad": 2799, "delivery": "2-4 semaines" },
+        { "name": "Pack E-commerce Pro", "price_mad": 5499, "delivery": "2-4 semaines" }
+      ],
+      "included": ["Paiement CMI / Stripe", "Cash on Delivery", "Gestion commandes WhatsApp/Email"]
+    },
+    {
+      "name": "Marketing Digital & Publicité Ads",
+      "slug": "marketing-digital-casablanca",
+      "url": "https://bljservices.com/services/marketing-digital-casablanca",
+      "pricing": "Sur devis",
+      "channels": ["Meta Ads", "Google Ads", "TikTok Ads"]
+    },
+    {
+      "name": "Gestion des Réseaux Sociaux",
+      "slug": "gestion-reseaux-sociaux-casablanca",
+      "url": "https://bljservices.com/services/gestion-reseaux-sociaux-casablanca",
+      "starting_price_mad": 1299,
+      "billing": "monthly"
+    },
+    {
+      "name": "Design Graphique & Identité Visuelle",
+      "slug": "design-graphique-casablanca",
+      "url": "https://bljservices.com/services/design-graphique-casablanca",
+      "pricing": "Sur devis"
+    },
+    {
+      "name": "Production de Contenu Vidéo",
+      "slug": "creation-contenu-video-casablanca",
+      "url": "https://bljservices.com/services/creation-contenu-video-casablanca",
+      "starting_price_mad": 2999
+    }
+  ],
+  "links": {
+    "portfolio": "https://bljservices.com/portfolio",
+    "blog": "https://bljservices.com/blog",
+    "llms": "https://bljservices.com/llms.txt",
+    "llms_full": "https://bljservices.com/llms-full.txt",
+    "legal": "https://bljservices.com/mentions-legales",
+    "privacy": "https://bljservices.com/politique-confidentialite"
+  }
+}

@@ -37,8 +37,9 @@ export default function Footer() {
               <li><Link href="/services/creation-site-web-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Création Site Web Casablanca</Link></li>
               <li><Link href="/services/site-ecommerce-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Site E-commerce Maroc</Link></li>
               <li><Link href="/services/marketing-digital-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">Marketing Digital & Ads</Link></li>
-              <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.design.title')}</Link></li>
-              <li><Link href="#services" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.content.title')}</Link></li>
+              <li><Link href="/services/gestion-reseaux-sociaux-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.social.title')}</Link></li>
+              <li><Link href="/services/design-graphique-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.design.title')}</Link></li>
+              <li><Link href="/services/creation-contenu-video-casablanca" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">{t('services.content.title')}</Link></li>
               <li><Link href="#faq" className="text-xs md:text-base text-gray-400 hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/blog" className="text-xs md:text-base text-amber-400/90 hover:text-amber-300 transition-colors font-medium">Blog & Guides</Link></li>
             </ul>
@@ -55,8 +56,17 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="w-full flex justify-center items-center pt-6 md:pt-8 border-t border-white/10 text-white text-xs md:text-base">
-          <p className="text-center">&copy; {new Date().getFullYear()} BLJ Services. All rights reserved.</p>
+        <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 md:pt-8 border-t border-white/10 text-gray-400 text-xs md:text-sm">
+          <p className="text-center text-white">&copy; {new Date().getFullYear()} BLJ Services. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link href="/mentions-legales" className="hover:text-white transition-colors">
+              Mentions légales
+            </Link>
+            <span className="text-white/20">•</span>
+            <Link href="/politique-confidentialite" className="hover:text-white transition-colors">
+              Confidentialité
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

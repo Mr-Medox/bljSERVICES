@@ -37,8 +37,8 @@ export default function About() {
             <div className="space-y-4 md:space-y-6 text-gray-400 text-base md:text-lg lg:text-xl leading-relaxed font-light">
               <p>
                 {language === 'fr' 
-                  ? "Fondée sur la conviction que les expériences digitales doivent être aussi marquantes que belles, BLJ Services a vu le jour pour redéfinir les standards des agences créatives." 
-                  : "Founded on the belief that digital experiences should be as impactful as they are beautiful, BLJ Services emerged to redefine the standard of creative agencies."}
+                  ? "Basée à Casablanca, BLJ Services est une agence digitale Maroc née d'une conviction simple : la création site web Casablanca doit allier design d'exception, vitesse et rentabilité." 
+                  : "Based in Casablanca, BLJ Services is a digital agency in Morocco built on a clear conviction: web creation should combine exceptional design, speed, and measurable ROI."}
               </p>
               <p className="border-l-2 border-white/20 pl-6 italic">
                 {language === 'fr'
@@ -47,8 +47,8 @@ export default function About() {
               </p>
               <p>
                 {language === 'fr'
-                  ? "Qu'il s'agisse de concevoir une plateforme e-commerce fluide, de lancer une campagne TikTok virale ou de repositionner l'image d'un leader du marché, nous apportons de la précision à chaque pixel."
-                  : "Whether it's crafting a seamless e-commerce platform, launching a viral TikTok campaign, or rebranding a corporate giant, we bring precision to every pixel."}
+                  ? "En tant qu'agence web Casablanca de référence, nous accompagnons PME et marques au Maroc dans la conception de sites vitrines, plateformes e-commerce, campagnes publicitaires et contenus vidéo à fort impact."
+                  : "As a leading web agency in Casablanca, we help SMEs and brands across Morocco build showcase websites, e-commerce platforms, ad campaigns, and high-impact video content."}
               </p>
             </div>
             
@@ -58,7 +58,7 @@ export default function About() {
                 <span className="text-xs md:text-sm font-medium text-gray-400 tracking-widest uppercase">{t('about.stats.projects')}</span>
               </div>
               <div className="flex flex-col gap-1.5 md:gap-2">
-                <span className="text-4xl md:text-5xl lg:text-6xl font-black text-white">87%</span>
+                <span className="text-4xl md:text-5xl lg:text-6xl font-black text-white">5.0/5</span>
                 <span className="text-xs md:text-sm font-medium text-gray-400 tracking-widest uppercase">{t('about.stats.satisfaction')}</span>
               </div>
               <div className="flex flex-col gap-1.5 md:gap-2">
