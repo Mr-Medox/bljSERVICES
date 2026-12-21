@@ -31,11 +31,11 @@ interface ProjectCardProps {
 }
 
 function getProjectHref(project: ProjectCardData): { href: string; external: boolean } {
+  if (project.url && project.url.trim() !== "") {
+    return { href: project.url, external: true };
+  }
   if (project.slug) {
     return { href: `/portfolio/${project.slug}`, external: false };
-  }
-  if (project.url) {
-    return { href: project.url, external: true };
   }
   return { href: "/portfolio", external: false };
 }
