@@ -183,3 +183,8 @@
   - [x] **Rendre la recherche Blog fonctionnelle (`src/app/(public)/blog/page.tsx` + `src/components/BlogListClient.tsx`)** : barre de recherche `?q=` + filtres par catégorie alignés avec `SearchAction`.
   - [x] **Optimiser les images & la configuration Next.js (`next.config.mjs`)** : `images.formats: ['image/avif', 'image/webp']`, `compress: true`, et `<Image />` optimisé dans `Services.tsx`.
 
+---
+
+## 5️⃣ Note à ne pas oublier — Google Search Console (Clics stagnants)
+- [ ] **Travailler sur la stagnation du nombre de clics dans Google Search Console** *(noté le 18/12/2026)* : analyser les requêtes/impressions, améliorer le CTR (titres & meta descriptions), le positionnement des pages clés et la visibilité organique.
+

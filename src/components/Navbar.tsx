@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Globe, Sparkles, ArrowRight } from "lucide-react";
 import MeetingModal from "./MeetingModal";
+import VenomSymbioteEffect from "./VenomSymbioteEffect";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { bannersApi } from "@/lib/api/banners";
@@ -254,7 +255,12 @@ export default function Navbar() {
               </div>
             </div>
 
-            <MeetingModal buttonText={t('nav.talk')} />
+            <VenomSymbioteEffect>
+              <MeetingModal
+                buttonText={t('nav.talk')}
+                className="relative overflow-hidden group inline-flex items-center justify-center whitespace-nowrap text-sm bg-black text-white hover:text-black border border-white/60 hover:border-white h-10 md:h-11 rounded-full shadow-[0_0_20px_rgba(0,0,0,0.9)] font-bold px-7 transition-all hover:scale-105 active:scale-95 duration-300"
+              />
+            </VenomSymbioteEffect>
           </div>
         </div>
 
