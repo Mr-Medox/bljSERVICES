@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts } from "@/data/blogPosts";
-import { ArrowLeft, Clock, Calendar, CheckCircle2, Share2, Sparkles } from "lucide-react";
+import { servicesData } from "@/data/servicesData";
+import { ArrowLeft, ArrowUpRight, Clock, Calendar, CheckCircle2, Sparkles } from "lucide-react";
 import MeetingModal from "@/components/MeetingModal";
 
 interface Props {
@@ -97,22 +98,69 @@ export default async function BlogPostPage({ params }: Props) {
     "keywords": post.keywords.join(", "),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://bljservices.com",
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://bljservices.com/blog",
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": post.title,
+        "item": `https://bljservices.com/blog/${post.slug}`,
+      },
+    ],
+  };
+
+  // Smart mapping from blog category to relevant service pages for internal linking
+  const relatedSlugsByCategory: Record<string, string[]> = {
+    "E-commerce": ["site-ecommerce-casablanca", "creation-site-web-casablanca"],
+    "Digital Marketing": ["marketing-digital-casablanca", "creation-site-web-casablanca"],
+    "Web Development": ["creation-site-web-casablanca", "site-ecommerce-casablanca"],
+    "Guide": ["creation-site-web-casablanca", "marketing-digital-casablanca"],
+  };
+  const relatedServiceSlugs = relatedSlugsByCategory[post.category] || ["creation-site-web-casablanca", "site-ecommerce-casablanca"];
+  const relatedServices = servicesData.filter((s) => relatedServiceSlugs.includes(s.slug));
+  const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
+
   return (
     <article className="pt-28 md:pt-36 pb-24 bg-black text-white min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <div className="container px-4 md:px-6 max-w-4xl mx-auto space-y-10">
         {/* Breadcrumb & Back */}
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Fil d'Ariane" className="flex items-center gap-2 text-xs sm:text-sm text-gray-400">
+            <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <span>/</span>
+            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+            <span>/</span>
+            <span className="text-white font-medium truncate max-w-[200px] sm:max-w-xs">{post.category}</span>
+          </nav>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
           >
-            <ArrowLeft size={16} />
-            Retour à tous les articles
+            <ArrowLeft size={15} />
+            Tous les articles
           </Link>
         </div>
 
@@ -182,6 +230,60 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </div>
         </div>
+
+        {/* Smart Internal Linking: Related Services & Articles */}
+        <section className="pt-6 space-y-6 not-prose">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              Nos Solutions Associées
+            </span>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">
+              Passez à l&apos;action avec BLJ Services à Casablanca
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {relatedServices.map((srv) => (
+              <Link
+                key={srv.slug}
+                href={`/services/${srv.slug}`}
+                className="group p-5 rounded-2xl bg-neutral-950 border border-white/10 hover:border-amber-400/40 transition-all flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                    {srv.hero.badge}
+                  </span>
+                  <h4 className="font-bold text-white group-hover:text-amber-300 transition-colors">
+                    {srv.hero.title} {srv.hero.titleAccent}
+                  </h4>
+                  <p className="text-xs text-gray-400 line-clamp-2">{srv.metaDescription}</p>
+                </div>
+                <ArrowUpRight size={18} className="text-gray-400 group-hover:text-amber-400 shrink-0 mt-1" />
+              </Link>
+            ))}
+          </div>
+
+          {otherPosts.length > 0 && (
+            <div className="pt-2 space-y-3">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400">
+                À lire aussi sur le blog
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {otherPosts.map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/blog/${other.slug}`}
+                    className="group p-4 rounded-xl bg-neutral-950/70 border border-white/10 hover:border-white/25 transition-all flex items-center justify-between gap-3"
+                  >
+                    <span className="text-sm font-medium text-gray-200 group-hover:text-white line-clamp-1">
+                      {other.title}
+                    </span>
+                    <ArrowUpRight size={15} className="text-amber-400 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
 
         {/* Share & Call To Action Box */}
         <div className="mt-12 p-8 sm:p-10 rounded-3xl bg-neutral-900/90 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">

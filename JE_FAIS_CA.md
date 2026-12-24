@@ -83,3 +83,24 @@
 - **Liaison des 5 cartes Services & des 6 liens Footer** vers leurs pages respectives : `src/components/Services.tsx`, `src/components/Footer.tsx`
 - **Mise à jour des fichiers IA avec les 6 pages services** : `public/llms.txt`, `public/agency.json`
 - **Création de ce journal chronologique** : `JE_FAIS_CA.md`
+
+
+---
+
+## 📅 21 – 23 Décembre 2026 *(Commit `423ddac`)*
+
+### 11. Animation Venom Header, Déploiement Hostinger & Sitemap Live
+- **Ajout de l'effet cordes blanches style Venom** sur le bouton *Parlons-en / Let's Talk* du header : `src/components/VenomSymbioteEffect.tsx`, `src/components/Navbar.tsx`
+- **Déploiement sur Hostinger** (`bljservices.com`) et vérification live de la Meta Description + `sitemap.xml` (**23 URLs actives**)
+- **Re-soumission de `sitemap.xml` dans Google Search Console** (`https://www.bljservices.com/`)
+- **Réorganisation de `ROADMAP_SEO_GEO_BLJ.md`** en plan d'action priorisé *(Bing Places mis en pause)*
+
+---
+
+## 📅 24 Décembre 2026 *(En attente de `git push`)*
+
+### 12. Optimisation CTR Google Search Console & Maillage Interne
+- **Analyse des Performances Search Console** (558 impressions, 12 clics, position moyenne 16,1)
+- **Optimisation des `metaTitle` et `metaDescription` CTR** (suppression du suffixe dupliqué et mise en avant des prix/5★) sur les 6 pages services (`src/data/servicesData.ts`) et l'article CMI (`src/data/blogPosts.ts`)
+- **Ajout de `BreadcrumbList` Schema + `FAQPage` Schema + maillage interne intelligent** entre articles de blog et pages services : `src/app/(public)/blog/[slug]/page.tsx`, `src/app/(public)/services/[slug]/page.tsx`
+- **Préparation du kit d'acquisition & autorité** : modèles d'avis Google, message WhatsApp de collecte et article LinkedIn/Medium avec backlinks

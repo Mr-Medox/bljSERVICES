@@ -37,8 +37,8 @@ export interface ServiceLandingPage {
 export const servicesData: ServiceLandingPage[] = [
   {
     slug: "creation-site-web-casablanca",
-    metaTitle: "Création de Site Web à Casablanca | Agence Web & Vitrine — BLJ Services",
-    metaDescription: "Agence de création de site web à Casablanca. Conception de sites vitrines modernes, responsives et ultra-rapides pour entreprises au Maroc. À partir de 1 799 DH avec hébergement & SEO inclus.",
+    metaTitle: "Création Site Web Casablanca dès 1 799 DH (5★ Google) — Devis Gratuit",
+    metaDescription: "Création site web Casablanca clé en main dès 1 799 DH : design mobile-first, domaine + hébergement 12 mois inclus, SEO local et WhatsApp. Agence notée 5/5.",
     keywords: [
       "création site web Casablanca",
       "créer un site internet Casablanca",
@@ -148,8 +148,8 @@ export const servicesData: ServiceLandingPage[] = [
   },
   {
     slug: "site-ecommerce-casablanca",
-    metaTitle: "Création de Site E-commerce à Casablanca | Boutique en Ligne Maroc — BLJ Services",
-    metaDescription: "Création de boutique e-commerce à Casablanca et au Maroc. Paiement en ligne (CMI, Stripe) ou Cash on Delivery, gestion des commandes et design optimisé pour convertir. Dès 2 799 DH.",
+    metaTitle: "Création Site E-commerce Casablanca dès 2 799 DH (Paiement CMI & COD)",
+    metaDescription: "Lancez votre boutique en ligne au Maroc dès 2 799 DH : paiement carte CMI / Stripe, Cash on Delivery, gestion commandes WhatsApp et formation incluse.",
     keywords: [
       "création site e-commerce Casablanca",
       "boutique en ligne Maroc",
@@ -258,8 +258,8 @@ export const servicesData: ServiceLandingPage[] = [
   },
   {
     slug: "marketing-digital-casablanca",
-    metaTitle: "Agence Marketing Digital à Casablanca | Publicité Ads & Croissance — BLJ Services",
-    metaDescription: "Agence de marketing digital axée sur la performance à Casablanca. Campagnes publicitaires Meta Ads (Facebook/Instagram), Google Ads, TikTok et acquisition de clients au Maroc.",
+    metaTitle: "Agence Marketing Digital Casablanca — Meta, Google & TikTok Ads (ROI)",
+    metaDescription: "Agence marketing digital à Casablanca : campagnes Meta Ads, Google Ads et TikTok Ads ciblées au Maroc pour générer des leads qualifiés et booster vos ventes.",
     keywords: [
       "agence marketing digital Casablanca",
       "publicité Meta Ads Maroc",
@@ -366,8 +366,8 @@ export const servicesData: ServiceLandingPage[] = [
   },
   {
     slug: "gestion-reseaux-sociaux-casablanca",
-    metaTitle: "Gestion Réseaux Sociaux à Casablanca | Community Management Maroc — BLJ Services",
-    metaDescription: "Agence de community management et gestion des réseaux sociaux à Casablanca. Création de contenu Instagram, TikTok, Facebook et LinkedIn pour développer votre audience et vos ventes au Maroc. Dès 1 299 DH/mois.",
+    metaTitle: "Gestion Réseaux Sociaux Casablanca dès 1 299 DH/mois — Community Manager",
+    metaDescription: "Community management à Casablanca dès 1 299 DH/mois : création de contenu Instagram, TikTok, Facebook et LinkedIn, calendrier éditorial et reporting mensuel.",
     keywords: [
       "gestion réseaux sociaux Casablanca",
       "community management Casablanca",
@@ -474,8 +474,8 @@ export const servicesData: ServiceLandingPage[] = [
   },
   {
     slug: "design-graphique-casablanca",
-    metaTitle: "Design Graphique & Identité Visuelle à Casablanca | Logo & Branding — BLJ Services",
-    metaDescription: "Studio de design graphique à Casablanca. Création de logo professionnel, charte graphique, identité visuelle complète et supports marketing pour entreprises au Maroc.",
+    metaTitle: "Design Graphique & Création Logo Casablanca — Identité Visuelle Maroc",
+    metaDescription: "Studio design graphique à Casablanca : création de logo professionnel, charte graphique complète, supports print/digital et fichiers vectoriels HD. Devis gratuit.",
     keywords: [
       "design graphique Casablanca",
       "création logo Casablanca",
@@ -580,8 +580,8 @@ export const servicesData: ServiceLandingPage[] = [
   },
   {
     slug: "creation-contenu-video-casablanca",
-    metaTitle: "Production Vidéo & Création de Contenu à Casablanca | Reels & TikTok — BLJ Services",
-    metaDescription: "Agence de production vidéo et création de contenu à Casablanca. Tournage professionnel, montage dynamique, Reels Instagram, TikTok et vidéos publicitaires au Maroc. À partir de 2 999 DH.",
+    metaTitle: "Production Vidéo Casablanca dès 2 999 DH — Reels, TikTok & Pub 4K",
+    metaDescription: "Production vidéo à Casablanca dès 2 999 DH : tournage 4K, montage dynamique, Reels Instagram, TikToks et vidéos publicitaires avec scripts et sous-titres.",
     keywords: [
       "production vidéo Casablanca",
       "création contenu vidéo Maroc",

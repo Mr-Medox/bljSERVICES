@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { servicesData } from "@/data/servicesData";
+import { blogPosts } from "@/data/blogPosts";
 import MeetingModal from "@/components/MeetingModal";
 import { 
   Check, 
@@ -124,6 +125,56 @@ export default async function ServiceDetailPage({ params }: Props) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://bljservices.com",
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": "https://bljservices.com/#services",
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": service.hero.badge,
+        "item": `https://bljservices.com/services/${service.slug}`,
+      },
+    ],
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": service.faq.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a,
+      },
+    })),
+  };
+
+  const relatedBlogSlugsByService: Record<string, string[]> = {
+    "creation-site-web-casablanca": ["prix-creation-site-web-maroc-guide-complet", "comment-choisir-meilleure-agence-web-casablanca"],
+    "site-ecommerce-casablanca": ["paiement-en-ligne-cmi-e-commerce-maroc-guide", "prix-creation-site-web-maroc-guide-complet"],
+    "marketing-digital-casablanca": ["strategie-marketing-digital-pme-maroc-guide", "referencement-seo-aeo-maroc-guide"],
+    "gestion-reseaux-sociaux-casablanca": ["strategie-marketing-digital-pme-maroc-guide", "comment-choisir-meilleure-agence-web-casablanca"],
+    "design-graphique-casablanca": ["comment-choisir-meilleure-agence-web-casablanca", "prix-creation-site-web-maroc-guide-complet"],
+    "creation-contenu-video-casablanca": ["strategie-marketing-digital-pme-maroc-guide", "referencement-seo-aeo-maroc-guide"],
+  };
+  const relatedPostSlugs = relatedBlogSlugsByService[service.slug] || [];
+  const relatedPosts = blogPosts.filter((p) => relatedPostSlugs.includes(p.slug));
+  const otherServices = servicesData.filter((s) => s.slug !== service.slug).slice(0, 3);
+
   const getIcon = (name: string) => {
     switch (name) {
       case "Smartphone": return <Smartphone size={24} className="text-amber-400" />;
@@ -146,6 +197,14 @@ export default async function ServiceDetailPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-16 md:space-y-24">
@@ -312,6 +371,60 @@ export default async function ServiceDetailPage({ params }: Props) {
             ))}
           </div>
         </section>
+
+        {/* Internal Linking: Related Blog Guides & Other Services */}
+        {(relatedPosts.length > 0 || otherServices.length > 0) && (
+          <section className="space-y-8 pt-4">
+            {relatedPosts.length > 0 && (
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">Guides Experts</span>
+                  <h2 className="text-xl sm:text-2xl font-black">Articles recommandés sur ce sujet</h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {relatedPosts.map((post) => (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group p-6 rounded-2xl bg-neutral-950 border border-white/10 hover:border-amber-400/40 transition-all flex items-start justify-between gap-4"
+                    >
+                      <div className="space-y-1.5">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                          {post.category} • {post.readTime}
+                        </span>
+                        <h3 className="font-bold text-white group-hover:text-amber-300 transition-colors leading-snug">
+                          {post.title}
+                        </h3>
+                        <p className="text-xs text-gray-400 line-clamp-2">{post.excerpt}</p>
+                      </div>
+                      <ArrowRight size={18} className="text-gray-400 group-hover:text-amber-400 shrink-0 mt-1" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {otherServices.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="text-xs uppercase tracking-widest text-gray-400 font-bold">
+                  Découvrir nos autres services à Casablanca
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  {otherServices.map((other) => (
+                    <Link
+                      key={other.slug}
+                      href={`/services/${other.slug}`}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-amber-400/40 text-xs sm:text-sm text-gray-200 hover:text-white transition-all"
+                    >
+                      <span>{other.hero.badge}</span>
+                      <ArrowRight size={13} className="text-amber-400" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Final CTA Banner */}
         <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-neutral-900 via-neutral-950 to-black border border-white/10 text-center space-y-6">

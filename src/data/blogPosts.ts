@@ -168,8 +168,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "paiement-en-ligne-cmi-e-commerce-maroc-guide",
-    title: "Comment intégrer le paiement par carte CMI sur un site e-commerce au Maroc ?",
-    excerpt: "Guide pratique pour accepter les cartes bancaires marocaines et internationales (CMI, Visa, Mastercard) sur votre boutique en ligne au Maroc. Démarches, coûts, sécurité et alternatives.",
+    title: "Paiement CMI Maroc (2026) : Comment l'intégrer sur votre site e-commerce ?",
+    excerpt: "Intégrez le paiement en ligne CMI (Visa/Mastercard) sur votre boutique au Maroc : dossier, frais, délais d'activation et alternatives (Stripe, COD). Guide 2026.",
     category: "E-commerce",
     readTime: "8 min de lecture",
     publishedAt: "2026-03-15",
