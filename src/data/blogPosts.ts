@@ -315,4 +315,106 @@ export const blogPosts: BlogPost[] = [
       conclusion: "L'AEO n'est plus une option en 2026, c'est une nécessité pour toute entreprise marocaine qui veut capter les clients qui posent leurs questions aux IA et aux assistants vocaux. Chez BLJ Services, nous intégrons l'AEO dans chaque projet web que nous livrons. Contactez-nous pour un audit gratuit de votre présence AEO et découvrez comment devenir LA réponse dans votre secteur à Casablanca et au Maroc.",
     },
   },
+  {
+    slug: "creer-site-web-medecin-clinique-cabinet-maroc",
+    title: "Créer un site web pour médecin, dentiste ou clinique au Maroc en 2026",
+    excerpt: "Comment un médecin, dentiste ou cabinet médical à Casablanca peut attirer de nouveaux patients grâce à un site web médical moderne, la prise de rendez-vous WhatsApp et le SEO local Google Maps.",
+    category: "Guide",
+    readTime: "6 min de lecture",
+    publishedAt: "2026-12-29",
+    author: "BLJ Services",
+    keywords: [
+      "création site web médecin Maroc",
+      "site internet cabinet médical Casablanca",
+      "site web dentiste Casablanca",
+      "marketing médical Maroc",
+      "SEO médecin Casablanca",
+    ],
+    content: {
+      intro: "Aujourd'hui au Maroc, avant de prendre rendez-vous chez un médecin, un dentiste ou un spécialiste à Casablanca, le premier réflexe du patient est de chercher son nom ou sa spécialité sur Google et Google Maps. Un cabinet qui ne possède pas de site web professionnel perd chaque semaine des dizaines de patients qualifiés au profit de confrères mieux visibles en ligne.",
+      sections: [
+        {
+          heading: "1. Pourquoi un site web est indispensable pour un cabinet médical au Maroc ?",
+          body: [
+            "Les annuaires médicaux généralistes vous mettent en concurrence directe avec des dizaines d'autres praticiens sur la même page. Avoir votre propre site web vous permet de présenter votre parcours, vos diplômes, vos spécialités et vos équipements dans un cadre rassurant.",
+            "C'est aussi un puissant levier de confiance (E-E-A-T) pour les patients qui recherchent des soins spécialisés (implantologie dentaire, dermatologie, kinésithérapie, ophtalmologie, chirurgie) à Casablanca, Rabat ou Marrakech.",
+          ],
+          bulletPoints: [
+            "Présentation claire de vos actes, spécialités et horaires d'ouverture",
+            "Localisation Google Maps intégrée pour faciliter l'accès au cabinet",
+            "Prise de rendez-vous instantanée par WhatsApp ou formulaire sécurisé",
+          ],
+        },
+        {
+          heading: "2. Les fonctionnalités essentielles d'un site web médical performant",
+          body: [
+            "Chez BLJ Services à Casablanca, nous concevons des sites médicaux épurés et rapides sur mobile (plus de 85 % des patients cherchent depuis leur téléphone) incluant uniquement ce qui convertit réellement :",
+          ],
+          bulletPoints: [
+            "Design sobre, rassurant et conforme à l'image professionnelle du corps médical",
+            "Bouton de prise de rendez-vous rapide connecté au WhatsApp du secrétariat",
+            "Pages dédiées par spécialité pour apparaître sur Google (ex : « dentiste Maârif Casablanca »)",
+            "Vitesse de chargement optimale et certificat SSL (HTTPS) inclus",
+          ],
+        },
+        {
+          heading: "3. Quel budget prévoir pour un site web de cabinet médical à Casablanca ?",
+          body: [
+            "Pas besoin d'investir des montants démesurés. Notre Pack Normal à 1 799 DH couvre déjà l'essentiel pour un cabinet (jusqu'à 5 pages, nom de domaine, hébergement 12 mois, SSL, bouton WhatsApp et SEO local), tandis que le Pack Plus à 2 999 DH offre une architecture multi-spécialités plus complète avec suivi analytique.",
+          ],
+        },
+      ],
+      conclusion: "Un site web médical bien structuré, couplé à une fiche Google Business optimisée, rentabilise son investissement dès les premiers nouveaux patients. Contactez BLJ Services à Casablanca pour lancer le site de votre cabinet en 7 à 14 jours.",
+    },
+  },
+  {
+    slug: "agence-web-vs-freelance-maroc-comparatif",
+    title: "Agence web vs Freelance au Maroc : Quel choix et quel budget en 2026 ?",
+    excerpt: "Faut-il confier la création de votre site web à un freelance ou à une agence digitale à Casablanca ? Comparatif honnête sur les prix, les délais, la fiabilité, le SEO et le suivi après livraison.",
+    category: "Guide",
+    readTime: "6 min de lecture",
+    publishedAt: "2026-12-29",
+    author: "BLJ Services",
+    keywords: [
+      "agence web vs freelance Maroc",
+      "choisir agence web Casablanca",
+      "prix développeur web Maroc",
+      "création site internet Maroc comparatif",
+      "BLJ Services Casablanca",
+    ],
+    content: {
+      intro: "Lorsque vous souhaitez créer un site web ou lancer une boutique e-commerce au Maroc, vous recevez souvent des propositions très différentes : un freelance à bas prix sur les réseaux sociaux d'un côté, et des agences aux devis élevés de l'autre. Comment faire le bon choix sans risquer de perdre votre temps ni votre argent ?",
+      sections: [
+        {
+          heading: "1. Le Freelance : flexible mais risqué pour un projet complet",
+          body: [
+            "Un bon freelance peut convenir pour une petite retouche ponctuelle. En revanche, un site qui rapporte des clients demande 4 compétences distinctes : le design UI/UX, le développement technique rapide, le référencement SEO/AEO et la stratégie de conversion.",
+            "Il est très rare qu'une seule personne maîtrise ces 4 métiers. De plus, en cas d'indisponibilité ou d'abandon en cours de route, votre projet peut rester bloqué plusieurs semaines sans support.",
+          ],
+          bulletPoints: [
+            "Avantage : tarif parfois plus bas pour des besoins très simples",
+            "Limites : dépendance à une seule personne, SEO souvent oublié, suivi après-vente incertain",
+          ],
+        },
+        {
+          heading: "2. L'Agence Digitale Structurée : équipe complète et résultats durables",
+          body: [
+            "Une agence digitale réunit développeurs, designers graphiques et spécialistes SEO/Ads sous un même toit. Chaque étape est planifiée avec un cahier des charges clair, des maquettes validées et des tests complets sur mobile avant la mise en ligne.",
+          ],
+          bulletPoints: [
+            "Code propre et rapide (Next.js / React) optimisé pour Google dès le premier jour",
+            "Identité visuelle professionnelle et rédaction orientée conversion WhatsApp",
+            "Continuité garantie : domaine, hébergement 12 mois, sécurité SSL et formation inclus",
+          ],
+        },
+        {
+          heading: "3. L'approche hybride de BLJ Services à Casablanca",
+          body: [
+            "Chez BLJ Services (notée 5.0/5 sur Google Reviews), nous combinons la qualité et la garantie d'une agence digitale complète avec des tarifs transparents accessibles aux PME et entrepreneurs marocains : site vitrine dès 1 799 DH et e-commerce dès 2 799 DH, livrés en 1 à 3 semaines sans frais cachés.",
+          ],
+        },
+      ],
+      conclusion: "Choisir entre un freelance et une agence dépend de votre objectif : si votre site est un simple test, un freelance peut suffire ; si vous voulez un véritable outil commercial capable de vous placer sur Google et de convertir vos visiteurs à Casablanca et au Maroc, une agence transparente comme BLJ Services est l'investissement le plus sûr.",
+    },
+  },
 ];

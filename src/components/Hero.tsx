@@ -86,6 +86,9 @@ export default function Hero() {
               <span className="block italic font-light text-transparent bg-clip-text bg-gradient-to-r from-white/95 to-white/40 mt-2 md:mt-3 lg:mt-5 text-2xl sm:text-3xl md:text-4xl lg:text-5xl drop-shadow-[0_2px_10px_rgba(255,255,255,0.05)]">
                 {t('hero.titleAccent')}
               </span>
+              <span className="block not-italic font-semibold tracking-wide text-amber-300/90 text-xs sm:text-sm md:text-base mt-3">
+                {t('hero.seoSubtitle')}
+              </span>
             </h1>
 
             {/* Description - Responsive & legible on mobile */}

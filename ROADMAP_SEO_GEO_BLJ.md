@@ -1,6 +1,6 @@
 # 🚀 AVANCEMENT SEO, GEO, AEO, AIO & SXO — BLJ SERVICES
 
-> **Site :** [bljservices.com](https://bljservices.com) | **Dernière mise à jour :** 24 Décembre 2026  
+> **Site :** [bljservices.com](https://bljservices.com) | **Dernière mise à jour :** 29 Décembre 2026  
 > **Objectif :** Positionner BLJ Services en #1 sur Google, Bing et les moteurs IA (ChatGPT, Perplexity, Claude, Copilot).
 
 ---
@@ -9,8 +9,8 @@
 
 | Partie | Statut | Progression |
 |---|:---:|:---:|
-| **Code & Technique (SEO, GEO, AEO, AIO, SXO, CRO)** | ✅ Terminé *(optimisations CTR & maillage interne du 24/12 à pusher)* | **100%** |
-| **Actions Externes (Google, Bing, Avis, Backlinks, Ads)** | 🟡 En cours *(reste indexation des 6 URLs + Bing Webmaster)* | **~75%** |
+| **Code & Technique (SEO, GEO, AEO, AIO, SXO, CRO)** | ✅ Terminé 100% *(modifs du 24–29/12 prêtes pour `git push`)* | **100%** |
+| **Actions Externes (Google, Bing, Avis, Backlinks, Ads)** | 🟡 En cours *(reste déploiement, Search Console & Bing Webmaster)* | **~75%** |
 
 ---
 
@@ -24,13 +24,15 @@
 ### 2. 📈 Google Search Console — Débloquer les clics stagnants *(Priorité #1)*
 - [x] **Re-soumettre `sitemap.xml` dans Google Search Console** *(terminé le 23/12/2026 — 23 URLs actives dans `sitemap.xml`)*.
 - [x] **Analyser Performances Search Console & optimiser les titres/meta CTR** *(terminé le 24/12/2026 — `servicesData.ts` & `blogPosts.ts` + `BreadcrumbList` / `FAQPage` Schema & maillage interne blog ↔ services ; à déployer)*.
-- [ ] Déployer (`git push` + Hostinger Redéployer), puis demander l'indexation (`Demander une indexation`) dans Google Search Console (`https://www.bljservices.com/`) pour ces 6 URLs :
-  - [ ] `https://www.bljservices.com/services/creation-site-web-casablanca`
-  - [ ] `https://www.bljservices.com/services/site-ecommerce-casablanca`
-  - [ ] `https://www.bljservices.com/blog/paiement-en-ligne-cmi-e-commerce-maroc-guide`
-  - [ ] `https://www.bljservices.com/services/gestion-reseaux-sociaux-casablanca`
-  - [ ] `https://www.bljservices.com/services/design-graphique-casablanca`
-  - [ ] `https://www.bljservices.com/services/creation-contenu-video-casablanca`
+- [ ] Déployer (`git push` + Hostinger Redéployer), ajouter la propriété **`https://bljservices.com/`** (sans `www`) dans Google Search Console + soumettre `sitemap.xml`, puis demander l'indexation (`Demander une indexation`) pour ces URLs :
+  - [ ] `https://bljservices.com/services/creation-site-web-casablanca`
+  - [ ] `https://bljservices.com/services/site-ecommerce-casablanca`
+  - [ ] `https://bljservices.com/blog/paiement-en-ligne-cmi-e-commerce-maroc-guide`
+  - [ ] `https://bljservices.com/services/gestion-reseaux-sociaux-casablanca`
+  - [ ] `https://bljservices.com/services/design-graphique-casablanca`
+  - [ ] `https://bljservices.com/services/creation-contenu-video-casablanca`
+  - [ ] `https://bljservices.com/blog/creer-site-web-medecin-clinique-cabinet-maroc`
+  - [ ] `https://bljservices.com/blog/agence-web-vs-freelance-maroc-comparatif`
 
 ### 3. 🔎 Bing Webmaster Tools & Bing Places
 - [ ] Dans **Bing Webmaster Tools** (`https://www.bing.com/webmasters`), cliquer sur **`Live URL`** → **`Request indexing`** pour `https://www.bljservices.com/` *(vérifier que l'erreur `Meta Description` a disparu)*.
@@ -55,9 +57,9 @@
 ### SEO Technique & SXO
 - [x] `src/app/sitemap.ts` — Sitemap dynamique (accueil, portfolio, études de cas `/portfolio/[slug]`, 6 pages services, 5 articles blog, pages légales).
 - [x] `src/app/robots.ts` — Autorise Google + bots IA (`GPTBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Google-Extended`).
-- [x] `src/app/layout.tsx` — Métadonnées locales Casablanca/Maroc, Open Graph, Twitter Cards, Meta Description optimisée **153 caractères** (Google + Bing).
-- [x] `next.config.mjs` — `compress: true` et formats images `avif` / `webp`.
-- [x] `src/components/Hero.tsx` & `src/context/LanguageContext.tsx` — Badge Dark Luxury + mots-clés cibles (*Agence web Casablanca*, *Création site web Casablanca*, *Agence digitale Maroc*).
+- [x] `src/app/layout.tsx`, `src/app/favicon.ico`, `public/favicon-48.png`, `icon-192.png`, `icon-512.png` — Métadonnées locales Casablanca/Maroc, Meta Description **153 caractères** et **Favicon haute-contraste** pour Google Search.
+- [x] `next.config.mjs` — `compress: true`, formats images `avif` / `webp` et **redirection permanente `www` ➔ `https://bljservices.com`**.
+- [x] `src/components/Hero.tsx` & `src/context/LanguageContext.tsx` — Badge Dark Luxury + mots-clés cibles dans `<h1>` et description (*Agence web Casablanca*, *Création site web Casablanca*, *Agence digitale Maroc*).
 - [x] `src/components/Services.tsx` — Rendu SSR complet + 5 cartes cliquables vers leurs pages dédiées + `<Image />` optimisé.
 - [x] `src/components/About.tsx` & `src/components/WhyChooseUs.tsx` — Mots-clés locaux, stat `5.0/5` et vrai avis Google vérifié.
 - [x] `src/app/not-found.tsx` — Page 404 personnalisée avec liens rapides & WhatsApp.
@@ -73,8 +75,8 @@
   4. `/services/gestion-reseaux-sociaux-casablanca`
   5. `/services/design-graphique-casablanca`
   6. `/services/creation-contenu-video-casablanca`
-- [x] **5 articles de blog SEO/AEO** (`src/data/blogPosts.ts`, `/blog/[slug]`).
-- [x] **Études de cas Portfolio** (`/portfolio/[slug]/page.tsx` + `src/components/ProjectCard.tsx` avec `CreativeWork` Schema & `alt` SEO).
+- [x] **7 articles de blog SEO/AEO & E-E-A-T** (`src/data/blogPosts.ts`, `/blog/[slug]` avec bloc auteur vérifié) — incluant médecins/cliniques Maroc & comparatif agence vs freelance.
+- [x] **Études de cas Portfolio** (`/portfolio/[slug]/page.tsx` + `src/components/ProjectCard.tsx` avec `CreativeWork`, `BreadcrumbList` Schema, maillage interne services & `alt` SEO).
 - [x] **Section Témoignages Google** (`src/components/Testimonials.tsx`) — 4 vrais avis 5★ + lien Google Reviews.
 - [x] **Pages légales E-E-A-T** (`/mentions-legales`, `/politique-confidentialite`) liées dans `src/components/Footer.tsx`.
 

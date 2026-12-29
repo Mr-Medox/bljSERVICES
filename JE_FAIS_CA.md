@@ -104,3 +104,17 @@
 - **Optimisation des `metaTitle` et `metaDescription` CTR** (suppression du suffixe dupliqué et mise en avant des prix/5★) sur les 6 pages services (`src/data/servicesData.ts`) et l'article CMI (`src/data/blogPosts.ts`)
 - **Ajout de `BreadcrumbList` Schema + `FAQPage` Schema + maillage interne intelligent** entre articles de blog et pages services : `src/app/(public)/blog/[slug]/page.tsx`, `src/app/(public)/services/[slug]/page.tsx`
 - **Préparation du kit d'acquisition & autorité** : modèles d'avis Google, message WhatsApp de collecte et article LinkedIn/Medium avec backlinks
+
+
+---
+
+## 📅 28 – 29 Décembre 2026 *(En attente de `git push`)*
+
+### 13. Correction Favicon Google, SEO Pillars & Contenu E-E-A-T
+- **Correction du favicon invisible sur Google Search** : génération d'icônes haute-contraste (logo noir sur fond blanc) `src/app/favicon.ico`, `public/favicon-48.png`, `public/icon-192.png`, `public/icon-512.png`, `public/apple-touch-icon.png` + mise à jour `src/app/layout.tsx` & `public/manifest.json`
+- **Création du suivi SEO complet** : `SEO_PILLARS_BLJ.md` (Technical, On-Page, Content E-E-A-T, Off-Page)
+- **Mise à niveau On-Page de `/portfolio/[slug]`** : ajout de `BreadcrumbList` Schema, fil d'Ariane visible et maillage interne vers les pages services (`src/app/(public)/portfolio/[slug]/page.tsx`)
+- **Renforcement E-E-A-T sur le Blog** : ajout du bloc *Expertise Vérifiée / Équipe BLJ Services* (`src/app/(public)/blog/[slug]/page.tsx`)
+- **Ajout de 2 nouveaux articles Long-tail Maroc** (`src/data/blogPosts.ts`, total **7 articles**) : sites pour médecins/cliniques au Maroc & comparatif Agence web vs Freelance
+- **Unification canonique & Redirection permanente `www` ➔ `https://bljservices.com`** (`next.config.mjs`)
+- **Renforcement du `<h1>` sur la page d'accueil** (`src/components/Hero.tsx`, `src/context/LanguageContext.tsx`) : intégration des mots-clés cibles dans le H1

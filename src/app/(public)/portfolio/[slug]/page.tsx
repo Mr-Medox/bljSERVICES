@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getPublishedProjectBySlug } from "@/lib/api/server-projects";
+import { servicesData } from "@/data/servicesData";
 import MeetingModal from "@/components/MeetingModal";
 import {
   ArrowLeft,
@@ -10,6 +11,7 @@ import {
   CheckCircle2,
   Globe,
   Layers,
+  ShieldCheck,
   Sparkles,
   Tag,
 } from "lucide-react";
@@ -102,6 +104,44 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Accueil",
+        item: "https://bljservices.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Portfolio",
+        item: "https://bljservices.com/portfolio",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: `https://bljservices.com/portfolio/${project.slug}`,
+      },
+    ],
+  };
+
+  // Match project type to relevant service pages for internal linking
+  const serviceSlugsByType: Record<string, string[]> = {
+    "e-commerce": ["site-ecommerce-casablanca", "marketing-digital-casablanca"],
+    website: ["creation-site-web-casablanca", "marketing-digital-casablanca"],
+    app: ["creation-site-web-casablanca", "design-graphique-casablanca"],
+    other: ["design-graphique-casablanca", "creation-contenu-video-casablanca"],
+  };
+  const relatedSlugs = serviceSlugsByType[project.type] || [
+    "creation-site-web-casablanca",
+    "site-ecommerce-casablanca",
+  ];
+  const relatedServices = servicesData.filter((s) => relatedSlugs.includes(s.slug));
+
   const highlights = [
     "Architecture moderne et responsive mobile-first adaptée aux utilisateurs au Maroc",
     "Optimisation des performances, vitesse de chargement et structure SEO locale",
@@ -114,16 +154,27 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <div className="container px-4 md:px-6 max-w-5xl mx-auto space-y-10">
-        {/* Back link */}
-        <div>
+        {/* Breadcrumb & Back link */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Fil d'Ariane" className="flex items-center gap-2 text-xs sm:text-sm text-gray-400">
+            <Link href="/" className="hover:text-white transition-colors">Accueil</Link>
+            <span>/</span>
+            <Link href="/portfolio" className="hover:text-white transition-colors">Portfolio</Link>
+            <span>/</span>
+            <span className="text-white font-medium truncate max-w-[180px] sm:max-w-xs">{project.title}</span>
+          </nav>
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-gray-400 hover:text-white transition-colors"
           >
-            <ArrowLeft size={16} />
-            Retour au portfolio
+            <ArrowLeft size={15} />
+            Tous les projets
           </Link>
         </div>
 
@@ -244,6 +295,45 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             )}
           </aside>
         </div>
+
+        {/* Experience & Related Services Internal Linking */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                Expertise &amp; Offres Associées
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                Services déployés sur ce type de projet
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+              <ShieldCheck size={14} />
+              Réalisé par BLJ Services (5.0/5 Google)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {relatedServices.map((srv) => (
+              <Link
+                key={srv.slug}
+                href={`/services/${srv.slug}`}
+                className="group p-5 rounded-2xl bg-neutral-950 border border-white/10 hover:border-amber-400/40 transition-all flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                    {srv.hero.badge}
+                  </span>
+                  <h3 className="font-bold text-white group-hover:text-amber-300 transition-colors">
+                    {srv.hero.title} {srv.hero.titleAccent}
+                  </h3>
+                  <p className="text-xs text-gray-400 line-clamp-2">{srv.metaDescription}</p>
+                </div>
+                <ArrowUpRight size={18} className="text-gray-400 group-hover:text-amber-400 shrink-0 mt-1" />
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Bottom CTA */}
         <div className="p-8 sm:p-10 rounded-3xl bg-neutral-900/90 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">

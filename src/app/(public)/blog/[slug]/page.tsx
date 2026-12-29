@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogPosts } from "@/data/blogPosts";
 import { servicesData } from "@/data/servicesData";
-import { ArrowLeft, ArrowUpRight, Clock, Calendar, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clock, Calendar, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import MeetingModal from "@/components/MeetingModal";
 
 interface Props {
@@ -230,6 +230,29 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </div>
         </div>
+
+        {/* E-E-A-T Author & Agency Trust Box */}
+        <aside className="p-6 sm:p-7 rounded-2xl bg-neutral-950 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 not-prose">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
+              <ShieldCheck size={15} />
+              <span>Expertise Vérifiée • 5.0 / 5 sur Google Reviews</span>
+            </div>
+            <h3 className="text-lg font-bold text-white">
+              Rédigé par l&apos;équipe {post.author} — Agence Digitale à Casablanca
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-2xl">
+              Nos développeurs, designers et experts SEO/Ads accompagnent les PME, médecins, commerçants et marques marocaines dans la création de sites web rapides (Next.js) et l&apos;acquisition de clients à Casablanca et partout au Maroc.
+            </p>
+          </div>
+          <Link
+            href="/portfolio"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 hover:border-amber-400/50 text-xs sm:text-sm font-semibold text-white transition-all"
+          >
+            Voir nos réalisations
+            <ArrowUpRight size={15} className="text-amber-400" />
+          </Link>
+        </aside>
 
         {/* Smart Internal Linking: Related Services & Articles */}
         <section className="pt-6 space-y-6 not-prose">
