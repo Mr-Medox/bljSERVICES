@@ -114,6 +114,7 @@ export const metadata: Metadata = {
   category: "technology",
 
   other: {
+    "msvalidate.01": "82C188287364BA39AC4830B0234ED0F4",
     "geo.region": "MA-CAS",
     "geo.placename": "Casablanca",
     "geo.position": "33.5731;-7.5898",

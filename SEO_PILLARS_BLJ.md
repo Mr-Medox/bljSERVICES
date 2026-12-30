@@ -66,6 +66,6 @@
 
 ## 5️⃣ مهام مباشرة بعد الديبلوي (Google Search Console)
 
-- [ ] **الديبلوي أونلاين:** `git push` + **Hostinger Redéployer** *(باش يتفعل التحويل الدائم، الفافيكون الكحل، المقالين الجداد، وربط Portfolio)*.
-- [ ] **إضافة الخاصية الرسمية فـ Google Search Console:** الفوق على اليسار دير **« Ajouter une propriété »** وزيد **`https://bljservices.com/`** (بدون `www`) أو خاصية **Domaine: `bljservices.com`** *(التحقق عبر ملف HTML راه ديجا خدام فالموقع)*.
+- [x] **الديبلوي أونلاين:** `git push` + **Hostinger Redéployer** *(تم التحقق أونلاين يوم 30/12/2026 — تحويل `308` من `www` ➔ `https://bljservices.com` خدام و`sitemap.xml` فيه 25 رابط)*.
+- [x] **إضافة الخاصية الرسمية فـ Google Search Console:** *(30/12/2026)* تمت إضافة **`https://bljservices.com/`** بدون `www` وتفعيلها بنجاح.
 - [ ] **إرسال `sitemap.xml` فـ الخاصية الجديدة:** صيفط `sitemap.xml` باش يطلعو **الـ 7 مقالات** + **الـ 6 صفحات خدمات** + **دراسات الحالة** + **اللوغو الجديد الكحل** فـ نتائج Google.
