@@ -23,6 +23,7 @@
 - [x] **Sitemap** (`src/app/sitemap.ts`) — كيجينيري **23 رابط** أوتوماتيكياً وتم إرساله لـ Google Search Console.
 - [x] **Noindex للصفحة الخاصة** (`src/app/(public)/merci/page.tsx`) — محمية بـ `index: false` باش ما تزاحمش الصفحات المهمة.
 - [x] **Favicon Google Search haute-contraste** *(29/12/2026)* — لوغو كحل على خلفية بيضاء (`src/app/favicon.ico`, `public/favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) + `layout.tsx` & `manifest.json`.
+- [x] **IndexNow (Bing & ChatGPT Instant Indexing)** *(31/12/2026)* — ملف المفتاح `public/ddc9c0bfe89a4e9f8c01ad7fad564aab.txt` + سكريبت الإرسال الفوري `scripts/indexnow-ping.mjs` *(تشغيلو بعد الديبلوي)*.
 - [x] **Redirections (تحويل دائم)** *(29/12/2026)* — تحويل أوتوماتيك دائم من `www.bljservices.com` إلى `https://bljservices.com` فـ `next.config.mjs`.
 - [x] **Canonicals (توحيد الرابط الأصلي)** *(29/12/2026)* — جميع الصفحات و`sitemap.xml` و`robots.ts` موحدين على `https://bljservices.com` *(تأكد فقط تضيف خاصية `https://bljservices.com/` أو Domaine `bljservices.com` فـ Search Console)*.
 

@@ -118,3 +118,11 @@
 - **Ajout de 2 nouveaux articles Long-tail Maroc** (`src/data/blogPosts.ts`, total **7 articles**) : sites pour médecins/cliniques au Maroc & comparatif Agence web vs Freelance
 - **Unification canonique & Redirection permanente `www` ➔ `https://bljservices.com`** (`next.config.mjs`)
 - **Renforcement du `<h1>` sur la page d'accueil** (`src/components/Hero.tsx`, `src/context/LanguageContext.tsx`) : intégration des mots-clés cibles dans le H1
+
+---
+
+## 📅 30 – 31 Décembre 2026
+
+### 14. Bing Webmaster Verification & IndexNow
+- **Ajout de la balise de vérification Bing** (`msvalidate.01`) dans `src/app/layout.tsx` et validation de `https://bljservices.com/`
+- **Configuration complète d'IndexNow** : création du fichier clé `public/ddc9c0bfe89a4e9f8c01ad7fad564aab.txt` et du script `scripts/indexnow-ping.mjs` pour soumettre instantanément toutes les URLs du sitemap à Bing / ChatGPT Search
