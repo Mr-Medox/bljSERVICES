@@ -106,12 +106,12 @@ export default function Services() {
         {/* --------------------------------------------------
             DESKTOP - Pure CSS accordion, SSR-friendly
         -------------------------------------------------- */}
-        <div className="hidden md:flex srv-track w-full flex-row gap-3 h-[55vh] min-h-[380px] max-h-[580px] rounded-[3rem] overflow-hidden bg-black border border-white/10 p-3 shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
+        <div className="hidden md:flex srv-track w-full flex-row gap-3 h-[60vh] min-h-[480px] max-h-[600px] rounded-[2.5rem] overflow-hidden bg-black border border-white/10 p-3 shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
           {services.map((service, idx) => (
             <Link
               key={idx}
               href={service.href}
-              className="srv-card relative flex flex-col cursor-pointer overflow-hidden rounded-[2.8rem]"
+              className="srv-card relative flex flex-col cursor-pointer overflow-hidden rounded-[2rem]"
               style={{ height: "100%" }}
             >
               {/* ── BG image layer ── */}
@@ -128,37 +128,37 @@ export default function Services() {
                   className={`srv-overlay absolute inset-0 bg-gradient-to-t ${service.gradient} to-transparent`}
                 />
                 {/* Deep bottom darkening */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20" />
                 {/* Noise */}
                 <div className="absolute inset-0 opacity-[0.12] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
               </div>
 
-              {/* ── Content ── */}
-              <div className="relative z-20 flex flex-col h-full p-10 justify-end">
+              {/* ── Collapsed Title (centered vertically, never clips) ── */}
+              <div className="srv-title-collapsed absolute inset-0 z-10 flex items-center justify-center py-8 px-3 pointer-events-none">
+                <span className="srv-title-vertical font-black tracking-tight text-white text-lg lg:text-xl xl:text-[22px] leading-none">
+                  {service.title}
+                </span>
+              </div>
 
-                {/* Icon */}
-                <div className="mb-8">
-                  <div className="srv-icon w-16 h-16 rounded-[1.5rem] backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-2xl">
-                    <service.icon size={28} strokeWidth={2.5} />
+              {/* ── Expanded Content ── */}
+              <div className="relative z-20 flex flex-col h-full p-7 lg:p-9 justify-between">
+
+                {/* Icon — top-left with extra top margin for clear visibility */}
+                <div className="mt-3 lg:mt-4">
+                  <div className="srv-icon w-14 h-14 lg:w-16 lg:h-16 rounded-2xl lg:rounded-[1.35rem] backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-2xl">
+                    <service.icon size={26} strokeWidth={2.5} className="lg:w-7 lg:h-7" />
                   </div>
                 </div>
 
-                {/* Title — collapsed (rotated sideways) */}
-                <div className="srv-title-collapsed absolute bottom-96 left-10 whitespace-nowrap origin-bottom-left">
-                  <span className="font-black tracking-tighter text-white text-xl md:text-2xl drop-shadow-[0_4px_24px_rgba(0,0,0,1)]">
-                    {service.title}
-                  </span>
-                </div>
-
-                {/* Title — active (normal) */}
-                <div className="srv-title-active w-[350px] lg:w-[450px]">
-                  <h3 className="font-black tracking-tighter text-white text-4xl md:text-5xl lg:text-6xl mb-5 leading-none">
+                {/* Title — active (normal, anchored cleanly at bottom) */}
+                <div className="srv-title-active w-[260px] lg:w-[360px] xl:w-[460px]">
+                  <h3 className="font-black tracking-tighter text-white text-2xl lg:text-4xl xl:text-5xl mb-3 lg:mb-4 leading-[1.08]">
                     {service.title}
                   </h3>
 
                   {/* Description */}
                   <div className="srv-desc space-y-3">
-                    <p className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-xl font-medium">
+                    <p className="text-gray-300 text-sm lg:text-base xl:text-lg leading-relaxed max-w-xl font-medium">
                       {service.description}
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-400">
