@@ -12,7 +12,7 @@ export default function PublicLayout({
     <>
       <AnalyticsTracker />
       <Navbar />
-      <main className="min-h-screen flex flex-col">
+      <main className="min-h-screen flex flex-col overflow-x-clip">
         {children}
       </main>
       <Footer />

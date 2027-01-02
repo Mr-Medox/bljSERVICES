@@ -59,7 +59,7 @@ export default function Contact() {
     }
   };
   return (
-    <section id="contact" className="pt-0 pb-12 md:pb-16 bg-neutral-950 text-white relative">
+    <section id="contact" className="pt-0 pb-12 md:pb-16 bg-neutral-950 text-white relative overflow-x-clip">
       <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-6 md:space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
           {/* Left Text */}

@@ -608,8 +608,8 @@ export default function Pricing() {
         <BannerContainer type="section" language={lang} />
 
         {/* Filter tabs - Horizontal scroll on mobile */}
-        <div className="relative -mx-6 md:mx-0">
-          <div className="overflow-x-auto scrollbar-hide px-6 md:px-0">
+        <div className="relative -mx-4 md:mx-0">
+          <div className="overflow-x-auto scrollbar-hide px-4 md:px-0">
             <div className="flex md:flex-wrap gap-2 w-max md:w-auto">
               {serviceCategories.map((cat) => (
                 <button
@@ -776,7 +776,7 @@ export default function Pricing() {
                   </div>
 
                   {/* Mobile: Card-by-card carousel with snap scroll */}
-                  <div className="md:hidden -mx-6">
+                  <div className="md:hidden -mx-4">
                     <div 
                       className="overflow-x-auto scrollbar-hide px-6 pb-2 snap-x snap-mandatory scroll-smooth"
                       style={{ scrollPaddingLeft: '24px' }}

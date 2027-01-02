@@ -87,7 +87,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
   const hasProjects = filteredProjects.length > 0;
 
   return (
-    <section id="portfolio" className="py-6 md:py-8 bg-black text-white relative scroll-mt-[72px]">
+    <section id="portfolio" className="py-6 md:py-8 bg-black text-white relative scroll-mt-[72px] overflow-x-clip">
       <div className="container px-4 md:px-6 max-w-7xl mx-auto space-y-4 md:space-y-6">
         {/* Header */}
         <motion.div
@@ -107,7 +107,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
           </div>
 
           {/* Filter Buttons - Horizontal scroll with fade indicators on mobile */}
-          <div className="relative -mx-4 md:mx-0 mt-6 md:mt-0">
+          <div className="relative self-stretch -mx-4 md:mx-0 mt-6 md:mt-0">
             {/* Left fade indicator */}
             <div
               className={`absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none md:hidden transition-opacity duration-300 ${
@@ -169,7 +169,7 @@ export default function PortfolioClient({ projects }: PortfolioClientProps) {
         </motion.div>
 
         {/* Mobile: Card-by-card carousel with snap scroll */}
-        <div className="md:hidden relative -mx-6">
+        <div className="md:hidden relative -mx-4">
           {!hasProjects ? (
             <div className="flex items-center justify-center min-h-[400px] px-6">
               <p className="text-gray-400 text-base">

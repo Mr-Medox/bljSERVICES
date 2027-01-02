@@ -229,11 +229,13 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
   }
   
   /* Smooth scroll behavior */
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   
   /* Optimize touch interactions on mobile */

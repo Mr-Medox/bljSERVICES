@@ -174,7 +174,7 @@ export default function Services() {
         {/* --------------------------------------------------
             MOBILE - Card-by-card carousel with snap scroll
         -------------------------------------------------- */}
-        <div className="md:hidden relative -mx-6">
+        <div className="md:hidden relative -mx-4">
           {/* Left fade edge indicator */}
           <div className="absolute left-0 top-0 bottom-12 w-8 bg-gradient-to-r from-neutral-950 to-transparent z-10 pointer-events-none" />
           
